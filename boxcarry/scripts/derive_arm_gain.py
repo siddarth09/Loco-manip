@@ -17,10 +17,12 @@ import argparse
 import json
 from pathlib import Path
 
+import importlib.util
+
 import numpy as np
 import torch
 
-DATA = Path("/home/sid/projects25/src/pluto/sysid/data")
+DATA = Path(importlib.util.find_spec("pluto").submodule_search_locations[0]) / "sysid" / "data"
 OUT = Path(__file__).resolve().parents[1] / "assets" / "arm_gain_scale.json"
 RUNS = ("arm_chirp_0", "arm_chirp_1")
 

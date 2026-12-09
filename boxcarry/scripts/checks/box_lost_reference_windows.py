@@ -4,7 +4,7 @@
 """
 import numpy as np, yaml
 from pathlib import Path
-R = Path("/home/sid/projects25/src/boxcarry"); sp = yaml.safe_load((R/"boxcarry/data/split.yaml").read_text()); d = R/sp["motions_dir"]
+R = Path(__file__).resolve().parents[3]; sp = yaml.safe_load((R/"boxcarry/data/split.yaml").read_text()); d = R/sp["motions_dir"]
 hz = 0.170
 for thr in (0.5, 0.75):
     never_all = never_win = nwin = 0; win = []

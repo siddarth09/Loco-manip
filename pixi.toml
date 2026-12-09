@@ -1,0 +1,50 @@
+[workspace]
+name = "boxcarry"
+channels = ["conda-forge"]
+platforms = [{ name = "linux-64-cuda", platform = "linux-64", cuda = "13.0" }]
+
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "<82"
+git = "*"
+ffmpeg = "*"
+
+# mjlab is installed by `pixi run setup` with --no-deps: its own uv sources point mujoco at a
+# nightly-only index. Its runtime dependencies are pinned here instead.
+[pypi-dependencies]
+torch = { version = "==2.11.0", index = "https://download.pytorch.org/whl/cu130" }
+mujoco = "==3.8.0"
+mujoco-warp = "==3.8.0.1"
+warp-lang = "==1.13.0"
+rsl-rl-lib = "==5.2.0"
+mjviser = { git = "https://github.com/mujocolab/mjviser.git", rev = "1bdfd6fe79066b847a5f430000fcfbb53ec31a6f" }
+viser = "==1.0.27"
+tyro = "==1.0.13"
+trimesh = "==4.12.2"
+tensordict = "==0.12.2"
+torchrunx = "==0.3.4"
+onnxscript = "==0.7.0"
+prettytable = "*"
+tqdm = "*"
+mediapy = "*"
+imageio-ffmpeg = "*"
+numpy = ">=2.2,<2.3"
+scipy = "*"
+pyyaml = "*"
+psutil = "*"
+tensorboard = "*"
+wandb = "*"
+huggingface-hub = { version = "*", extras = ["cli"] }
+
+[activation.env]
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = ""
+
+[tasks]
+setup = { cmd = "bash boxcarry/scripts/setup_external.sh", description = "Fetch mjlab (pinned) and PLUTO into external/" }
+data = { cmd = "hf download Atarilab/diplo-dataset --repo-type dataset --local-dir boxcarry/data/diplo && PYTHONPATH=.:external python -m boxcarry.data.build_dataset", description = "Download and convert DiPLO (gated: accept its terms on Hugging Face first)", depends-on = ["setup"] }
+check = { cmd = "PYTHONPATH=.:external python -m boxcarry.scripts.checks.check_robot && PYTHONPATH=.:external python -m boxcarry.scripts.checks.check_dr_scope", description = "Robot and domain-randomization checks", depends-on = ["setup"] }
+train = { cmd = "boxcarry/scripts/train.sh", description = "pixi run train --run-id <id> [options]", depends-on = ["setup"] }
+play = { cmd = "boxcarry/scripts/play.sh", description = "pixi run play <model_N.pt> [options]", depends-on = ["setup"] }
+tensorboard = { cmd = "tensorboard --logdir logs/rsl_rl/boxcarry_g1_teacher", description = "TensorBoard" }

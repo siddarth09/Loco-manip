@@ -31,3 +31,7 @@ MUJOCO_LOG.TXT
 
 # local assistant config
 CLAUDE.md
+
+# pixi
+.pixi/
+external/

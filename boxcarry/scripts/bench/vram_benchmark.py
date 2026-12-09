@@ -26,8 +26,9 @@ from pathlib import Path
 import psutil
 
 REPO = Path(__file__).resolve().parents[3]
-SRC = REPO.parent
-PY = "/home/sid/bheema_rl_env/bin/python"
+SRC = Path(os.environ["PLUTO_PARENT"]) if "PLUTO_PARENT" in os.environ else (
+    REPO / "external" if (REPO / "external" / "pluto").is_dir() else REPO.parent)
+PY = sys.executable
 DOC = REPO / "docs" / "vram_benchmark.md"
 def markers(section: str) -> tuple[str, str]:
     sfx = f" {section}" if section else ""

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Play a boxcarry checkpoint. Args: see boxcarry/scripts/play.py.
 set -euo pipefail
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$REPO"
 GL=(); [[ " $* " == *" --video "* ]] && GL=(MUJOCO_GL=egl)
-exec env -u PYTHONPATH PYTHONPATH="$REPO:$(dirname "$REPO")" "${GL[@]}" \
-  /home/sid/bheema_rl_env/bin/python -m boxcarry.scripts.play "$@"
+exec env -u PYTHONPATH PYTHONPATH="$REPO:$PLUTO_PARENT" "${GL[@]}" \
+  "$PY" -m boxcarry.scripts.play "$@"

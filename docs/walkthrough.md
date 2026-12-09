@@ -13,6 +13,44 @@ export BC="env -u PYTHONPATH PYTHONPATH=$PWD:$HOME/projects25/src /home/sid/bhee
 `pluto`), the same mechanism `pluto/mimic/train.sh` uses. Nothing is installed
 into the env.
 
+## Layout
+
+```
+boxcarry/
+  tasks/
+    __init__.py        registers Boxcarry-G1-Teacher / -Eval
+    env_cfg.py         boxcarry_env_cfg(play, subset): composes the builders in cfg/;
+                       re-exports TASK_YAML, task_yaml, motion_files, box_spec, gain_ranges,
+                       BOX_CONTACT_SENSOR, LEG_JOINTS_RE, WAIST_JOINTS_RE, PLUTO_BUGGY_GAIN_TERMS
+    cfg/               env-cfg builders, each fn(cfg, yaml dict, ...) mutating the tracking cfg
+      common.py        TASK_YAML path, cached task_yaml(), BOX_CONTACT_SENSOR name
+      scene.py         robot (identified G1 + delay), box entity (box_spec), action scale, contact sensor
+      command.py       motion_files(subset), MultiClipMotionCommandCfg from YAML (play overrides)
+      observations.py  actor / critic groups (term order = obs layout of the checkpoints)
+      rewards.py       tracking weights/stds, then the box reward terms
+      terminations.py  tracking thresholds, then the box-carry terminations
+      metrics.py       Episode_Metrics/* terms
+      events.py        DR: PLUTO leg + arm DR, per_joint_pd_gains, box mass/friction, upper-body friction
+      curriculum.py    box-mass curriculum term (train subset)
+    config/            boxcarry.yaml (task numbers), robot.yaml (arm gain model)
+    robot.py           robot cfg: PLUTO identified legs + identified arm gains, action scale
+    motion.py          MultiClipMotionCommand (box-anchored multi-clip reference, resets)
+    mdp.py             box state helpers, observation and termination terms
+    metrics.py         metric terms (m_*)
+    curriculum.py      box_mass_curriculum term class
+    dr.py              per_joint_pd_gains event
+    links.py           link groups for contact
+    rl_cfg.py          PPO runner cfg
+  rewards/box_rewards.py  reward terms
+  data/                DiPLO conversion (diplo.py, build_dataset.py, diplo.yaml, split.yaml)
+  scripts/             train.py/.sh, play.py/.sh, drop_actor_obs.py, derive_arm_gain.py
+    checks/            one-off checks and diagnostics (check_*, rollout_box_lost,
+                       box_lost_reference_windows, render_reference)
+    bench/             vram_benchmark.py, _bench_train.py
+```
+
+Sections below are ordered by milestone; the file path in each heading is the current one.
+
 ---
 
 ## `.gitignore`
@@ -215,7 +253,7 @@ Installed values (from the JSON):
 - **Check:** compare the doc table against `results.json` and the per-size
   `stdout.log` (`Learning iteration 49/50` should be present for a completed size).
 
-## `boxcarry/__init__.py`, `rewards/__init__.py`, `analysis/__init__.py`, `scripts/__init__.py`, `data/__init__.py`, `data/.gitkeep`
+## `boxcarry/__init__.py`, `rewards/__init__.py`, `analysis/__init__.py`, `scripts/__init__.py`, `scripts/checks/__init__.py`, `scripts/bench/__init__.py`, `tasks/cfg/__init__.py`, `data/__init__.py`, `data/.gitkeep`
 
 - Empty package markers / placeholder for the M2–M4 layout in CLAUDE.md §10.
   (`tasks/__init__.py` is no longer empty: see the M3 section.)
@@ -477,7 +515,7 @@ so DiPLO very likely used different hand collision geometry. Consequences:
   −0.311), so the reference itself was terminated: teleporting the robot onto the
   reference ended 175/512 episodes by `fall_orientation` (critic rollout). After the fix
   the same rollout gives 0. The 0.2 backstop is 0.30 above the reference maximum.
-- **Metrics (every step, episode mean → `Episode_Metrics/…`):**
+- **Metrics** (now in `boxcarry/tasks/metrics.py`; every step, episode mean → `Episode_Metrics/…`):
   `nonhand_links_in_contact` (count of non-hand links with net box force > 1 N),
   `box_lifted`, `nonhand_links_x_lifted`, `multi_link_x_lifted`, `box_pos_error`,
   `success` (last value). Mean non-hand links *during lift* =
@@ -519,8 +557,17 @@ so DiPLO very likely used different hand collision geometry. Consequences:
   is easier to read.
 - **Weights are first guesses**, not tuned. Contact-bonus 0.5/step vs tracking ~6/step.
 
-## `boxcarry/tasks/env_cfg.py`
+## `boxcarry/tasks/env_cfg.py`, `boxcarry/tasks/cfg/`
 
+- **Structure:** `env_cfg.py` reads the YAML once and calls, in order: `cfg/scene.set_scene`,
+  `cfg/command.set_motion_command`, `cfg/scene.add_box_contact_sensor`,
+  `cfg/observations.set_observations`, `cfg/rewards.set_rewards`,
+  `cfg/terminations.set_terminations`, `cfg/metrics.set_metrics`, then (training cfg only)
+  `cfg/events.add_events` and, on the train subset, `cfg/curriculum.set_mass_curriculum`;
+  finally sim buffers, episode length and num_envs. The call order fixes the insertion
+  order of every term dict; observation term order is the checkpoint's input layout.
+  `drop_actor_obs.py` patches `env_cfg.task_yaml`, which works because the composer calls
+  that module-level name and passes the dict down.
 - **What:** `boxcarry_env_cfg(play, subset)`: mjlab `unitree_g1_flat_tracking_env_cfg(
   has_state_estimation=False)` (as PLUTO mimic) → robot `get_boxcarry_robot_cfg()` with
   `_delay_every_actuator(…, 0, 4)` (imported from pluto/mimic) + box entity; identified
@@ -661,7 +708,7 @@ logged term / YAML block, plus the G1 squeeze/grip fix (below).
   `box_xy_error`: horizontal box − reference box distance.
 - `MultiClipMotionCommand.ref_clearance` (motion.py): the clip's `box_clearance` at the
   current frame.
-- Metrics: `box_off_floor` (class; `ever` latches it per episode for the curriculum),
+- Metrics (`boxcarry/tasks/metrics.py`): `box_off_floor` (class; `ever` latches it per episode for the curriculum),
   `squeeze_gate` (fraction of steps the squeeze gate is open), `box_height_progress` (the old
   reward's raw value, episode mean of the per-step rate; the old `Episode_Reward/box_height_progress`
   was weight × sum × dt / 12 s, so the two are not on the same scale).
@@ -751,7 +798,8 @@ logged term / YAML block, plus the G1 squeeze/grip fix (below).
   level ≥ iters // 1000, so the full range is reached by iteration 3000 of the run at the
   latest and the last ≥ 2000 iterations before the GO/NO-GO read are on the full range. One
   level per call at most; EMA reset to 0 on each advance. EMA weight per call
-  b = 1 − (1 − 1e-4)^n for n ended episodes (time constant ~10k episodes ≈ 11 iterations).
+  b = 1 − (1 − 1e-4)^n for n ended episodes (time constant ~10k episodes ≈ 11 iterations;
+  ~900 ended episodes per iteration at 4096 envs).
 - **Iteration count:** (common_step_counter − first counter value > 0 seen) // 24. mjlab
   restores `common_step_counter` from the checkpoint on resume (after the env's first reset),
   so counting from the first positive value makes `iters` = iterations of *this* run.
@@ -793,6 +841,8 @@ logged term / YAML block, plus the G1 squeeze/grip fix (below).
 - `rollout_box_lost.py <ckpt> <num_envs> <steps>`: loads a checkpoint into the current train
   cfg, wraps the `box_lost` termination to record (episode step, ref box z, box z, xy error,
   tilt, lowest corner z) on the step it fires, prints percentiles and termination counts.
+  `logs/M3-train-001_box_lost_rollout.log` was produced with the M3-train-001 cfg
+  (`box_lost_m` 0.5), not the current one.
 - `check_mass_curriculum.py`: described above; asserts the untouched half keeps its masses
   exactly (`torch.equal`) at every level.
 - `check_squeeze.py [--env]`, `check_contact_force_sign.py`, `check_squeeze_axis_real.py`:
@@ -848,7 +898,7 @@ M3-train-002 failed its check: the box stayed on the floor and the squeeze rewar
 - **Why:** in M3-train-003 the policy almost never lifted the box, so the box penalty was the same in every rollout and PPO had nothing to compare. Starting with the box already held means every carry episode differs between "kept holding" and "let it slide", which is a learnable difference. Holding is the last skill of the motion; learning it first and then the pick-up is backward chaining (DeepMimic's reference-state init).
 - **Check:** run `boxcarry/scripts/checks/check_carry_reset.py`. At step 1 the box is off the floor in ~89 % of envs, with no explosive velocities. With the M3-train-003 policy it slides out within ~0.5 s; a trained policy should keep it up.
 
-## Pre-grasp-only metrics `*_pg`, `pregrasp_start` — `boxcarry/tasks/mdp.py`
+## Pre-grasp-only metrics `*_pg`, `pregrasp_start` — `boxcarry/tasks/metrics.py`
 - Carry starts begin with the box in the air, so `box_off_floor` and `success` would look good without any pick-up. The `_pg` versions are 0 in carry-start episodes.
 - Rate over pre-grasp episodes only = `box_off_floor_pg / pregrasp_start`. That is the number for the check and the write-up.
 - The mass curriculum (`curriculum.py`) uses only pre-grasp-start episodes, so carry starts cannot advance it.

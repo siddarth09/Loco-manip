@@ -1,55 +1,365 @@
-# boxcarry — G1 whole-body box carry (mjlab, sim only)
+# Whole-Body Bear-Hug Box Carry on the Unitree G1
 
-Spec: `CLAUDE.md` (read §9 Honesty Rules first). How every file works: `docs/walkthrough.md`.
-Runs: `docs/experiment_log.md`. Data: `docs/data_report.md`. Memory: `docs/vram_benchmark.md`.
+<!-- demo video: drag videos/play_model_43499_Boxcarry-G1-Teacher-Eval/rl-video-step-0.mp4 into the GitHub editor here -->
 
-Environment: `/home/sid/bheema_rl_env` (mjlab 1.3, MuJoCo 3.8, rsl-rl-lib 5.2.0, Py 3.12).
-Nothing is installed; `PYTHONPATH` carries this repo and `~/projects25/src` (for `pluto`).
+---
 
-```bash
-cd ~/projects25/src/boxcarry
-export BC="env -u PYTHONPATH PYTHONPATH=$PWD:$HOME/projects25/src /home/sid/bheema_rl_env/bin/python"
+## Overview
+
+A learned whole-body manipulation policy for the Unitree G1 humanoid (29 DOF, rubber hands, no
+fingers or gripper). The robot walks up to a large box (0.336 × 0.336 × 0.340 m, 1.5–4.5 kg),
+squats, lifts it with a **bear hug** (hands, forearms and torso pressing on the box), carries it
+and puts it down. The policy runs at 50 Hz and outputs joint position targets for all 29 joints,
+tracked by PD actuators in MuJoCo.
+
+There are no fingers, so the box is held by contact force alone, and the whole-body part is
+measured rather than assumed: every step logs how many non-hand links (forearms, upper arms,
+torso, legs) are touching the box.
+
+The policy is a motion-tracking controller (BeyondMimic-style) trained on human-demonstrated
+pick-and-place motions retargeted to the G1, with the box treated as one more body to track.
+
+> **Limitations.** Policy uses privileged simulation state not available on hardware. No student
+> distillation performed. No hardware validation performed. All results are in simulation.
+
+---
+
+## Architecture
+
+```
+Reference motion (DiPLO, 50 Hz)   →  target joints, body poses, box pose for the current frame
+Teacher policy (50 Hz)            →  29 joint position targets
+PD actuators (200 Hz physics)     →  joint torques  →  MuJoCo Warp, 4096 parallel envs
 ```
 
-## 1. Data (once)
+Asymmetric actor-critic: the critic gets extra privileged information that the actor never sees
+(full body state, box velocity, contact forces on the arms and torso).
 
-```bash
-hf download Atarilab/diplo-dataset --repo-type dataset --local-dir boxcarry/data/diplo   # gated, ~6.3 GB
-$BC -m boxcarry.data.build_dataset      # -> boxcarry/data/motions/, split.yaml, docs/data_report.md
+---
+
+## Robot Model
+
+The G1 model uses **system-identified actuator parameters** from my earlier sysID work on the
+real robot (the PLUTO project):
+
+- **Legs:** stiffness, damping, friction loss and armature identified from hardware data.
+- **Arms:** per-joint gain scales derived from arm chirp tests (13 of 14 joints credible; the
+  outlier, `left_wrist_roll`, is left nominal with a wide randomization range).
+- **Waist:** nominal, not identified.
+
+Domain-randomization widths follow the identifiability of each parameter (well-identified
+parameters are randomized tightly, poorly identified ones widely).
+
+---
+
+## Policy Details
+
+| | |
+|---|---|
+| **Algorithm** | PPO (5 epochs, 4 mini-batches, adaptive LR, γ 0.99, λ 0.95, entropy 0.005) |
+| **Framework** | mjlab 1.3 + RSL-RL 5.2 + MuJoCo Warp 3.8 |
+| **Training envs** | 4096 parallel |
+| **GPU** | RTX 5060 laptop (8 GB), ~2.4 GB used |
+| **Iterations** | 43,500 total (4 consecutive runs, warm-started) |
+| **Training time** | ~55 h wall clock (~4.3 s / iteration) |
+| **Actor** | MLP 175 → 1024 → 512 → 256 → 128 → 29, ELU |
+| **Critic** | MLP 340 → 1024 → 512 → 256 → 128 → 1, ELU |
+| **Policy rate** | 50 Hz |
+| **Physics rate** | 200 Hz (dt 5 ms, decimation 4) |
+| **Episode** | one reference clip (up to 12 s) |
+
+---
+
+## Reference Data
+
+[DiPLO](https://huggingface.co/datasets/Atarilab/diplo-dataset): G1 bear-hug pick-and-place of a
+large box, retargeted from human demonstrations (OMOMO → OmniRetarget) and physically re-solved
+with sampling-based trajectory optimization.
+
+- **Selection:** for each motion the lowest-cost physically simulated solve is used, and clips
+  with robot–floor or deep hand–box penetration are filtered out.
+- **Split by subject:** subject 7 is held out for evaluation and never trained on. Mirror and
+  rotation augmentations of a clip always stay on the same side of the split.
+- **Not included:** the dataset is gated and its license is not stated, so neither it nor any
+  file derived from it is in this repository.
+
+---
+
+## Observation Space
+
+**Actor (175 dims)**
+
+| Component | Dim | Notes |
+|---|---|---|
+| Reference joint positions + velocities | 58 | current frame of the motion |
+| Reference torso orientation (relative) | 6 | 6D rotation |
+| Base angular velocity | 3 | noise ±0.2 rad/s |
+| Joint positions | 29 | noise ±0.01 rad |
+| Joint velocities | 29 | noise ±0.5 rad/s |
+| Previous action | 29 | |
+| Projected gravity | 3 | |
+| Reference box pose (body frame) | 9 | position + 6D rotation |
+| **Box pose (body frame)** | 9 | **privileged**: exact simulator state |
+
+**Critic (340 dims):** everything above without noise, plus the reference anchor position, 14 body
+positions and orientations, base linear velocity, box linear and angular velocity, and **contact
+forces on 9 links** (torso, upper arms, forearms, wrists, hands; 3D each). The real G1 has no
+force sensing on its arms or torso, so contact forces are kept out of the actor.
+
+---
+
+## Action Space
+
+```
+q_target = q_default + action_scale × policy_output
+τ = Kp × (q_target − q) − Kd × q̇
 ```
 
-## 2. Checks (before a long run)
+| Joint group | Joints | Action scale (rad) | Kp (Nm/rad) | Kd (Nm·s/rad) |
+|---|---|---|---|---|
+| Hip pitch | 2 | 0.58 | 37.9–38.3 | 2.4 |
+| Hip roll | 2 | 0.37–0.38 | 91.7–92.8 | 5.8–5.9 |
+| Hip yaw | 2 | 0.64–0.65 | 34.0–34.6 | 2.2 |
+| Knee | 2 | 0.41–0.43 | 81.3–84.9 | 5.2–5.4 |
+| Ankle pitch / roll | 4 | 0.44–0.58 | 21.5–28.5 | 1.4–1.8 |
+| Waist yaw / roll / pitch | 3 | 0.44–0.55 | 28.5–40.2 | 1.8–2.6 |
+| Shoulder, elbow | 8 | 0.41–0.46 | 13.6–15.1 | 0.86–0.96 |
+| Wrist roll | 2 | 0.44–0.51 | 12.2–14.3 | 0.78–0.91 |
+| Wrist pitch / yaw | 4 | 0.07–0.08 | 15.4–17.0 | 0.98–1.08 |
+
+Gains are the identified values (legs) and identified scales on the nominal values (arms).
+
+---
+
+## Reward Function
+
+**Motion tracking**: follow the reference motion.
+
+| Term | Weight | Purpose |
+|---|---|---|
+| motion_global_root_pos | +1.0 | Pelvis position matches the reference |
+| motion_global_root_ori | +0.5 | Pelvis orientation matches the reference |
+| motion_body_pos | +1.0 | Body positions match |
+| motion_body_ori | +1.0 | Body orientations match |
+| motion_body_lin_vel | +1.0 | Body linear velocities match |
+| motion_body_ang_vel | +1.0 | Body angular velocities match |
+| action_rate_l2 | −0.1 | Smooth actions |
+| joint_limit | −10.0 | Stay away from joint limits |
+| self_collisions | −10.0 | No limb-to-limb contact |
+
+**Box interaction**: get the box where the reference has it.
+
+| Term | Weight | Purpose |
+|---|---|---|
+| box_not_lifted | −3.0 | Box is below the reference while the reference is carrying it (0 once at height) |
+| box_target_distance | +1.0 | Box position close to the reference box |
+| grip | +1.0 | Both arms press inward on the box while it is off the floor |
+| squeeze | +0.3 | Inward pressure from both arms during the grasp, box upright and in place |
+| multi_link_contact | +0.5 | ≥ 2 non-hand links (forearm, upper arm, torso) on the lifted box |
+| success_bonus | +20.0 | Once per episode: box lifted and held within 0.15 m of the reference for 1 s |
+| base_stability | −0.05 | Pelvis wobble and tilt away from the reference |
+| energy | −2e-4 | Mechanical power Σ\|τ·q̇\| |
+| fall | −10.0 | Falling |
+
+Episodes end on a fall, tracking divergence, the box more than 0.75 m from the reference, the box
+dropped after a lift, or the end of the clip.
+
+---
+
+## Training Setup
+
+**Episode starts**
+
+- **70 % start before the grasp.** The robot is placed at a random frame before it touches the
+  box. The box is shifted ±0.10 m and rotated ±15° relative to the robot, and pushed up to
+  0.15 m further away, so the policy has to look at the box instead of replaying the motion.
+- **30 % start mid-carry**, with the robot and box at the reference state. The box starts in the
+  arms and slides out within ~0.5 s unless the policy squeezes. This is what made lifting
+  learnable (see below).
+
+**Box mass curriculum**: 0.4–0.6 → 0.75–1.5 → 1.0–3.0 → 1.5–4.5 kg. A level advances when the box
+leaves the floor in ≥ 25 % of pre-grasp episodes.
+
+**Domain randomization**
+
+| Parameter | Range |
+|---|---|
+| Leg PD gains | ×0.95–1.05 (identified, tight) |
+| Waist PD gains | ×0.75–1.25 |
+| Arm PD gains | per joint, ×0.60–1.19 overall |
+| Joint armature | ×0.5–3.0 |
+| Joint friction loss | 0.1–2.5 Nm, per joint group |
+| Hip damping | ×0.7–1.3 |
+| Actuator delay | 0–20 ms |
+| Foot friction | 0.3–1.2 |
+| Arm / torso / hand friction | 0.4–1.0 |
+| Box friction | 0.4–1.0 |
+| Box mass | curriculum, up to 1.5–4.5 kg |
+| Pelvis COM offset | ±2.5 cm x, ±5 cm y/z |
+| Encoder bias | ±0.01 rad |
+| Velocity pushes | every 1–3 s, ±0.5 m/s linear, ±0.5–0.8 rad/s angular |
+
+---
+
+## Results
+
+Training-time metrics (domain randomization on), averaged over the last 100 iterations, counting
+**only episodes that started before the grasp**:
+
+| Metric | Value |
+|---|---|
+| Steps with the box off the floor (lowest corner > 10 cm) | 0.374 |
+| Episodes with a successful lift and 1 s hold | 0.520 |
+| Steps with ≥ 2 non-hand links on the lifted box | 0.339 |
+| Body position tracking error | 3.2 cm |
+
+Learning curve of the final run (pre-grasp episodes; the first three rows are fractions of
+steps, success is a fraction of episodes):
+
+| Iterations | Box off floor | Successful lift | ≥ 2 non-hand links while lifted |
+|---|---|---|---|
+| 26.5k–27.5k | 0.052 | 0.040 | 0.000 |
+| 31k–33k | 0.183 | 0.253 | 0.134 |
+| 41.5k–43.5k | 0.257 | 0.363 | 0.233 |
+
+(Mean over all logged iterations in each window, without dividing by the pre-grasp share; the
+table above it does divide, so its values are higher.)
+
+These are **training metrics, not an evaluation**. A 500-episode evaluation on the held-out
+subject (Wilson 95% confidence intervals, failure categories, box-observation ablation, second
+seed, MuJoCo CPU transfer test with shifted physics) has not been run yet.
+
+### What didn't work
+
+All runs continue from the previous one's checkpoint.
+
+| Run | Iterations | Change | Outcome |
+|---|---|---|---|
+| 1 | 0–17.5k | Tracking + box rewards, starts before the grasp, grip reward | Learned the motion; tipped the box onto an edge, never lifted it |
+| 2 | 17.5k–22.5k | Squeeze reward before the lift, box-height reward, mass curriculum | Learned to squeeze the box on the floor without lifting it (box off floor 7e-6) |
+| 3 | 22.5k–26.5k | Box tracked like a body; penalty for not lifting; contact forces moved to critic | Penalty paid as a constant cost; no lifts |
+| 4 | 26.5k–43.5k | **30 % mid-carry starts**; single box-height penalty | Lifts, holds and carries (table above) |
+
+Why runs 1–3 failed: even replaying the reference exactly (robot forced onto the reference
+every frame) loses the box in this simulator, most likely because the dataset's hand collision
+shapes differ from this G1 model's. A policy starting before
+the grasp almost never produced a lift by chance, so no reward on lifting could be learned from.
+Starting some episodes with the box already in the arms gave every one of those episodes a
+learnable difference between holding and dropping. That is reference-state initialization
+(DeepMimic) applied to the end of the task.
+
+---
+
+## Running
+
+### Setup
+
+Linux x86-64 with an NVIDIA GPU (driver supporting CUDA 13). All dependencies are pinned in
+`pixi.toml`.
 
 ```bash
-$BC -m boxcarry.scripts.checks.check_robot          # robot cfg vs PLUTO      -> ALL CHECKS PASSED
-$BC -m boxcarry.scripts.checks.check_dr_scope       # per-actuator DR ranges  -> DR SCOPE CHECK PASSED
-$BC -m boxcarry.scripts.checks.check_reset          # reset / box offset distribution
-$BC -m boxcarry.scripts.checks.render_reference     # reference replay videos -> logs/videos/
+curl -fsSL https://pixi.sh/install.sh | sh    # once, if pixi is not installed
+pixi install                                  # Python 3.12, torch 2.11 (cu130), MuJoCo 3.8, ...
+pixi run setup                                # pinned mjlab + PLUTO (identified G1) into external/
+pixi run check                                # robot and randomization checks
 ```
 
-## 3. Train
+`pixi run setup` also runs automatically before `train`, `play` and `check`.
+
+### Data
+
+The DiPLO dataset is gated: accept its terms on Hugging Face and run `pixi run hf auth login` first.
 
 ```bash
-boxcarry/scripts/train.sh --run-id M3-train-001 --seed 42
+pixi run data          # download (~6.3 GB) + filter, convert and split into boxcarry/data/motions/
 ```
 
-Defaults: task `Boxcarry-G1-Teacher`, num_envs from `boxcarry/tasks/config/boxcarry.yaml`
-(set by the M3 VRAM benchmark), 30000 iterations, TensorBoard. Options: `--num-envs N`,
-`--max-iters N`, `--task Boxcarry-G1-Teacher-Eval`, `--wandb`, `--video`,
-`-- <any mjlab train flag>`. Logs: `logs/rsl_rl/boxcarry_g1_teacher/<stamp>_<run-id>/`
-(`params/env.yaml`, `agent.yaml`, `boxcarry.yaml`, `robot.yaml`, `split.yaml`, checkpoints,
-tfevents). Before starting, add the run ID to `docs/experiment_log.md`.
+### Training
 
 ```bash
-tensorboard --logdir logs/rsl_rl/boxcarry_g1_teacher
-$BC -m boxcarry.scripts.checks.check_tb_tags logs/rsl_rl/boxcarry_g1_teacher/<run dir>
+pixi run train --run-id <id> --max-iters 7000 --wandb --video --video-every-iters 2500
 ```
 
-The whole-body metric is `Episode_Metrics/nonhand_links_in_contact` (per step, episode
-mean); during-lift mean = `nonhand_links_x_lifted / box_lifted`.
+| Option | Meaning |
+|---|---|
+| `--run-id` | run name (required) |
+| `--max-iters N` | PPO iterations |
+| `--num-envs N` | parallel envs (default 4096) |
+| `--seed N` | default 42 |
+| `--wandb` | Weights & Biases logging (default TensorBoard) |
+| `--video --video-every-iters N` | training clip every N iterations |
+| `--resume <run_dir>/model_N.pt` | warm start from a checkpoint |
+| `--task Boxcarry-G1-Teacher-Eval` | held-out subject (for evaluation, not training) |
 
-## Status
+Checkpoints and the resolved config go to `logs/rsl_rl/boxcarry_g1_teacher/<timestamp>_<id>/`.
 
-M1 (env, robot, VRAM) and M2 (data) and M3 (task) built; no training result exists yet.
-Evaluation (M4) is not built. Policy uses privileged simulation state (box pose, contact
-forces) not available on hardware.
+### Play
+
+```bash
+CK=logs/rsl_rl/boxcarry_g1_teacher/<run>/model_43499.pt
+pixi run play $CK                                          # viewer, held-out subject
+pixi run play $CK --task Boxcarry-G1-Teacher --num-envs 4  # viewer, training clips
+pixi run play $CK --viewer viser                           # browser viewer
+pixi run play $CK --video --steps 1500                     # headless 30 s mp4
+```
+
+Play has no randomization and no mid-carry starts: every episode starts before the grasp.
+
+### Monitoring
+
+```bash
+pixi run tensorboard
+```
+
+Read the `Episode_Metrics/*_pg` metrics. They count only episodes that started before the grasp,
+so mid-carry starts can't inflate them. Divide by `Episode_Metrics/pregrasp_start` to get the rate.
+
+---
+
+## File Structure
+
+```
+pixi.toml                     pinned environment and tasks (setup, data, check, train, play)
+external/                     mjlab and PLUTO, fetched by `pixi run setup` (not committed)
+boxcarry/
+├── data/
+│   ├── diplo.py              DiPLO loading, joint/body order checks, box geometry
+│   ├── build_dataset.py      solve selection, penetration filter, conversion, subject split
+│   └── split.yaml            train / eval clip lists
+├── tasks/
+│   ├── __init__.py           task registration (Boxcarry-G1-Teacher, -Eval)
+│   ├── env_cfg.py            assembles the environment config
+│   ├── cfg/                  scene, command, observations, rewards, terminations, metrics, events
+│   ├── config/               boxcarry.yaml (all task parameters), robot.yaml
+│   ├── robot.py              identified G1 + arm gain scales
+│   ├── motion.py             multi-clip reference command, box-anchored, pre-grasp / mid-carry starts
+│   ├── mdp.py                observations, terminations, box state helpers
+│   ├── metrics.py            per-episode metrics (contact links, lift, success)
+│   ├── dr.py                 per-joint PD gain randomization
+│   ├── curriculum.py         box mass curriculum
+│   ├── links.py              hand / non-hand link groups
+│   └── rl_cfg.py             PPO config
+├── rewards/
+│   └── box_rewards.py        box interaction rewards
+└── scripts/
+    ├── setup_external.sh     fetch pinned mjlab + PLUTO
+    ├── env.sh                paths and interpreter shared by train.sh / play.sh
+    ├── train.sh / train.py   training
+    ├── play.sh / play.py     viewer and video
+    ├── drop_actor_obs.py     remove an actor input from a checkpoint (warm start after obs change)
+    ├── derive_arm_gain.py    arm gain scales from chirp data
+    ├── checks/               regression and diagnostic checks
+    └── bench/                VRAM benchmark
+```
+
+---
+
+## References
+
+- Liao et al., [BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion](https://arxiv.org/abs/2508.08241), 2025
+- DiPLO, [Self-distilled Diffusion Planning for Loco-manipulation](https://arxiv.org/abs/2610.24847), and the [DiPLO dataset](https://huggingface.co/datasets/Atarilab/diplo-dataset)
+- OmniRetarget, [arXiv:2509.26633](https://arxiv.org/abs/2509.26633)
+- Peng et al., [DeepMimic: Example-Guided Deep Reinforcement Learning of Physics-Based Character Skills](https://arxiv.org/abs/1804.02717), SIGGRAPH 2018
+- Pinto et al., [Asymmetric Actor Critic for Image-Based Robot Learning](https://arxiv.org/abs/1710.06542), RSS 2018
+- Schulman et al., [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347), 2017
+- [mjlab](https://github.com/mujocolab/mjlab): MuJoCo Warp + RSL-RL training framework

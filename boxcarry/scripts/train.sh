@@ -18,9 +18,8 @@
 # num_envs default: boxcarry/tasks/config/boxcarry.yaml (set from docs/vram_benchmark.md).
 # Logs: logs/rsl_rl/boxcarry_g1_teacher/<stamp>_<run-id>/ (params/*.yaml, model_*.pt, tfevents).
 set -euo pipefail
-REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-SRC="$(dirname "$REPO")"
-PY=/home/sid/bheema_rl_env/bin/python
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+SRC="$PLUTO_PARENT"
 
 TASK=Boxcarry-G1-Teacher; ENVS=""; SEED=42; RUN=""; ITERS=""; LOGGER=tensorboard; VIDEO=(); RESUME=""; VIDEO_ON=0; VIDEO_ITERS=5000; VIDEO_ITERS_SET=0
 EXP_DIR="$REPO/logs/rsl_rl/boxcarry_g1_teacher"

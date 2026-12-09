@@ -1,7 +1,7 @@
 # Boxcarry-G1-Teacher task config. Loaded by boxcarry/tasks/env_cfg.py.
 # Every value is copied into params/env.yaml of each run (mjlab dump of the resolved cfg)
 # and into params/boxcarry.yaml (this file, verbatim). Rationale: docs/walkthrough.md.
-# Changes to rewards/weights must be logged in docs/experiment_log.md (CLAUDE.md §6).
+# Changes to rewards/weights must be logged in docs/experiment_log.md.
 
 clips:
   split_file: boxcarry/data/split.yaml
@@ -40,7 +40,7 @@ motion:
   joint_position_range: [0.0, 0.0]
 
 box:
-  # Nominal mass: CLAUDE.md §1 spec value. DiPLO gives none (OmniRetarget largebox.urdf 0.1 kg
+  # Nominal mass: task spec value (~3 kg). DiPLO gives none (OmniRetarget largebox.urdf 0.1 kg
   # is a retargeting placeholder). Geometry: boxcarry/data/diplo.yaml box_half_extents.
   mass_nominal_kg: 3.0
   mass_range_kg: [1.5, 4.5]       # final range; log-uniform via pseudo_inertia alpha
@@ -82,7 +82,7 @@ rewards:
   action_rate_l2: {weight: -0.1}
   joint_limit: {weight: -10.0}
   self_collisions: {weight: -10.0, force_threshold: 10.0}
-  # Box interaction (CLAUDE.md §6).
+  # Box interaction.
   # Weight 0 terms are still logged (Episode_Reward/<name>); box_height_progress also as a metric.
   box_height_progress: {weight: 0.0, max_rate: 1.0}     # d/dt of -|z_box - z_ref|, clipped, m/s
   box_height: {weight: 0.0, full_m: 0.10}               # ref low > lifted_m * clip(z_low / full_m, 0, 1)

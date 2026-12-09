@@ -1,4 +1,4 @@
-"""Box-carry reward terms (CLAUDE.md §6). Each is a separate RewardTermCfg -> Episode_Reward/<name>.
+"""Box-carry reward terms. Each is a separate RewardTermCfg -> Episode_Reward/<name>.
 
 Target ("carry target") = the reference box pose at the current frame, anchored to the box
 by the motion command; DiPLO clips pick up, carry and put down, so the target moves.
