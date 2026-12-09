@@ -1,0 +1,114 @@
+# Boxcarry-G1-Teacher task config. Loaded by boxcarry/tasks/env_cfg.py.
+# Every value is copied into params/env.yaml of each run (mjlab dump of the resolved cfg)
+# and into params/boxcarry.yaml (this file, verbatim). Rationale: docs/walkthrough.md.
+# Changes to rewards/weights must be logged in docs/experiment_log.md (CLAUDE.md §6).
+
+clips:
+  split_file: boxcarry/data/split.yaml
+  subset: train                   # train | eval
+
+episode_length_s: 12.0            # > longest clip (simulated segment); clip end = time_out
+num_envs: 4096                    # docs/vram_benchmark.md
+
+motion:
+  anchor_body: torso_link
+  # Start frames: pre-grasp window only (before the reference's first robot-box contact,
+  # clearance > offset_clearance_margin_m, box at rest).
+  start_frame_zero_prob: 0.25     # earliest window frame; else uniform in the window
+  min_remaining_frames: 50        # window ends >= this many frames before clip end
+  drop_clips_without_pregrasp: true  # clips with an empty window are never sampled (else error)
+  # Fraction of resets started in the reference carry window
+  # (reference box center > rest + carry_min_lift_m), robot + box at the reference state.
+  # Pre-grasp-only metrics (*_pg) and the mass curriculum exclude these episodes.
+  carry_start_prob: 0.3
+  carry_min_lift_m: 0.10
+  # Box offset vs robot at reset; the whole reference moves with the box.
+  box_offset_x_m: [-0.10, 0.10]
+  box_offset_y_m: [-0.10, 0.10]
+  box_offset_yaw_deg: [-15.0, 15.0]
+  # Box-only offset needs clearance(t0) > |dxy| + |dyaw| * box_half_diag + margin;
+  # otherwise the robot is moved with the box (relative pose = reference).
+  offset_clearance_margin_m: 0.02
+  # Box resting (z < rest + rest_tol_m) and clearance(t0) > margin: add U(away) along the
+  # reference pelvis->box horizontal direction (moves the box away from the robot).
+  box_offset_away_m: [0.0, 0.15]
+  rest_tol_m: 0.02
+  # Robot reset noise. Velocity: mjlab tracking. Pose and joint noise off: pre-grasp windows
+  # have 2-8 cm clearance, so they spawn arms inside the box (docs/walkthrough.md, motion.py).
+  pose_range: {}
+  velocity_range: {x: [-0.5, 0.5], y: [-0.5, 0.5], z: [-0.2, 0.2], roll: [-0.52, 0.52], pitch: [-0.52, 0.52], yaw: [-0.78, 0.78]}
+  joint_position_range: [0.0, 0.0]
+
+box:
+  # Nominal mass: CLAUDE.md §1 spec value. DiPLO gives none (OmniRetarget largebox.urdf 0.1 kg
+  # is a retargeting placeholder). Geometry: boxcarry/data/diplo.yaml box_half_extents.
+  mass_nominal_kg: 3.0
+  mass_range_kg: [1.5, 4.5]       # final range; log-uniform via pseudo_inertia alpha
+  # Train subset: box mass sampled at every reset from the current curriculum level
+  # (boxcarry/tasks/curriculum.py). Eval subset: mass_range_kg at startup.
+  # Last level must equal mass_range_kg.
+  mass_curriculum:
+    levels_kg: [[0.4, 0.6], [0.75, 1.5], [1.0, 3.0], [1.5, 4.5]]
+    advance_off_floor_frac: 0.25  # EMA over ended episodes of "box off the floor at some step"
+    ema_alpha: 1.0e-4             # per ended episode
+    min_iters_per_level: 200      # dwell before a performance advance
+    fallback_iters_per_level: 1000  # level >= iters // this (final level by iteration 3000)
+  friction_range: [0.4, 1.0]      # box geom, startup
+  lifted_m: 0.10                  # box "lifted" = z > rest + this
+  contact_force_n: 1.0            # link counts as in contact with box above this net force
+  contact_obs_scale_n: 100.0      # contact force obs divided by this, then clipped to [-5, 5]
+
+observations:
+  # Box contact forces in the actor obs (critic always has them). G1 has no arm/torso force sensing.
+  actor_contact_forces: false
+
+dr:
+  # Every actuator, as pluto/mimic _delay_every_actuator. Unit = physics steps (5 ms): 0-20 ms.
+  delay_steps: [0, 4]
+  leg_gain: [0.95, 1.05]          # pluto/mjlab_g1/randomisation.py actuator_gain (legs)
+  waist_gain: [0.75, 1.25]        # pluto/mimic/randomisation.py waist_actuator_gain
+  # arms: per joint from boxcarry/tasks/config/robot.yaml
+  foot_friction: [0.3, 1.2]       # mjlab tracking foot_friction
+  upper_body_friction: [0.4, 1.0] # arm/torso/hand collision geoms (MuJoCo combines by max)
+
+rewards:
+  # Motion tracking (mjlab tracking task, weights/std unchanged; global_root_pos as pluto/mimic).
+  motion_global_root_pos: {weight: 1.0, std: 0.3}
+  motion_global_root_ori: {weight: 0.5, std: 0.4}
+  motion_body_pos: {weight: 1.0, std: 0.3}
+  motion_body_ori: {weight: 1.0, std: 0.4}
+  motion_body_lin_vel: {weight: 1.0, std: 1.0}
+  motion_body_ang_vel: {weight: 1.0, std: 3.14}
+  action_rate_l2: {weight: -0.1}
+  joint_limit: {weight: -10.0}
+  self_collisions: {weight: -10.0, force_threshold: 10.0}
+  # Box interaction (CLAUDE.md §6).
+  # Weight 0 terms are still logged (Episode_Reward/<name>); box_height_progress also as a metric.
+  box_height_progress: {weight: 0.0, max_rate: 1.0}     # d/dt of -|z_box - z_ref|, clipped, m/s
+  box_height: {weight: 0.0, full_m: 0.10}               # ref low > lifted_m * clip(z_low / full_m, 0, 1)
+  box_not_lifted: {weight: -3.0}                        # ref low > lifted_m * clip((z_low_ref - z_low) / z_low_ref, 0, 1)
+  box_target_distance: {weight: 1.0, std: 0.3}          # exp(-|p_box - p_ref|^2 / std^2)
+  multi_link_contact: {weight: 0.5, min_links: 2}       # >=2 non-hand links, box lifted
+  base_stability: {weight: -0.05}                       # |w_xy|^2 + |g_xy - g_ref_xy|^2 (pelvis)
+  energy: {weight: -2.0e-4}                             # sum |tau * qdot|, W
+  grip: {weight: 1.0, force_scale_n: 20.0}              # off floor * tanh(c_L/s) * tanh(c_R/s), c = inward arm-link force
+  # ref grasp phase * tanh(c_L/s) * tanh(c_R/s) * exp(-(e_xy/xy_std)^2) * exp(-(tilt/tilt_std)^2); not lift-gated
+  squeeze: {weight: 0.3, force_scale_n: 20.0, xy_std_m: 0.10, tilt_std_rad: 0.5}
+  success_bonus: {weight: 20.0, hold_s: 1.0, tol_m: 0.15}
+  fall: {weight: -10.0}                                 # fall_height or fall_orientation
+
+terminations:
+  anchor_pos_z: 0.25              # mjlab tracking
+  anchor_ori: 0.8                 # mjlab tracking
+  ee_body_pos_z: 0.25             # mjlab tracking (feet, wrists)
+  fall_height_m: 0.35             # pelvis z
+  # Pelvis tilt relative to the reference pelvis (reference pitches to 84 deg in pickup).
+  fall_rel_tilt_rad: 1.0          # angle between robot and reference pelvis gravity dirs
+  fall_abs_proj_grav_z: 0.2       # backstop (~101.5 deg); reference max -0.104 (84 deg), train
+  # Large enough to leave ~1 s of a lagging lift before termination (docs/walkthrough.md, box_lost).
+  box_lost_m: 0.75                # |p_box - p_ref| above this
+  box_dropped_m: 0.20             # box lifted earlier this episode, ref box lifted, z_ref - z_box above this
+
+sim:
+  nconmax: 64
+  njmax: 400

@@ -1,0 +1,37 @@
+# DiPLO data pipeline config. Read by boxcarry/data/diplo.py and build_dataset.py.
+# Rationale for every value: docs/walkthrough.md (data section) and docs/data_report.md.
+
+diplo_dir: boxcarry/data/diplo            # hf download Atarilab/diplo-dataset (gitignored)
+motions_out: boxcarry/data/motions        # converted npz (gitignored)
+split_file: boxcarry/data/split.yaml      # committed
+report: docs/data_report.md               # generated
+fps: 50.0
+
+# Reference per motion dir: SBTO solve with the lowest cost in metadata/conversion_meta.json.
+reference: sbto_min_cost
+
+# Box primitive (half extents, m), body frame == DiPLO object frame.
+#  z 0.170: SBTO solves settle the box at z=0.1698 with tilt 0.00 deg (simulated rest).
+#  x,y 0.168: OMOMO largebox scan OBB footprint 0.335 x 0.338 m
+#   (omniretarget/OmniRetarget_Dataset models/largebox/largebox.obj). Inferred, not given by DiPLO.
+box_half_extents: [0.168, 0.168, 0.170]
+
+# Unsimulated interpolation segments (conversion_meta transition_frames [75, 75, 25]).
+head_frames: 75
+tail_frames: 75
+
+# Kinematic-replay filter on the simulated segment [head, T-tail). A dir is dropped if any
+# threshold is exceeded on any frame of it. Head/tail are unsimulated and trimmed on conversion.
+filter:
+  nonhand_box_penetration_m: 0.05     # non-hand robot geom inside the box
+  hand_box_penetration_m: 0.03        # depth of wrist_yaw_link ORIGIN inside the box (capsule depth: report only)
+  robot_floor_penetration_m: 0.02
+  box_floor_penetration_m: 0.02
+  joint_limit_violation_rad: 0.05
+# Contact measurement (bear-hug metric; logged, never used to drop).
+contact:
+  distance_m: 0.01                    # geom-box signed distance below this = in contact
+  lifted_m: 0.05                      # carry frames: box z above its frame-0 z by more than this
+
+# Evaluation hold-out: every D4 augmentation of every clip of this subject.
+heldout_subject: sub7

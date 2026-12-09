@@ -1,0 +1,320 @@
+{
+  "source": [
+    "/home/sid/projects25/src/pluto/sysid/data/arm_chirp_0.pt",
+    "/home/sid/projects25/src/pluto/sysid/data/arm_chirp_0_meta.npz",
+    "/home/sid/projects25/src/pluto/sysid/data/arm_chirp_1.pt",
+    "/home/sid/projects25/src/pluto/sysid/data/arm_chirp_1_meta.npz"
+  ],
+  "installed_pair_shift": 0,
+  "method": "tau_est regressed on kp*(q_des-q)-kd*dq per joint, least squares through the origin, mean of the two runs. Gate: corr>=0.90 and 0.5<=slope<=1.2, else 1.0 (pluto/sysid/scripts/apply_gain_correction.py:21). shiftN pairs state k with command k-N; installed uses installed_pair_shift.",
+  "joints": {
+    "left_shoulder_pitch_joint": {
+      "installed": 0.9716,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9716,
+        "slope_affine_mean": 0.9568,
+        "corr_mean": 0.9929,
+        "slope_origin_arm_chirp_0": 0.9711,
+        "slope_origin_arm_chirp_1": 0.9722,
+        "gated_value": 0.9716
+      },
+      "shift1": {
+        "slope_origin_mean": 1.0157,
+        "slope_affine_mean": 1.003,
+        "corr_mean": 0.997,
+        "slope_origin_arm_chirp_0": 1.0163,
+        "slope_origin_arm_chirp_1": 1.0151,
+        "gated_value": 1.0157
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "left_shoulder_roll_joint": {
+      "installed": 0.9511,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9511,
+        "slope_affine_mean": 0.9649,
+        "corr_mean": 0.9941,
+        "slope_origin_arm_chirp_0": 0.9503,
+        "slope_origin_arm_chirp_1": 0.9518,
+        "gated_value": 0.9511
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9707,
+        "slope_affine_mean": 0.9905,
+        "corr_mean": 0.9984,
+        "slope_origin_arm_chirp_0": 0.9692,
+        "slope_origin_arm_chirp_1": 0.9721,
+        "gated_value": 0.9707
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "left_shoulder_yaw_joint": {
+      "installed": 0.9542,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9542,
+        "slope_affine_mean": 0.9357,
+        "corr_mean": 0.9643,
+        "slope_origin_arm_chirp_0": 0.9486,
+        "slope_origin_arm_chirp_1": 0.9598,
+        "gated_value": 0.9542
+      },
+      "shift1": {
+        "slope_origin_mean": 1.0776,
+        "slope_affine_mean": 1.0564,
+        "corr_mean": 0.9719,
+        "slope_origin_arm_chirp_0": 1.0658,
+        "slope_origin_arm_chirp_1": 1.0894,
+        "gated_value": 1.0776
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "left_elbow_joint": {
+      "installed": 1.0602,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 1.0602,
+        "slope_affine_mean": 1.0182,
+        "corr_mean": 0.987,
+        "slope_origin_arm_chirp_0": 1.0615,
+        "slope_origin_arm_chirp_1": 1.0589,
+        "gated_value": 1.0602
+      },
+      "shift1": {
+        "slope_origin_mean": 1.0765,
+        "slope_affine_mean": 1.0438,
+        "corr_mean": 0.9932,
+        "slope_origin_arm_chirp_0": 1.08,
+        "slope_origin_arm_chirp_1": 1.0731,
+        "gated_value": 1.0765
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "left_wrist_roll_joint": {
+      "installed": 1.0,
+      "credible": false,
+      "shift0": {
+        "slope_origin_mean": 0.6076,
+        "slope_affine_mean": 0.6678,
+        "corr_mean": 0.8593,
+        "slope_origin_arm_chirp_0": 0.5985,
+        "slope_origin_arm_chirp_1": 0.6167,
+        "gated_value": 1.0
+      },
+      "shift1": {
+        "slope_origin_mean": 0.7336,
+        "slope_affine_mean": 0.9003,
+        "corr_mean": 0.7473,
+        "slope_origin_arm_chirp_0": 0.7333,
+        "slope_origin_arm_chirp_1": 0.7338,
+        "gated_value": 1.0
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "left_wrist_pitch_joint": {
+      "installed": 1.0129,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 1.0129,
+        "slope_affine_mean": 0.9944,
+        "corr_mean": 0.9758,
+        "slope_origin_arm_chirp_0": 1.0091,
+        "slope_origin_arm_chirp_1": 1.0168,
+        "gated_value": 1.0129
+      },
+      "shift1": {
+        "slope_origin_mean": 1.0063,
+        "slope_affine_mean": 0.9871,
+        "corr_mean": 0.9912,
+        "slope_origin_arm_chirp_0": 1.0086,
+        "slope_origin_arm_chirp_1": 1.0041,
+        "gated_value": 1.0063
+      },
+      "hw_kp": 16.780000686645508,
+      "hw_kd": 1.0679999589920044
+    },
+    "left_wrist_yaw_joint": {
+      "installed": 0.9204,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9204,
+        "slope_affine_mean": 0.9158,
+        "corr_mean": 0.9629,
+        "slope_origin_arm_chirp_0": 0.9108,
+        "slope_origin_arm_chirp_1": 0.9299,
+        "gated_value": 0.9204
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9836,
+        "slope_affine_mean": 0.9789,
+        "corr_mean": 0.9832,
+        "slope_origin_arm_chirp_0": 0.9901,
+        "slope_origin_arm_chirp_1": 0.9771,
+        "gated_value": 0.9836
+      },
+      "hw_kp": 16.780000686645508,
+      "hw_kd": 1.0679999589920044
+    },
+    "right_shoulder_pitch_joint": {
+      "installed": 0.9744,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9744,
+        "slope_affine_mean": 0.9731,
+        "corr_mean": 0.9962,
+        "slope_origin_arm_chirp_0": 0.976,
+        "slope_origin_arm_chirp_1": 0.9728,
+        "gated_value": 0.9744
+      },
+      "shift1": {
+        "slope_origin_mean": 1.0049,
+        "slope_affine_mean": 1.0035,
+        "corr_mean": 0.9986,
+        "slope_origin_arm_chirp_0": 1.0044,
+        "slope_origin_arm_chirp_1": 1.0054,
+        "gated_value": 1.0049
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "right_shoulder_roll_joint": {
+      "installed": 0.9791,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9791,
+        "slope_affine_mean": 0.9626,
+        "corr_mean": 0.9947,
+        "slope_origin_arm_chirp_0": 0.9788,
+        "slope_origin_arm_chirp_1": 0.9795,
+        "gated_value": 0.9791
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9983,
+        "slope_affine_mean": 0.9838,
+        "corr_mean": 0.9983,
+        "slope_origin_arm_chirp_0": 0.9979,
+        "slope_origin_arm_chirp_1": 0.9987,
+        "gated_value": 0.9983
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "right_shoulder_yaw_joint": {
+      "installed": 0.9808,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9808,
+        "slope_affine_mean": 0.9884,
+        "corr_mean": 0.986,
+        "slope_origin_arm_chirp_0": 0.979,
+        "slope_origin_arm_chirp_1": 0.9827,
+        "gated_value": 0.9808
+      },
+      "shift1": {
+        "slope_origin_mean": 1.04,
+        "slope_affine_mean": 1.0487,
+        "corr_mean": 0.9927,
+        "slope_origin_arm_chirp_0": 1.0394,
+        "slope_origin_arm_chirp_1": 1.0406,
+        "gated_value": 1.04
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "right_elbow_joint": {
+      "installed": 0.9823,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9823,
+        "slope_affine_mean": 1.0022,
+        "corr_mean": 0.9959,
+        "slope_origin_arm_chirp_0": 0.9833,
+        "slope_origin_arm_chirp_1": 0.9814,
+        "gated_value": 0.9823
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9799,
+        "slope_affine_mean": 0.9994,
+        "corr_mean": 0.9978,
+        "slope_origin_arm_chirp_0": 0.9794,
+        "slope_origin_arm_chirp_1": 0.9803,
+        "gated_value": 0.9799
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "right_wrist_roll_joint": {
+      "installed": 0.8564,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.8564,
+        "slope_affine_mean": 0.8549,
+        "corr_mean": 0.9665,
+        "slope_origin_arm_chirp_0": 0.851,
+        "slope_origin_arm_chirp_1": 0.8617,
+        "gated_value": 0.8564
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9431,
+        "slope_affine_mean": 0.9413,
+        "corr_mean": 0.9518,
+        "slope_origin_arm_chirp_0": 0.945,
+        "slope_origin_arm_chirp_1": 0.9412,
+        "gated_value": 0.9431
+      },
+      "hw_kp": 14.25,
+      "hw_kd": 0.9070000052452087
+    },
+    "right_wrist_pitch_joint": {
+      "installed": 1.0014,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 1.0014,
+        "slope_affine_mean": 1.0093,
+        "corr_mean": 0.9879,
+        "slope_origin_arm_chirp_0": 1.0104,
+        "slope_origin_arm_chirp_1": 0.9924,
+        "gated_value": 1.0014
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9569,
+        "slope_affine_mean": 0.9625,
+        "corr_mean": 0.9954,
+        "slope_origin_arm_chirp_0": 0.9562,
+        "slope_origin_arm_chirp_1": 0.9576,
+        "gated_value": 0.9569
+      },
+      "hw_kp": 16.780000686645508,
+      "hw_kd": 1.0679999589920044
+    },
+    "right_wrist_yaw_joint": {
+      "installed": 0.9427,
+      "credible": true,
+      "shift0": {
+        "slope_origin_mean": 0.9427,
+        "slope_affine_mean": 0.9464,
+        "corr_mean": 0.9907,
+        "slope_origin_arm_chirp_0": 0.9386,
+        "slope_origin_arm_chirp_1": 0.9468,
+        "gated_value": 0.9427
+      },
+      "shift1": {
+        "slope_origin_mean": 0.9855,
+        "slope_affine_mean": 0.9909,
+        "corr_mean": 0.9949,
+        "slope_origin_arm_chirp_0": 0.9841,
+        "slope_origin_arm_chirp_1": 0.9869,
+        "gated_value": 0.9855
+      },
+      "hw_kp": 16.780000686645508,
+      "hw_kd": 1.0679999589920044
+    }
+  }
+}

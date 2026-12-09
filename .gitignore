@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+*.egg-info/
+
+# training output
+logs/
+outputs/
+wandb/
+*.pt
+*.onnx
+*.mp4
+*.gif
+videos/
+
+# DiPLO download and derived bulk data
+boxcarry/data/*
+!boxcarry/data/.gitkeep
+!boxcarry/data/*.py
+!boxcarry/data/*.yaml
+
+MUJOCO_LOG.TXT
+*.log
+*.tfevents*
+
+# editors / OS / local tooling
+.vscode/
+.idea/
+.DS_Store
+.venv/
+.claude/settings.local.json
+
+# local assistant config
+CLAUDE.md
