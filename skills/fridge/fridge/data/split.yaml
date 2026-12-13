@@ -1,0 +1,373 @@
+generated_by: fridge/data/retarget.py
+motions_dir: fridge/data/motions
+heldout_participants:
+- p11
+- p21
+- p29
+heldout_rule: 'fixed (chosen in M0b v1: first 3 participants with both left- and right-hand
+  clips, by clip count desc then id)'
+participants:
+  p1:
+  - s1_3180
+  p3:
+  - s13_960
+  p4:
+  - s16_1890
+  - s17_300
+  - s18_3450
+  - s20_3000
+  p5:
+  - s21_1170
+  - s21_2250
+  p6:
+  - s28_2250
+  - s33_2100
+  p7:
+  - s35_2520
+  - s36_690
+  - s39_390
+  p9:
+  - s46_1830
+  - s46_4500
+  p10:
+  - s49_1260
+  p11:
+  - s55_4230
+  - s57_3030
+  - s57_690
+  - s59_2970
+  p12:
+  - s65_240
+  p13:
+  - s67_2001
+  p15:
+  - s80_2790
+  p19:
+  - s96_4050
+  p20:
+  - s101_1290
+  - s101_3264
+  - s103_720
+  - s99_1320
+  p21:
+  - s104_2970
+  - s108_573
+  - s110_3720
+  - s110_5601
+  p22:
+  - s111_1260
+  - s116_2760
+  p23:
+  - s118_3270
+  p24:
+  - s126_2250
+  - s127_660
+  p25:
+  - s134_3330
+  - s135_270
+  p26:
+  - s137_2010
+  p27:
+  - s145_3420
+  - s146_2820
+  - s148_3210
+  p28:
+  - s152_720
+  p29:
+  - s158_3240
+  - s160_3240
+  - s163_3810
+  p30:
+  - s164_4410
+  p33:
+  - s181_750
+  - s182_3669
+  p34:
+  - s187_2010
+  - s188_240
+  - s189_3390
+  p35:
+  - s190_3600
+  - s191_690
+  - s195_3630
+  p36:
+  - s196_4110
+  - s198_2910
+  p37:
+  - s200_1830
+train:
+- s101_1290
+- s101_3264
+- s103_720
+- s111_1260
+- s116_2760
+- s118_3270
+- s126_2250
+- s134_3330
+- s135_270
+- s137_2010
+- s13_960
+- s145_3420
+- s146_2820
+- s148_3210
+- s152_720
+- s164_4410
+- s16_1890
+- s17_300
+- s181_750
+- s182_3669
+- s187_2010
+- s189_3390
+- s190_3600
+- s191_690
+- s195_3630
+- s196_4110
+- s198_2910
+- s200_1830
+- s21_1170
+- s21_2250
+- s28_2250
+- s33_2100
+- s35_2520
+- s36_690
+- s39_390
+- s46_1830
+- s46_4500
+- s49_1260
+- s65_240
+- s67_2001
+- s80_2790
+- s96_4050
+- s99_1320
+eval:
+- s104_2970
+- s108_573
+- s110_3720
+- s110_5601
+- s158_3240
+- s160_3240
+- s163_3810
+- s55_4230
+- s57_3030
+- s57_690
+- s59_2970
+hands:
+  s1_3180: right
+  s101_1290: left
+  s101_3264: left
+  s103_720: left
+  s104_2970: left
+  s108_573: right
+  s110_3720: right
+  s110_5601: right
+  s111_1260: left
+  s116_2760: left
+  s118_3270: right
+  s126_2250: right
+  s127_660: right
+  s13_960: right
+  s134_3330: left
+  s135_270: left
+  s137_2010: left
+  s145_3420: left
+  s146_2820: left
+  s148_3210: left
+  s152_720: left
+  s158_3240: left
+  s16_1890: right
+  s160_3240: left
+  s163_3810: right
+  s164_4410: right
+  s17_300: right
+  s18_3450: right
+  s181_750: right
+  s182_3669: right
+  s187_2010: left
+  s188_240: right
+  s189_3390: left
+  s190_3600: left
+  s191_690: left
+  s195_3630: left
+  s196_4110: left
+  s198_2910: left
+  s20_3000: right
+  s200_1830: right
+  s21_1170: left
+  s21_2250: left
+  s28_2250: left
+  s33_2100: left
+  s35_2520: right
+  s36_690: right
+  s39_390: right
+  s46_1830: right
+  s46_4500: right
+  s49_1260: left
+  s55_4230: left
+  s57_690: right
+  s57_3030: right
+  s59_2970: right
+  s65_240: left
+  s67_2001: left
+  s80_2790: right
+  s96_4050: right
+  s99_1320: left
+dropped: []
+train_all:
+- s101_1290
+- s101_3264
+- s103_720
+- s111_1260
+- s116_2760
+- s118_3270
+- s126_2250
+- s127_660
+- s134_3330
+- s135_270
+- s137_2010
+- s13_960
+- s145_3420
+- s146_2820
+- s148_3210
+- s152_720
+- s164_4410
+- s16_1890
+- s17_300
+- s181_750
+- s182_3669
+- s187_2010
+- s188_240
+- s189_3390
+- s18_3450
+- s190_3600
+- s191_690
+- s195_3630
+- s196_4110
+- s198_2910
+- s1_3180
+- s200_1830
+- s20_3000
+- s21_1170
+- s21_2250
+- s28_2250
+- s33_2100
+- s35_2520
+- s36_690
+- s39_390
+- s46_1830
+- s46_4500
+- s49_1260
+- s65_240
+- s67_2001
+- s80_2790
+- s96_4050
+- s99_1320
+excluded:
+  s127_660: drag gate (5.69 cm)
+  s188_240: drag gate (14.67 cm)
+  s18_3450: drag gate (80.89 cm)
+  s1_3180: drag gate (12.56 cm)
+  s20_3000: reference door closing at clip end (49.8 deg), free coast ends below 60 deg
+excluded_rule: train clips failing the skate or drag gate, or listed in MANUAL_EXCLUDE (check_retarget.py)
+eval_notes:
+  s108_573: 'reference door 59.1 deg at clip end; free coast below 60 deg: reference alone cannot meet the end-angle criterion'
+  s110_3720: 'reference door 52.3 deg at clip end, closing; free coast below 60 deg: reference alone cannot meet the end-angle criterion'
+eval_gate_status:
+  s104_2970:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s108_573:
+    hand: true
+    limits: true
+    skate: true
+    drag: false
+    pen: true
+    step: true
+    subpen: true
+    all: false
+  s110_3720:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s110_5601:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s158_3240:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s160_3240:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s163_3810:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s55_4230:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s57_3030:
+    hand: true
+    limits: true
+    skate: true
+    drag: false
+    pen: true
+    step: true
+    subpen: true
+    all: false
+  s57_690:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true
+  s59_2970:
+    hand: true
+    limits: true
+    skate: true
+    drag: true
+    pen: true
+    step: true
+    subpen: true
+    all: true

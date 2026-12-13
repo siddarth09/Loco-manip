@@ -1,0 +1,1171 @@
+seq,start,end,obj,text,lifted,carry_s,both_hands_frac,left_frac,right_frac,pick_z_m,place_z_m,obj_travel_m,pelvis_travel_m,max_lift_m
+s1,660,840,pot,Take out pot from cabinet,True,2.17,1.0,1.0,1.0,0.177,1.083,0.517,0.212,0.907
+s1,840,960,pot,Put pot on gas stove,True,1.27,1.0,1.0,1.0,1.083,1.102,0.938,0.672,0.131
+s1,1530,1710,pot,Put ingredients in pot,False,,,,,,,,,
+s1,1980,2100,pot,Put ingredients in pot,False,,,,,,,,,
+s1,3240,3360,bowl,Take out bowl from refrigerator,True,2.3,0.52,0.65,0.87,0.549,0.695,0.493,0.103,0.146
+s1,3420,3630,bowl,Put bowl on washing machine,True,6.53,0.65,0.86,0.76,0.74,0.839,2.409,2.618,0.254
+s1,3930,3990,pot,Put pot on gas stove,True,1.83,1.0,1.0,1.0,0.92,0.94,0.313,0.219,0.216
+s1,4050,4200,bowl,Move bowl from washing machine to table,True,3.2,0.81,0.81,1.0,0.84,0.855,1.46,1.122,0.289
+s10,360,570,cup,Move cup from table to desk,True,2.47,0.0,0.0,1.0,0.909,0.924,1.695,1.422,0.126
+s10,1560,1740,book,Move book from desk to bookshelf,True,4.43,0.05,0.96,0.05,0.716,0.811,1.62,0.697,0.432
+s10,2580,2730,kettle,Move kettle from table to sink,True,2.13,0.0,0.0,1.0,0.722,0.74,1.665,0.339,0.411
+s100,150,300,pan,Move pan from gas stove to table,True,1.23,0.0,0.0,1.0,0.938,0.948,1.377,0.244,0.394
+s101,180,330,cup,Move cup from desk to table,True,2.6,0.76,1.0,0.76,0.719,0.737,1.788,1.233,0.302
+s101,1020,1110,cuttingboard,Take out cutting board and knife from cabinet,True,1.37,0.0,1.0,0.0,0.052,0.77,0.441,0.029,0.718
+s101,1137,1230,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s101,1440,1491,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s101,1900,2049,pot,Take out pot from cabinet,True,1.8,0.0,0.0,1.0,0.206,0.499,0.523,0.022,0.293
+s101,2100,2214,pot,Put pot on gas stove,True,3.43,0.86,0.86,0.86,0.834,0.939,0.647,0.679,0.365
+s101,3300,3344,bowl,Take out bowl from refrigerator,True,1.07,0.0,1.0,0.0,0.416,0.705,0.57,0.121,0.289
+s101,3450,3570,bowl,Put bowl in sink,True,2.23,0.3,0.3,1.0,0.937,0.95,0.529,0.292,0.224
+s101,3769,3920,bowl,Move bowl from sink to table,True,1.67,1.0,1.0,1.0,0.848,0.865,1.279,0.294,0.216
+s101,4440,4578,kettle,Move kettle from desk to table,True,2.07,0.0,1.0,0.0,0.717,0.736,2.225,0.614,0.382
+s103,200,330,kettle,Move kettle from desk to table,True,2.17,0.0,0.0,1.0,0.718,0.735,1.674,0.511,0.326
+s103,422,527,cuttingboard,Take out cutting board and knife from cabinet,True,3.07,0.0,1.0,0.0,0.117,0.851,0.415,0.015,0.734
+s103,555,625,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s103,840,900,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s103,1214,1332,pot,Take out pot from cabinet,True,1.43,0.0,0.0,1.0,0.202,0.58,0.614,0.239,0.378
+s103,1367,1470,pot,Put pot on gas stove,True,3.37,0.8,0.8,0.8,0.849,0.938,0.723,0.46,0.315
+s103,2957,3000,pot,Put ingredients in pot,False,,,,,,,,,
+s103,3210,3342,pot,Move pot from gas stove to table,True,1.6,1.0,1.0,1.0,0.938,0.958,1.287,0.265,0.354
+s103,4320,4429,cup,Move cup from desk to table,True,1.4,0.0,0.0,1.0,0.717,0.734,1.635,0.44,0.213
+s104,450,630,cup,Move cup from table to desk,True,2.37,0.0,0.0,1.0,0.721,0.74,1.471,0.505,0.341
+s104,1830,2040,laptop,Move laptop from table to desk,True,5.07,0.7,1.0,0.7,0.72,0.736,1.856,0.647,0.328
+s104,2490,2640,cuttingboard,Take out cutting board and knife from cabinet,True,0.93,1.0,1.0,1.0,0.27,0.703,0.377,0.268,0.432
+s104,2640,2730,cuttingboard,Put cutting board and knife in sink,True,3.0,0.91,0.93,0.91,0.703,0.859,0.406,0.255,0.228
+s104,3360,3420,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s104,3930,4080,pan,Take out pan from cabinet,True,2.07,0.16,0.16,1.0,0.144,0.98,0.53,0.281,0.836
+s104,4080,4230,pan,Put pan on gas stove,True,1.5,0.29,0.29,1.0,0.98,0.991,0.604,0.349,0.256
+s105,930,990,bowl,Take out bowl from refrigerator,True,0.63,0.0,1.0,0.0,0.428,0.48,0.498,0.158,0.052
+s105,1380,1500,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s105,2850,2894,kettle,Move kettle from desk to sink,False,,,,,,,,,
+s105,2894,2970,kettle,Put kettle in sink,False,,,,,,,,,
+s105,3480,3630,cup,Move cup from desk to sink,True,2.73,0.51,0.68,0.83,0.718,1.076,1.843,0.562,0.423
+s105,3630,3810,cup,Put cup in sink,True,0.4,0.42,0.42,1.0,1.076,1.086,0.616,0.165,0.063
+s106,3360,3600,cuttingboard,Take out cutting board and knife from cabinet,True,3.67,0.46,0.47,0.75,0.257,0.861,0.032,0.104,0.718
+s106,3990,4043,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s106,4380,4500,pot,Take out pot from cabinet,True,1.33,0.0,0.0,1.0,0.181,0.655,0.381,0.152,0.473
+s106,4710,4860,pot,Put pot on gas stove,True,4.47,0.75,0.78,0.75,0.848,0.944,0.607,0.408,0.4
+s107,759,831,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s107,1380,1530,pot,Move pot from gas stove to table,True,1.87,1.0,1.0,1.0,0.944,0.945,1.243,0.251,0.301
+s108,240,360,cuttingboard,Take out cutting board and knife from cabinet,True,2.67,0.9,0.9,1.0,0.166,0.87,0.425,0.132,0.703
+s108,360,450,cuttingboard,Put cutting board and knife in sink,True,0.63,1.0,1.0,1.0,0.87,0.884,0.414,0.254,0.07
+s108,750,799,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s108,1050,1230,pot,Take out pot from cabinet,True,1.4,1.0,1.0,1.0,0.245,0.934,0.564,0.097,0.689
+s108,1230,1334,pot,Put pot on gas stove,True,2.07,1.0,1.0,1.0,0.934,0.954,1.069,0.245,0.29
+s108,1926,2026,cuttingboard,Put cutting board and knife on sink,False,,,,,,,,,
+s108,2490,2625,pot,Move pot from gas stove to table,True,1.43,1.0,1.0,1.0,0.942,0.96,1.248,0.171,0.35
+s108,2772,2910,cup,Move cup from desk to table,True,2.07,0.0,0.0,1.0,0.717,0.734,1.909,0.423,0.328
+s108,3750,3840,kettle,Move kettle from desk to table,True,0.27,0.0,0.0,1.0,1.009,1.026,0.884,0.233,0.031
+s109,990,1242,laptop,Move laptop from desk to table,True,3.17,1.0,1.0,1.0,0.721,0.74,1.682,0.939,0.201
+s109,1729,1894,cup,Move cup from table to sink,True,3.57,0.0,0.0,1.0,0.909,0.922,1.792,1.492,0.204
+s109,3193,3341,kettle,Move kettle from table to sink,True,1.83,0.0,0.0,1.0,0.722,0.741,1.352,1.218,0.243
+s11,540,660,book,Move book from bookshelf to table,True,1.77,0.0,1.0,0.0,0.815,0.82,1.722,0.562,0.371
+s11,1680,1860,cup,Move cup from table to desk,True,3.1,0.06,0.06,1.0,0.721,0.738,1.226,0.185,0.208
+s11,2430,2520,kettle,Move kettle from table to sink,True,1.3,0.0,0.0,1.0,0.722,0.739,1.418,0.532,0.226
+s11,2640,2790,book,Move book from desk to bookshelf,True,3.43,0.24,0.83,0.24,0.717,0.813,1.672,0.857,0.334
+s11,3630,3720,cuttingboard,Take out cutting board and knife from cabinet,True,0.83,1.0,1.0,1.0,0.232,0.762,0.47,0.123,0.529
+s11,3780,3840,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s11,4020,4110,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s110,215,360,kettle,Move kettle from table to desk,True,2.37,0.0,0.0,1.0,0.723,0.739,1.968,1.098,0.269
+s110,1328,1620,laptop,Move laptop from table to desk,True,5.67,0.62,0.62,1.0,0.719,0.729,1.665,0.594,0.395
+s110,3390,3524,cuttingboard,Take out cutting board and knife from cabinet,True,1.63,1.0,1.0,1.0,0.282,0.898,0.232,0.193,0.617
+s110,3524,3575,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s110,3888,3930,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s110,4200,4350,pan,Take out pan from cabinet,True,2.73,0.0,0.0,1.0,0.182,1.021,0.587,0.197,0.839
+s110,4350,4440,pan,Put pan on gas stove,True,0.83,0.0,0.0,1.0,1.021,1.026,0.58,0.22,0.215
+s110,4800,4920,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s110,5007,5124,pot,Take out pot from cabinet,True,1.03,1.0,1.0,1.0,0.207,0.778,0.647,0.055,0.571
+s110,5124,5250,pot,Put pot on gas stove,True,4.17,0.92,0.93,0.92,0.778,0.941,1.225,0.915,0.499
+s110,5815,5850,pot,Put ingredients in pot,False,,,,,,,,,
+s111,300,520,cup,Move cup from desk to table,True,3.63,0.0,0.0,1.0,0.719,0.737,1.971,1.2,0.328
+s111,750,889,cuttingboard,Take out cutting board and knife from cabinet,True,2.27,1.0,1.0,1.0,0.242,0.926,0.325,0.091,0.684
+s111,889,990,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s111,1500,1580,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s111,2070,2354,pot,Take out pot from cabinet,True,1.5,0.0,0.0,1.0,0.271,0.697,0.701,0.215,0.426
+s111,2413,2526,pot,Put pot on gas stove,True,3.57,0.87,0.91,0.87,0.888,0.94,0.798,0.775,0.311
+s112,420,540,pot,Put ingredients in pot,False,,,,,,,,,
+s112,1050,1298,pot,Move pot from gas stove to table,True,2.57,1.0,1.0,1.0,0.941,0.961,1.386,0.684,0.271
+s112,3990,4186,kettle,Move kettle from table to sink,True,1.27,0.0,1.0,0.0,1.034,1.054,2.043,1.718,0.076
+s112,5700,6000,cup,Move cup from table to sink,True,1.5,0.0,0.0,1.0,1.05,1.068,1.579,1.513,0.036
+s113,277,516,cup,Move cup from table to desk,True,4.47,0.0,0.0,1.0,0.726,0.746,1.385,0.93,0.106
+s113,1737,2040,laptop,Move laptop from table to desk,True,4.43,1.0,1.0,1.0,0.723,0.743,1.799,1.438,0.322
+s113,4622,4757,cuttingboard,Take out cutting board and knife from cabinet,True,2.17,0.4,0.4,1.0,0.269,0.947,0.415,0.059,0.678
+s113,4757,4847,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s114,630,660,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s114,1050,1230,pan,Take out pan from cabinet,True,1.07,0.0,1.0,0.0,0.085,0.536,0.522,0.07,0.45
+s114,1290,1396,pan,Put pan on gas stove,False,,,,,,,,,
+s114,2700,2880,pan,Move pan from gas stove to table,True,1.77,0.0,0.0,1.0,0.944,0.939,1.445,0.282,0.337
+s115,240,600,kettle,Move kettle from table to desk,True,6.4,0.0,0.0,1.0,0.719,0.738,1.558,0.994,0.261
+s115,1290,1560,cup,Move cup from table to desk,True,4.87,0.0,0.0,1.0,0.722,0.741,2.116,1.811,0.286
+s116,690,1020,pot,Take out pot from cabinet,True,3.4,0.48,0.96,0.52,0.184,1.023,0.421,0.223,0.839
+s116,1080,1260,pot,Put pot on gas stove,True,1.63,0.49,0.49,1.0,1.076,1.089,0.436,0.331,0.083
+s116,1680,1770,pot,Put ingredients in pot,False,,,,,,,,,
+s116,2880,2940,bowl,Take out bowl from refrigerator,True,1.17,0.0,1.0,0.0,0.413,0.699,0.595,0.172,0.285
+s116,3000,3090,bowl,Move bowl from refrigerator to gas stove,True,2.97,0.78,0.87,0.91,0.807,1.062,2.138,1.966,0.255
+s116,3330,3420,pan,Move pan from table to gas stove,True,1.07,0.0,1.0,0.0,1.003,1.013,1.13,0.14,0.199
+s116,3420,3600,pot,Move pot from gas stove to table,True,1.63,1.0,1.0,1.0,0.943,0.958,1.212,0.824,0.262
+s117,1260,1350,cup,Move cup from table to desk,True,1.43,0.0,0.0,1.0,0.722,0.738,1.647,0.195,0.367
+s117,1950,2190,cup,Move cup from desk to sink,True,4.23,0.0,1.0,0.0,0.717,0.733,2.557,1.056,0.371
+s117,2340,2550,cuttingboard,Take out cutting board and knife from cabinet,True,5.23,0.0,0.0,0.95,0.143,0.861,0.058,0.092,0.756
+s117,2806,2835,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s117,3180,3240,pan,Take out pan from cabinet,True,0.43,0.0,1.0,0.0,0.187,0.385,0.54,0.176,0.197
+s117,3300,3390,pan,Put pan on gas stove,False,,,,,,,,,
+s117,4320,4530,pan,Move pan from gas stove to table,True,2.63,0.0,0.0,1.0,0.944,0.962,1.447,0.251,0.28
+s117,4860,5148,kettle,Move kettle from desk to sink,True,5.87,0.0,0.0,1.0,0.724,0.741,2.025,0.198,0.418
+s118,1860,2100,cup,Move cup from table to desk,True,5.27,0.0,0.0,1.0,0.904,0.924,1.836,1.588,0.154
+s118,2880,3120,cuttingboard,Take out cutting board and knife from cabinet,True,5.27,0.36,0.46,0.89,0.098,0.852,0.11,0.177,0.863
+s118,3540,3600,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s118,4050,4290,pan,Take out pan from cabinet,True,6.2,0.0,1.0,0.0,0.114,0.512,0.676,0.122,0.398
+s118,4350,4470,pan,Put pan on gas stove,True,1.47,0.0,1.0,0.0,0.961,0.979,0.693,0.697,0.302
+s119,780,810,bowl,Take out bowl from refrigerator,True,0.87,0.0,1.0,0.0,0.433,0.795,0.519,0.054,0.362
+s119,870,960,bowl,Put bowl from refrigerator to table,False,,,,,,,,,
+s119,1050,1200,pan,Move pan from gas stove to table,True,2.87,0.24,1.0,0.24,0.935,1.001,1.28,0.499,0.282
+s119,1320,1530,pan,Put pan in sink,True,2.97,0.0,0.0,1.0,0.914,0.927,1.06,0.716,0.105
+s119,1920,2100,pot,Take out pot from cabinet,True,1.93,0.67,0.67,1.0,0.264,0.99,0.562,0.084,0.73
+s119,2160,2340,pot,Put pot on gas stove,True,2.6,0.85,0.85,1.0,0.985,1.003,0.563,0.205,0.119
+s119,3090,3330,pot,Move pot from gas stove to table,True,3.1,1.0,1.0,1.0,0.937,0.946,1.017,0.28,0.259
+s119,4110,4470,cup,Move cup from desk to sink,True,7.0,0.0,0.0,1.0,0.719,0.738,1.99,1.037,0.277
+s119,4710,5010,kettle,Move kettle from table to sink,True,5.6,0.0,0.0,1.0,0.721,0.74,1.672,0.14,0.4
+s12,150,360,book,Move book from bookshelf to table,True,4.77,0.37,1.0,0.37,0.813,0.832,1.689,0.545,0.327
+s12,1500,1680,cup,Move cup from table to desk,True,5.67,0.0,0.95,0.0,0.725,0.758,1.541,1.287,0.221
+s12,3780,3900,kettle,Move kettle from table to sink,True,1.9,0.0,0.0,1.0,0.721,0.741,1.403,0.29,0.393
+s120,150,420,kettle,Move kettle from table to desk,True,5.53,0.0,0.0,1.0,0.722,0.739,2.026,1.077,0.264
+s120,1050,1380,cup,Move cup from table to desk,True,6.07,0.0,0.0,1.0,0.721,0.74,2.378,1.15,0.249
+s120,2370,2580,cup,Move cup from desk to sink,False,,,,,,,,,
+s120,2580,2850,kettle,Move kettle from desk to sink,True,4.13,0.0,0.0,1.0,0.719,0.737,2.062,0.394,0.3
+s120,2910,3060,cuttingboard,Take out cutting board and knife from cabinet,True,1.03,0.0,0.0,1.0,0.175,0.725,0.634,0.069,0.55
+s120,3630,3660,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s120,3930,4020,pan,Take out pan from cabinet,True,0.73,0.0,1.0,0.0,0.166,0.293,0.314,0.049,0.127
+s120,4080,4230,pan,Put pan on gas stove,True,4.67,0.32,0.51,0.74,0.616,0.935,1.259,1.203,0.625
+s121,450,750,cup,Move cup from table to desk,True,5.2,0.0,1.0,0.0,0.723,0.742,1.74,1.452,0.309
+s121,1260,1470,cuttingboard,Take out cutting board and knife from cabinet,True,1.9,0.0,0.0,1.0,0.104,0.666,0.618,0.074,0.561
+s121,2070,2100,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s121,2520,2580,pan,Take out pan from cabinet,True,1.5,0.0,1.0,0.0,0.128,0.565,0.595,0.057,0.44
+s121,2610,2760,pan,Put pan on gas stove,True,4.93,0.0,0.89,0.0,0.606,0.935,1.102,1.124,0.594
+s121,3510,3600,pot,Take out pot from cabinet,True,2.2,0.0,0.0,1.0,0.104,0.669,0.572,0.062,0.565
+s121,3660,3780,pot,Put pot on gas stove,True,1.6,0.67,0.67,1.0,1.013,1.025,0.552,0.404,0.136
+s121,4200,4260,pot,Put ingredients in pot,False,,,,,,,,,
+s122,480,540,bowl,Take out bowl from refrigerator,True,0.23,0.0,1.0,0.0,0.468,0.557,0.475,0.031,0.089
+s122,780,900,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s122,900,1140,pot,Move pot from gas stove to table,True,3.6,1.0,1.0,1.0,0.933,0.943,1.399,0.519,0.288
+s122,1140,1290,kettle,Move kettle from table to sink,True,1.9,0.0,0.0,1.0,0.724,0.742,1.158,0.421,0.22
+s122,2940,3150,cup,Move cup from desk to sink,False,,,,,,,,,
+s123,450,630,cup,Move cup from table to desk,True,2.23,1.0,1.0,1.0,0.721,0.737,1.447,0.107,0.281
+s123,810,1020,cuttingboard,Take out cutting board and knife from cabinet,True,4.47,0.54,0.59,0.93,0.172,0.847,0.014,0.343,0.766
+s123,1440,1500,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s123,1815,1965,pan,Take out pan from cabinet,True,1.83,0.0,0.0,1.0,0.118,0.783,0.66,0.069,0.665
+s123,2023,2160,pan,Put pan on gas stove,True,1.13,0.0,0.0,1.0,1.039,1.049,0.54,0.517,0.173
+s123,3284,3540,pan,Move pan from gas stove to table,True,4.3,1.0,1.0,1.0,0.935,0.946,1.363,1.346,0.294
+s123,4500,4710,kettle,Move kettle from table to desk,True,2.13,1.0,1.0,1.0,0.722,0.742,1.585,0.297,0.362
+s125,240,450,kettle,Move kettle from table to desk,True,2.8,1.0,1.0,1.0,0.722,0.742,1.665,0.617,0.276
+s125,930,1110,cup,Move cup from table to desk,True,3.07,0.37,0.37,1.0,0.72,0.739,2.334,0.854,0.353
+s125,2054,2280,laptop,Move laptop from desk to table,True,3.13,1.0,1.0,1.0,0.718,0.737,1.803,0.797,0.322
+s125,3300,3600,cuttingboard,Take out cutting board and knife from cabinet,True,3.9,0.91,0.93,0.98,0.206,0.847,0.151,0.199,0.732
+s125,3944,4020,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s125,4380,4453,pan,Take out pan from cabinet,True,0.97,0.0,1.0,0.0,0.153,0.421,0.514,0.013,0.268
+s125,4500,4650,pan,Put pan on gas stove,True,4.93,0.53,0.57,0.63,0.705,0.934,1.237,1.048,0.5
+s126,570,810,pot,Take out pot from cabinet,True,2.17,0.91,0.91,1.0,0.203,1.214,0.509,0.029,1.011
+s126,810,930,pot,Put pot on gas stove,False,,,,,,,,,
+s126,1395,1440,pot,Put ingredients in pot,False,,,,,,,,,
+s126,2310,2370,bowl,Take out bowl from refrigerator,True,0.43,0.0,1.0,0.0,0.403,0.608,0.51,0.026,0.206
+s126,2730,2880,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s126,2910,3060,pot,Move pot from gas stove to table,True,1.3,1.0,1.0,1.0,0.939,0.948,1.411,0.091,0.212
+s127,253,510,cuttingboard,Take out cutting board and knife from cabinet,True,4.97,0.68,0.95,0.72,0.13,0.85,0.036,0.369,0.804
+s127,990,1080,pan,Take out pan from cabinet,True,0.47,0.0,0.0,1.0,0.206,0.348,0.269,0.161,0.141
+s127,1140,1230,pan,Put pan on gas stove,True,1.43,0.0,0.0,1.0,0.969,0.984,0.795,0.813,0.232
+s127,2685,2760,pan,Put ingredients in pan,False,,,,,,,,,
+s127,2910,3090,pan,Move pan from gas stove to table,True,1.83,1.0,1.0,1.0,0.937,0.95,1.503,0.429,0.308
+s127,4110,4290,laptop,Move laptop from table to desk,True,3.67,1.0,1.0,1.0,0.72,0.734,1.748,0.284,0.358
+s129,180,390,cup,Move cup from table to desk,True,3.0,0.64,0.64,1.0,0.72,0.736,2.384,1.045,0.24
+s129,1710,1920,cuttingboard,Take out cutting board and knife from cabinet,True,2.93,0.31,1.0,0.31,0.182,0.851,0.076,0.183,0.749
+s129,2190,2250,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s129,2534,2640,pan,Take out pan from cabinet,True,1.83,0.0,0.0,1.0,0.166,0.949,1.035,0.11,0.783
+s129,2670,2760,pan,Put pan on gas stove,True,0.77,0.0,0.0,1.0,1.017,1.019,0.564,0.29,0.184
+s129,3420,3570,pan,Move pan from gas stove to table,True,1.67,0.84,0.84,1.0,0.936,0.941,1.398,0.213,0.292
+s13,300,480,cuttingboard,Take out cutting board and knife from cabinet,True,2.0,0.0,0.0,1.0,0.204,0.928,0.742,0.052,0.725
+s13,510,600,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s13,1650,1800,pan,Take out pan from cabinet,True,2.33,0.0,0.0,1.0,0.206,0.586,0.606,0.015,0.383
+s13,1830,2010,pan,Put pan on gas stove,True,5.7,0.45,0.49,0.92,0.642,0.941,0.872,0.167,0.642
+s13,2340,2520,pan,Put ingredients in pan,False,,,,,,,,,
+s13,3270,3390,pan,Put ingredients in pan,False,,,,,,,,,
+s13,3630,3810,pan,Move pan from gas stove to table,True,2.37,0.0,0.0,1.0,0.941,0.944,1.401,0.298,0.235
+s130,120,270,kettle,Move kettle from table to desk,True,1.83,0.0,1.0,0.0,0.722,0.738,1.74,0.43,0.344
+s130,300,480,cup,Move cup from table to desk,True,2.5,0.0,1.0,0.0,0.72,0.737,1.959,0.266,0.354
+s130,1500,1740,cuttingboard,Take out cutting board and knife from cabinet,True,5.03,0.59,0.59,1.0,0.206,0.846,0.056,0.129,0.727
+s130,2415,2460,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s130,2850,3000,pan,Take out pan from cabinet,True,3.6,0.0,0.0,1.0,0.076,0.941,0.767,0.15,0.864
+s130,3150,3270,pan,Put pan on gas stove,False,,,,,,,,,
+s131,973,1050,pan,Put ingredients in pan,False,,,,,,,,,
+s131,1470,1650,pan,Move pan from gas stove to table,True,1.6,0.0,1.0,0.0,0.936,0.948,1.045,0.303,0.328
+s131,2280,2370,kettle,Move kettle from desk to sink,True,1.5,0.0,1.0,0.0,0.719,0.991,1.697,1.203,0.284
+s131,2370,2490,kettle,Put kettle in sink,False,,,,,,,,,
+s131,3750,3810,cup,Move cup from desk to sink,True,1.37,0.0,0.0,1.0,0.718,0.73,0.807,0.234,0.199
+s131,3840,3930,cup,Put cup in sink,False,,,,,,,,,
+s132,1230,1380,kettle,Move kettle from desk to table,True,1.83,0.0,1.0,0.0,0.719,0.739,1.329,0.283,0.375
+s132,1410,1575,cup,Move cup from desk to table,True,2.13,0.0,1.0,0.0,0.717,0.736,1.97,0.303,0.267
+s132,2550,2596,cup,Move cup from table to sink,True,0.27,0.0,1.0,0.0,1.0,1.018,1.182,1.045,0.03
+s132,2596,2670,cup,Put cup in sink,False,,,,,,,,,
+s132,3390,3465,kettle,Move kettle from table to sink,True,0.9,0.0,1.0,0.0,0.72,0.986,0.677,1.329,0.266
+s132,3465,3570,kettle,Put kettle in sink,True,0.3,0.0,1.0,0.0,0.986,1.004,0.799,0.682,0.04
+s132,3720,4035,cuttingboard,Take out cutting board and knife from cabinet,True,3.2,0.0,0.83,0.0,0.268,0.853,0.067,0.349,0.639
+s132,4455,4530,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s133,494,584,pan,Take out pan from cabinet,True,1.8,0.0,0.43,0.0,0.138,0.257,0.43,0.012,0.118
+s133,630,750,pan,Put pan on gas stove,True,2.03,0.0,1.0,0.0,0.934,0.953,0.78,0.805,0.314
+s133,1500,1650,pot,Take out pot from cabinet,True,1.57,0.0,1.0,0.0,0.231,0.427,0.353,0.149,0.196
+s133,1710,1860,pot,Put pot on gas stove,True,2.53,0.59,1.0,0.59,0.949,0.966,1.218,0.755,0.317
+s133,2520,2580,pot,Put ingredients in pot,False,,,,,,,,,
+s133,3536,3590,bowl,Take out bowl from refrigerator,True,0.67,0.0,1.0,0.0,0.424,0.701,0.656,0.019,0.277
+s133,4320,4470,bowl,Move bowl from sink to table,True,1.27,0.0,1.0,0.0,0.851,0.849,1.288,0.413,0.364
+s133,4470,4620,pot,Move pot from gas stove to table,True,1.57,1.0,1.0,1.0,0.932,0.938,1.33,0.081,0.341
+s134,150,360,kettle,Move kettle from desk to table,True,1.8,0.0,0.0,1.0,0.717,0.735,1.941,0.378,0.442
+s134,390,540,cup,Move cup from desk to table,True,2.33,0.0,0.0,1.0,0.717,0.735,2.277,0.377,0.393
+s134,1170,1320,cuttingboard,Take out cutting board and knife from cabinet,True,1.17,0.0,1.0,0.0,0.155,0.86,0.419,0.189,0.706
+s134,1770,1800,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s134,2040,2130,pan,Take out pan from cabinet,True,1.4,0.0,1.0,0.0,0.173,0.554,0.713,0.062,0.381
+s134,2160,2310,pan,Put pan on gas stove,True,1.33,0.0,1.0,0.0,1.064,1.079,0.793,1.023,0.112
+s134,2760,2910,pot,Take out pot from cabinet,True,2.87,0.0,1.0,0.0,0.151,0.884,0.765,0.042,0.733
+s134,2940,3060,pot,Put pot on gas stove,True,2.07,0.71,1.0,0.71,0.932,0.951,1.447,0.852,0.275
+s134,3510,3600,pot,Put ingredients in pot,False,,,,,,,,,
+s135,330,375,bowl,Take out bowl from refrigerator,True,0.5,0.0,1.0,0.0,0.415,0.483,0.508,0.027,0.068
+s135,810,930,bowl,Move bowl from gas stove to table,True,1.37,0.41,0.61,0.8,0.869,0.872,1.35,0.315,0.298
+s135,1020,1260,pan,Move pan from gas stove to table,True,3.67,0.0,1.0,0.0,0.936,0.953,1.261,1.325,0.275
+s135,1320,1590,laptop,Move laptop from table to desk,True,3.87,0.91,0.91,1.0,0.721,0.741,2.044,1.244,0.473
+s135,2220,2280,cup,Move cup from table to desk,True,0.37,0.0,0.0,1.0,0.72,0.926,0.081,0.43,0.206
+s135,3464,3500,cup,Move cup from desk to sink,False,,,,,,,,,
+s135,3500,3570,cup,Put cup in sink,False,,,,,,,,,
+s136,570,720,kettle,Move kettle from table to desk,True,1.93,0.0,1.0,0.0,0.721,0.738,2.049,0.277,0.347
+s136,900,1050,cuttingboard,Take out cutting board and knife from cabinet,True,1.87,0.0,1.0,0.0,0.199,0.856,0.133,0.183,0.71
+s136,1500,1530,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s136,1800,2070,pot,Take out pot from cabinet,True,4.03,0.0,1.0,0.0,0.177,1.025,0.471,0.057,0.847
+s136,2130,2190,pot,Put pot on gas stove,False,,,,,,,,,
+s137,180,390,cup,Move cup from desk to table,True,2.3,0.0,0.0,1.0,0.719,0.737,1.755,0.438,0.403
+s137,1140,1290,kettle,Move kettle from desk to table,True,2.43,0.0,0.0,1.0,0.718,0.737,1.804,0.197,0.422
+s137,1560,1830,cuttingboard,Take out cutting board and knife from cabinet,True,4.4,0.9,0.9,1.0,0.203,0.859,0.068,0.07,0.727
+s137,2280,2340,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s137,2700,2850,pan,Take out pan from cabinet,True,2.63,0.0,0.0,1.0,0.101,0.736,0.606,0.027,0.635
+s137,2970,3090,pan,Put pan on gas stove,False,,,,,,,,,
+s138,390,450,pan,Put ingredients in pan,False,,,,,,,,,
+s138,690,870,pan,Move pan from gas stove to table,True,2.43,0.0,0.0,1.0,0.945,0.947,1.393,0.191,0.271
+s138,1710,2100,laptop,Move laptop from desk to table,True,4.33,1.0,1.0,1.0,0.715,0.734,2.191,0.534,0.481
+s138,2850,3120,cup,Move cup from table to sink,True,4.53,0.43,1.0,0.43,0.864,0.875,1.577,1.331,0.252
+s138,4050,4407,kettle,Move kettle from table to sink,True,5.83,0.0,0.0,1.0,0.721,0.739,1.839,1.23,0.456
+s139,471,690,kettle,Move kettle from table to desk,True,4.13,0.0,1.0,0.0,0.725,0.762,1.916,0.935,0.417
+s139,900,1069,kettle,Move kettle from desk to sink,True,2.93,0.0,1.0,0.0,0.757,0.771,2.291,1.646,0.31
+s139,2010,2190,cup,Move cup from desk to sink,True,3.77,0.26,0.26,1.0,0.719,0.739,1.966,1.208,0.349
+s139,2250,2460,cuttingboard,Take out cutting board and knife from cabinet,True,1.2,0.0,0.0,1.0,0.172,0.716,0.448,0.128,0.544
+s139,2460,2538,cuttingboard,Put cutting board and knife in sink,True,2.6,0.96,0.97,0.99,0.716,0.858,0.436,0.16,0.218
+s139,2864,2940,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s139,3470,3570,pan,Take out pan from cabinet,True,1.63,0.0,0.0,1.0,0.156,0.664,0.683,0.043,0.508
+s139,3618,3750,pan,Put pan on gas stove,True,4.33,0.0,0.0,1.0,0.875,0.945,0.771,0.704,0.351
+s14,360,690,cuttingboard,Take out cutting board and knife from cabinet,True,1.73,0.21,0.21,0.88,0.191,0.737,0.633,0.268,0.546
+s14,690,765,cuttingboard,Put cutting board and knife in sink,True,2.5,0.88,0.89,0.91,0.737,0.856,0.447,0.144,0.21
+s14,1080,1149,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s14,1560,1770,pot,Take out pot from cabinet,True,2.4,0.0,0.0,1.0,0.222,0.638,0.508,0.03,0.415
+s14,1770,1980,pot,Put pot on gas stove,True,6.97,0.0,0.0,0.56,0.638,0.939,1.087,0.15,0.504
+s14,2610,2730,cuttingboard,Put cutting board and knife in sink,True,0.83,1.0,1.0,1.0,1.205,1.217,0.608,0.67,0.077
+s14,3990,4080,pot,Put ingredients in pot,False,,,,,,,,,
+s14,4290,4440,pot,Move pot from gas stove to table,True,2.2,1.0,1.0,1.0,0.939,0.946,1.281,0.227,0.273
+s140,450,570,cuttingboard,Put cutting board and knife in sink,True,0.93,0.0,1.0,0.0,1.06,1.078,0.207,0.099,0.061
+s140,1170,1320,pan,Move pan from gas stove to table,True,1.93,0.0,0.0,1.0,0.945,0.963,1.312,0.675,0.284
+s141,660,810,cuttingboard,Take out cutting board and knife from cabinet,True,3.03,0.78,0.79,0.98,0.165,0.744,0.43,0.048,0.58
+s141,810,870,cuttingboard,Put cutting board and knife in sink,True,2.0,0.87,0.87,1.0,0.744,0.863,0.385,0.211,0.23
+s141,1248,1303,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s141,1650,1950,pot,Take out pot from cabinet,True,3.53,0.91,0.91,1.0,0.128,1.155,0.641,0.461,1.028
+s141,2040,2112,pot,Put pot on gas stove,False,,,,,,,,,
+s141,4040,4110,pot,Put ingredients in pot,False,,,,,,,,,
+s142,150,330,pot,Move pot from gas stove to table,True,2.97,1.0,1.0,1.0,0.941,0.952,1.328,0.389,0.274
+s142,750,900,kettle,Move kettle from table to desk,True,2.13,0.0,1.0,0.0,0.725,0.744,2.046,0.444,0.504
+s142,1350,1620,laptop,Move laptop from table to desk,True,3.93,0.55,1.0,0.55,0.722,0.74,2.252,0.317,0.47
+s142,2319,2460,cup,Move cup from table to desk,True,2.93,0.0,0.0,1.0,0.724,0.739,2.222,1.627,0.345
+s142,2730,2910,kettle,Move kettle from desk to sink,True,4.13,0.0,0.0,1.0,0.73,0.745,2.08,1.595,0.343
+s142,3540,3578,cup,Move cup from desk to sink,False,,,,,,,,,
+s143,180,360,kettle,Move kettle from table to desk,True,3.37,0.72,1.0,0.72,0.726,0.743,1.718,0.512,0.385
+s143,390,540,cup,Move cup from table to desk,True,2.4,0.0,1.0,0.0,0.724,0.742,1.95,0.418,0.434
+s143,930,1050,cuttingboard,Take out cutting board and knife from cabinet,True,0.83,0.0,0.0,1.0,0.177,0.504,0.422,0.105,0.327
+s143,1050,1110,cuttingboard,Put cutting board and knife in sink,True,2.0,0.9,0.9,1.0,0.504,0.861,0.332,0.332,0.479
+s143,1410,1475,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s143,1800,1890,pan,Take out pan from cabinet,True,1.53,0.0,0.0,1.0,0.203,0.959,0.962,0.184,0.755
+s143,1920,2070,pan,Put pan on gas stove,True,1.57,0.0,0.0,1.0,0.974,0.992,0.667,0.489,0.256
+s143,2190,2400,pan,Put pan in cabinet,True,1.27,0.0,0.0,1.0,0.945,0.964,0.577,0.794,0.292
+s143,2460,2700,pot,Take out pot from cabinet,True,2.33,0.0,0.0,1.0,0.205,0.857,0.927,0.276,0.652
+s143,2700,2910,pot,Put pot on gas stove,True,6.77,0.18,0.23,0.95,0.857,0.945,0.751,0.742,0.323
+s143,3930,3990,bowl,Take out bowl from refrigerator,True,0.9,0.0,1.0,0.0,0.405,0.603,0.458,0.068,0.197
+s143,4440,4590,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s144,1560,1770,laptop,Move laptop from desk to table,True,5.07,0.35,1.0,0.35,0.717,0.736,1.725,1.26,0.482
+s145,1950,2160,kettle,Move kettle from table to desk,True,2.67,0.0,1.0,0.0,0.723,0.741,1.629,0.471,0.285
+s145,2670,3030,cuttingboard,Take out cutting board and knife from cabinet,True,2.67,0.75,0.75,1.0,0.264,0.896,0.379,0.006,0.633
+s145,3030,3090,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s145,3660,3750,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s145,4140,4440,pan,Take out pan from cabinet,True,5.93,0.0,0.94,0.0,0.267,0.41,0.693,0.204,0.143
+s145,4470,4680,pan,Put pan on gas stove,True,5.83,0.0,1.0,0.0,0.49,0.936,1.147,0.767,0.768
+s146,456,660,pot,Take out pot from cabinet,True,2.17,1.0,1.0,1.0,0.217,0.867,0.517,0.075,0.65
+s146,660,780,pot,Put pot on gas stove,True,3.97,0.96,0.96,0.98,0.867,0.932,1.172,0.557,0.389
+s146,1255,1307,pot,Put ingredients in pot,False,,,,,,,,,
+s146,2910,3000,bowl,Take out bowl from refrigerator,True,1.4,0.0,1.0,0.0,0.404,0.735,0.65,0.116,0.331
+s146,3690,3900,pot,Move pot from gas stove to table,True,2.17,1.0,1.0,1.0,0.931,0.943,1.416,0.03,0.241
+s146,4650,4800,cup,Move cup from table to desk,True,3.37,0.0,1.0,0.0,0.722,0.742,1.919,0.457,0.399
+s147,824,990,kettle,Move kettle from desk to sink,True,2.93,0.0,1.0,0.0,0.718,0.736,2.132,1.567,0.306
+s147,1710,2007,cup,Move cup from desk to sink,True,4.17,0.0,0.0,1.0,0.75,0.769,2.023,1.641,0.35
+s148,570,701,kettle,Move kettle from desk to table,True,2.33,0.0,1.0,0.0,0.718,0.737,1.882,0.544,0.348
+s148,810,930,cup,Move cup from desk to table,True,2.33,0.0,1.0,0.0,0.718,0.737,1.595,0.452,0.28
+s148,2070,2190,book,Move book from bookshelf to table,True,2.13,0.58,0.58,1.0,0.827,0.934,1.086,0.951,0.211
+s148,2832,2937,cuttingboard,Take out cutting board and knife from cabinet,True,1.3,0.0,0.0,1.0,0.151,0.71,0.475,0.199,0.559
+s148,2937,3000,cuttingboard,Put cutting board and knife in sink,True,2.1,0.0,0.0,0.95,0.71,0.85,0.497,0.19,0.259
+s148,3420,3510,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s148,3900,4110,pot,Take out pot from cabinet,True,1.43,1.0,1.0,1.0,0.201,0.678,0.457,0.031,0.476
+s148,4200,4320,pot,Put pot on gas stove,True,1.97,1.0,1.0,1.0,0.944,0.961,0.927,0.398,0.324
+s149,1530,1680,pot,Move pot from gas stove to table,True,1.63,1.0,1.0,1.0,0.933,0.951,1.037,0.09,0.278
+s149,1860,2070,laptop,Move laptop from desk to table,True,3.07,1.0,1.0,1.0,0.72,0.739,1.739,0.844,0.354
+s149,3810,3930,book,Move book from table to bookshelf,True,3.27,0.16,0.92,0.16,0.725,0.825,1.145,0.025,0.277
+s15,1020,1140,cup,Move cup from table to desk,True,3.57,0.0,0.0,1.0,0.721,0.735,1.819,1.39,0.363
+s15,2820,2970,book,Move book from bookshelf to table,True,2.83,0.68,0.68,1.0,0.81,0.828,1.041,0.366,0.145
+s15,3660,3750,kettle,Move kettle from table to sink,True,1.57,0.0,0.0,1.0,0.721,0.734,1.386,0.364,0.395
+s150,3420,3570,cup,Move cup from table to sink,True,2.53,0.0,1.0,0.0,0.722,0.74,1.526,1.791,0.27
+s150,3600,3870,kettle,Move kettle from table to sink,True,4.4,0.12,0.12,1.0,0.722,0.74,1.286,0.108,0.284
+s150,3960,4170,laptop,Move laptop from table to desk,True,3.47,1.0,1.0,1.0,0.722,0.742,1.912,1.168,0.418
+s150,4470,4680,book,Move book from bookshelf to table,True,3.23,0.0,1.0,0.0,0.825,0.841,1.872,1.111,0.24
+s151,311,390,cuttingboard,Take out cutting board and knife from cabinet,True,1.33,0.0,0.0,1.0,-0.011,0.337,0.288,0.132,0.349
+s151,390,480,cuttingboard,Put cutting board and knife in sink,True,3.0,0.0,0.0,0.98,0.337,0.849,0.298,0.13,0.602
+s151,810,870,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s151,1230,1380,pot,Take out pot from cabinet,True,3.03,0.0,0.0,1.0,0.13,0.607,0.614,0.092,0.478
+s151,1410,1530,pot,Put pot on gas stove,True,3.8,0.9,0.91,0.91,0.627,0.934,0.852,0.208,0.625
+s151,3810,3850,pot,Put ingredients in pot,False,,,,,,,,,
+s151,4110,4260,pot,Move pot from gas stove to table,True,2.3,1.0,1.0,1.0,0.936,0.943,1.41,0.323,0.345
+s151,4368,4560,book,Move book from desk to bookshelf,True,5.37,0.18,0.96,0.18,0.721,0.825,1.843,1.013,0.393
+s152,240,450,cuttingboard,Take out cutting board and knife from cabinet,True,3.37,0.38,0.97,0.41,0.141,0.956,0.197,0.056,0.815
+s152,450,510,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s152,975,1050,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s152,1410,1560,pot,Take out pot from cabinet,True,1.57,1.0,1.0,1.0,0.248,0.782,0.518,0.065,0.535
+s152,2190,2321,pot,Put ingredients in pot,False,,,,,,,,,
+s152,3300,3480,pot,Move pot from gas stove to table,True,2.13,1.0,1.0,1.0,0.93,0.947,1.43,0.059,0.31
+s152,3600,3780,cup,Move cup from table to desk,True,3.43,0.7,0.7,1.0,0.724,0.738,1.93,1.388,0.201
+s152,4320,4500,kettle,Move kettle from table to desk,True,2.57,0.0,1.0,0.0,0.725,0.745,1.357,0.4,0.296
+s153,1950,2130,book,Move book from bookshelf to table,True,3.1,0.33,0.33,1.0,0.828,0.844,1.964,1.424,0.13
+s154,480,615,cup,Move cup from desk to table,True,2.27,1.0,1.0,1.0,0.723,0.739,1.718,0.821,0.243
+s154,1020,1290,laptop,Move laptop from desk to table,True,4.4,1.0,1.0,1.0,0.723,0.742,1.847,0.779,0.355
+s154,1380,1539,kettle,Move kettle from desk to table,True,2.97,0.0,0.0,1.0,0.722,0.736,2.066,0.925,0.273
+s154,3420,3570,cuttingboard,Take out cutting board and knife from cabinet,True,1.67,0.62,0.62,1.0,0.176,0.531,0.368,0.16,0.355
+s154,3570,3630,cuttingboard,Put cutting board and knife in sink,True,1.97,1.0,1.0,1.0,0.531,0.846,0.426,0.176,0.412
+s154,3900,3960,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s154,4275,4518,pan,Take out pan from cabinet,True,5.4,0.0,0.0,1.0,0.165,0.952,0.843,0.082,0.8
+s154,4560,4754,pan,Put pan on gas stove,True,0.53,0.0,0.0,1.0,1.109,1.114,0.625,0.741,0.094
+s155,1170,1230,bowl,Take out bowl from refrigerator,True,0.73,0.0,1.0,0.0,0.431,0.645,0.588,0.11,0.215
+s155,1920,2070,book,Move book from bookshelf to table,True,2.2,0.5,1.0,0.5,0.83,0.844,1.761,0.477,0.048
+s156,270,360,pan,Put ingredients in pan,False,,,,,,,,,
+s156,690,840,pan,Move pan from gas stove to table,True,1.6,0.27,0.27,1.0,0.933,0.937,1.364,0.248,0.33
+s156,900,1140,laptop,Move laptop from table to desk,True,3.47,1.0,1.0,1.0,0.725,0.745,1.773,1.502,0.306
+s156,1470,1620,kettle,Move kettle from table to sink,True,2.1,0.0,0.0,1.0,0.725,0.74,1.802,0.725,0.356
+s156,2070,2370,book,Move book from desk to bookshelf,True,7.87,0.0,1.0,0.0,0.725,0.829,2.03,0.863,0.328
+s156,2580,2850,cup,Move cup from table to sink,True,7.07,0.15,0.15,1.0,0.726,0.739,1.764,1.512,0.345
+s157,180,300,pot,Move pot from gas stove to table,True,1.6,1.0,1.0,1.0,0.929,0.931,1.424,0.405,0.296
+s157,1980,2220,cup,Move cup from desk to sink,True,4.03,0.3,0.3,1.0,0.723,0.74,2.16,1.405,0.357
+s158,300,540,cup,Move cup from table to desk,True,4.17,0.0,1.0,0.0,0.724,0.743,1.784,0.833,0.336
+s158,1230,1440,kettle,Move kettle from table to desk,True,4.07,0.0,0.0,1.0,0.723,0.739,2.076,1.831,0.283
+s158,2370,2520,cup,Move cup from desk to sink,False,,,,,,,,,
+s158,2640,2910,cuttingboard,Take out cutting board and knife from cabinet,True,1.9,1.0,1.0,1.0,0.181,0.784,0.414,0.094,0.603
+s158,2910,3000,cuttingboard,Put cutting board and knife in sink,True,2.93,1.0,1.0,1.0,0.784,0.845,0.378,0.296,0.177
+s158,3540,3660,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s158,4500,4662,pan,Take out pan from cabinet,True,2.27,0.0,0.0,1.0,0.133,0.961,0.6,0.098,0.829
+s158,4770,4860,pan,Put pan on gas stove,False,,,,,,,,,
+s158,5910,6060,pot,Take out pot from cabinet,True,4.4,0.77,0.77,1.0,0.172,0.967,0.559,0.076,0.795
+s158,6060,6240,pot,Put pot on gas stove,True,2.77,1.0,1.0,1.0,0.967,0.984,1.104,0.46,0.274
+s159,720,796,pot,Put ingredients in pot,False,,,,,,,,,
+s159,2010,2070,bowl,Take out bowl from refrigerator,True,0.83,0.0,1.0,0.0,0.402,0.454,0.467,0.175,0.052
+s159,2670,2820,bowl,Move bowl from sink to table,False,,,,,,,,,
+s159,2910,3090,pot,Move pot from gas stove to table,True,2.43,1.0,1.0,1.0,0.929,0.939,1.461,0.506,0.375
+s159,4860,5206,kettle,Move kettle from desk to sink,True,6.83,0.06,0.06,1.0,0.722,0.741,2.165,1.755,0.384
+s16,720,870,cup,Move cup from sink to desk,True,2.8,0.0,0.0,1.0,0.855,0.875,2.336,1.175,0.213
+s16,960,1080,book,Move book from bookshelf to table,True,1.13,0.0,1.0,0.0,0.814,0.834,1.453,0.456,0.153
+s16,1350,1440,kettle,Move kettle from desk to table,True,1.43,0.0,0.0,1.0,0.857,0.869,1.27,0.436,0.187
+s16,1620,1710,cuttingboard,Take out cutting board and knife from cabinet,True,1.23,1.0,1.0,1.0,0.216,0.885,0.354,0.163,0.686
+s16,1710,1740,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s16,2040,2100,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s16,2400,2520,pan,Take out pan from cabinet,True,2.93,0.0,1.0,0.0,0.12,0.448,0.702,0.074,0.329
+s16,2580,2700,pan,Put pan on gas stove,True,3.97,0.24,0.38,0.78,0.664,0.942,0.977,0.846,0.538
+s16,3150,3240,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s16,3840,3960,pan,Move pan from gas stove to table,True,1.5,0.0,0.0,1.0,0.942,0.944,1.295,0.494,0.298
+s160,1290,1560,laptop,Move laptop from desk to table,True,5.33,0.69,0.91,0.79,0.723,0.743,2.232,1.25,0.305
+s160,2730,2940,cuttingboard,Take out cutting board and knife from cabinet,True,2.13,0.0,0.0,1.0,0.169,0.65,0.446,0.213,0.481
+s160,2940,3030,cuttingboard,Put cutting board and knife in sink,True,3.0,0.08,0.08,0.93,0.65,0.848,0.408,0.232,0.277
+s160,3406,3450,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s160,3870,3990,pan,Take out pan from cabinet,True,2.27,0.0,0.0,1.0,0.099,0.641,0.577,0.042,0.542
+s160,4067,4170,pan,Put pan on gas stove,True,1.2,0.0,0.0,1.0,1.042,1.045,0.87,0.921,0.161
+s161,840,888,bowl,Take out bowl from refrigerator,True,0.93,0.0,1.0,0.0,0.4,0.533,0.575,0.232,0.133
+s161,1320,1410,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s161,2010,2220,book,Move book from bookshelf to table,True,3.5,0.66,1.0,0.66,0.83,0.842,1.781,0.431,0.194
+s162,480,570,pan,Take out pan from cabinet,True,1.97,0.0,0.0,1.0,0.101,0.915,0.734,0.21,0.813
+s162,630,720,pan,Put pan on gas stove,True,0.9,0.0,0.0,1.0,1.036,1.052,0.87,0.823,0.172
+s163,150,330,kettle,Move kettle from table to desk,True,2.37,0.0,0.0,1.0,0.723,0.741,1.815,1.117,0.335
+s163,420,660,cup,Move cup from sink to desk,True,6.0,0.0,0.98,0.0,0.693,0.723,1.951,0.945,0.272
+s163,1350,1440,cup,Move cup from desk to desk,False,,,,,,,,,
+s163,1890,2070,book,Move book from bookshelf to table,True,2.67,0.4,1.0,0.4,0.83,0.845,1.58,0.553,0.136
+s163,2340,2520,cup,Move cup from desk to sink,True,3.73,0.4,0.7,0.71,0.844,0.852,2.594,1.56,0.195
+s163,2891,3120,kettle,Move kettle from desk to sink,True,4.5,0.0,0.0,1.0,0.722,0.737,1.993,1.749,0.307
+s163,3480,3690,cuttingboard,Take out cutting board and knife from cabinet,True,3.43,0.07,0.07,0.95,0.179,0.842,0.064,0.098,0.718
+s163,3960,4050,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s163,4410,4560,pan,Take out pan from cabinet,True,3.07,0.0,0.0,1.0,0.131,0.985,1.039,0.137,0.88
+s163,4620,4710,pan,Put pan on gas stove,False,,,,,,,,,
+s164,270,450,cup,Move cup from table to desk,True,3.13,0.0,0.0,1.0,0.72,0.738,1.911,0.735,0.287
+s164,1860,2040,kettle,Move kettle from table to desk,True,3.5,0.0,0.0,1.0,0.722,0.737,1.742,1.45,0.207
+s164,2730,2820,cup,Move cup from desk to desk,False,,,,,,,,,
+s164,3930,4170,cuttingboard,Take out cutting board and knife from cabinet,True,4.7,0.0,0.0,0.97,0.19,0.857,0.082,0.277,0.745
+s164,4680,4770,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s165,660,810,pot,Take out pot from cabinet,True,1.83,0.0,0.0,1.0,0.236,0.907,0.539,0.035,0.672
+s165,2430,2610,pot,Move pot from gas stove to table,True,2.23,1.0,1.0,1.0,0.936,0.955,1.219,0.141,0.406
+s165,3420,3570,book,Move book from bookshelf to table,True,1.6,0.4,0.85,0.54,0.816,0.834,1.47,0.406,0.224
+s166,240,420,pot,Take out pot from cabinet,True,3.77,0.0,0.0,1.0,0.239,1.074,0.446,0.026,0.835
+s166,450,540,pot,Put pot on gas stove,False,,,,,,,,,
+s166,2430,2550,pot,Put ingredients in pot,False,,,,,,,,,
+s166,2760,2970,pot,Move pot from gas stove to table,True,2.53,1.0,1.0,1.0,0.939,0.95,1.445,0.694,0.32
+s166,3090,3300,book,Move book from desk to bookshelf,True,6.07,0.23,0.95,0.23,0.719,0.814,1.52,0.73,0.155
+s167,270,480,laptop,Move laptop from table to desk,True,3.6,1.0,1.0,1.0,0.72,0.739,1.993,0.904,0.275
+s167,1800,1920,cup,Move cup from table to desk,True,1.83,0.0,1.0,0.0,0.724,0.743,1.73,0.26,0.368
+s167,2790,2940,book,Move book from bookshelf to table,True,1.5,0.58,1.0,0.58,0.814,0.833,1.302,0.793,0.108
+s167,3510,3780,book,Move book from table to bookshelf,True,8.53,0.19,0.27,0.5,0.731,0.808,1.337,0.439,0.243
+s167,4050,4230,cuttingboard,Take out cutting board and knife from cabinet,True,4.77,0.48,0.55,0.93,0.217,0.859,0.076,0.366,0.75
+s167,4560,4590,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s168,510,630,pot,Take out pot from cabinet,True,2.53,0.0,0.0,1.0,0.276,1.131,0.416,0.134,0.855
+s168,660,720,pot,Put pot on gas stove,False,,,,,,,,,
+s168,2250,2340,pot,Put ingredients in pot,False,,,,,,,,,
+s168,2520,2670,pot,Move pot from gas stove to table,True,1.67,1.0,1.0,1.0,0.939,0.955,1.27,0.261,0.341
+s168,2790,2940,cup,Move cup from desk to sink,True,2.87,0.0,0.0,1.0,0.717,0.733,2.451,1.092,0.297
+s168,3510,3690,kettle,Move kettle from desk to sink,True,3.13,0.0,0.0,1.0,0.719,0.737,2.026,1.614,0.324
+s169,240,390,cup,Move cup from desk to table,True,2.63,0.0,0.0,1.0,0.719,0.738,1.834,0.505,0.331
+s169,2820,3000,cuttingboard,Take out cutting board and knife from cabinet,True,3.73,0.4,0.59,0.81,0.154,0.86,0.064,0.211,0.795
+s169,3240,3300,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s169,3660,3780,pot,Take out pot from cabinet,True,1.53,0.0,0.0,1.0,0.254,0.966,0.49,0.108,0.712
+s169,3840,3870,pot,Put pot on gas stove,False,,,,,,,,,
+s17,2340,2460,kettle,Move kettle from table to sink,True,1.73,0.0,0.0,1.0,0.721,0.74,1.459,1.148,0.378
+s17,2580,2790,cup,Move cup from desk to sink,True,5.67,0.04,0.04,1.0,0.715,0.735,2.136,1.243,0.338
+s170,390,630,kettle,Move kettle from desk to table,True,4.93,0.0,1.0,0.0,0.718,0.736,1.933,2.029,0.31
+s170,3630,3960,book,Move book from bookshelf to table,True,6.97,0.38,1.0,0.38,0.805,0.82,1.938,0.599,0.243
+s171,300,750,cuttingboard,Take out cutting board and knife from cabinet,True,10.47,0.01,0.75,0.09,0.072,0.855,0.033,0.277,0.906
+s171,1500,1620,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s171,1980,2340,pot,Take out pot from cabinet,True,2.9,1.0,1.0,1.0,0.241,1.132,0.378,0.053,0.89
+s171,2340,2490,pot,Put pot on gas stove,True,1.07,1.0,1.0,1.0,1.132,1.149,0.723,0.366,0.154
+s171,4620,4650,bowl,Take out bowl from refrigerator,False,,,,,,,,,
+s171,4710,4950,bowl,Move bowl from refrigerator to table,True,6.17,0.83,0.91,0.92,0.746,0.762,1.625,1.393,0.416
+s171,5220,5340,pot,Put pot on gas stove,True,1.47,0.27,0.27,1.0,0.98,0.995,0.719,0.245,0.255
+s172,750,990,laptop,Move laptop from desk to table,True,3.13,1.0,1.0,1.0,0.718,0.737,2.049,0.342,0.393
+s172,1590,1800,cuttingboard,Take out cutting board and knife from cabinet,True,5.97,0.88,0.91,0.88,0.249,0.855,0.07,0.236,0.688
+s172,2040,2100,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s172,2400,2520,pan,Take out pan from cabinet,True,3.53,0.0,0.0,0.52,0.121,0.787,0.776,0.031,0.666
+s172,2580,2670,pan,Put pan on gas stove,True,0.3,0.0,0.0,1.0,1.237,1.253,0.657,0.866,0.035
+s172,4230,4350,pan,Put ingredients in pan,False,,,,,,,,,
+s172,4620,4830,pan,Move pan from gas stove to table,True,3.07,0.0,0.0,1.0,0.938,0.951,1.071,0.393,0.354
+s173,210,420,kettle,Move kettle from table to desk,True,3.1,0.0,0.0,1.0,0.722,0.741,1.965,1.329,0.302
+s173,1350,1500,cup,Move cup from table to desk,True,2.1,0.0,0.0,1.0,0.721,0.739,1.362,0.479,0.27
+s173,1680,1740,cup,Move cup from desk to desk,False,,,,,,,,,
+s173,3390,3660,cuttingboard,Take out cutting board and knife from cabinet,True,3.9,0.94,0.97,0.94,0.225,0.851,0.031,0.151,0.67
+s173,4170,4230,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s174,240,480,pan,Take out pan from cabinet,True,1.23,0.27,1.0,0.27,0.24,0.519,0.608,0.048,0.279
+s174,540,630,pan,Put pan on gas stove,True,2.83,0.02,0.02,1.0,0.506,0.936,0.743,0.862,0.554
+s174,2370,2460,pan,Put ingredients in pan,False,,,,,,,,,
+s174,2730,2910,pan,Move pan from gas stove to table,True,1.97,0.0,0.0,1.0,0.936,0.951,1.28,1.529,0.285
+s174,3450,3570,book,Move book from bookshelf to table,True,0.8,0.83,1.0,0.83,0.823,0.954,1.215,1.313,0.14
+s175,630,810,cup,Move cup from table to sink,True,4.3,0.24,0.44,0.67,0.698,0.72,1.523,0.99,0.218
+s175,900,1050,kettle,Move kettle from desk to table,True,2.27,0.0,1.0,0.0,0.717,0.736,2.086,1.063,0.3
+s175,1230,1380,cuttingboard,Take out cutting board and knife from cabinet,True,1.37,0.63,0.63,1.0,0.242,0.887,0.702,0.3,0.645
+s175,1860,1950,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s175,2340,2460,pot,Take out pot from cabinet,True,2.53,0.0,0.0,1.0,0.243,0.638,0.539,0.119,0.395
+s175,2520,2610,pot,Put pot on gas stove,True,2.97,0.0,0.0,0.83,0.866,0.934,0.545,0.327,0.271
+s175,4080,4110,bowl,Take out bowl from refrigerator,True,0.03,0.0,1.0,0.0,0.419,0.443,0.128,0.103,0.024
+s175,4200,4290,bowl,Move bowl from refrigerator to table,True,1.9,0.65,0.65,1.0,0.737,0.755,1.227,1.301,0.091
+s176,1026,1166,cup,Move cup from table to desk,True,2.13,0.5,0.58,0.92,0.724,0.744,1.485,1.503,0.258
+s176,1230,1416,kettle,Move kettle from sink to desk,True,4.87,0.0,0.0,0.88,0.696,0.718,2.158,0.585,0.26
+s176,1584,1710,cuttingboard,Take out cutting board and knife from cabinet,True,3.13,0.96,1.0,0.96,0.18,0.872,0.284,0.102,0.692
+s176,1710,1765,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s176,2049,2100,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s176,2327,2460,pot,Take out pot from cabinet,True,1.03,0.0,0.0,1.0,0.24,0.52,0.432,0.034,0.28
+s176,2520,2604,pot,Put pot on gas stove,False,,,,,,,,,
+s177,210,350,pot,Move pot from gas stove to table,True,1.0,1.0,1.0,1.0,0.938,0.934,1.193,0.434,0.313
+s177,780,900,book,Move book from bookshelf to table,True,2.03,0.26,0.69,0.57,0.819,0.835,2.126,0.745,0.18
+s177,2670,2790,book,Move book from desk to bookshelf,True,0.33,1.0,1.0,1.0,0.924,0.94,1.471,0.359,0.041
+s178,240,392,cup,Move cup from sink to table,True,1.3,0.0,1.0,0.0,0.848,0.86,1.046,0.614,0.344
+s178,1418,1525,cuttingboard,Take out cutting board and knife from cabinet,True,1.03,1.0,1.0,1.0,0.315,0.841,0.356,0.086,0.527
+s178,1525,1590,cuttingboard,Put cutting board and knife in sink,True,1.13,1.0,1.0,1.0,0.841,0.86,0.448,0.072,0.076
+s178,1860,1890,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s178,2111,2211,pan,Take out pan from cabinet,True,2.0,0.0,1.0,0.0,0.198,0.496,0.622,0.22,0.3
+s178,2250,2340,pan,Put pan on gas stove,True,2.8,0.11,0.11,1.0,0.585,0.937,1.056,0.783,0.663
+s178,2793,2910,pot,Take out pot from cabinet,True,1.97,0.0,0.0,1.0,0.198,0.615,0.553,0.03,0.417
+s178,2910,3012,pot,Put pot on gas stove,True,3.37,0.75,0.92,0.83,0.615,0.94,0.928,0.362,0.558
+s178,3420,3510,pot,Put ingredients in pot,False,,,,,,,,,
+s178,4410,4440,bowl,Take out bowl from refrigerator,True,0.63,0.0,1.0,0.0,0.428,0.596,0.693,0.201,0.168
+s178,4470,4531,bowl,Move bowl from refrigerator to table,True,2.0,0.32,0.42,0.9,0.594,0.722,1.483,1.345,0.223
+s178,4753,4860,pot,Move pot from gas stove to table,True,1.5,0.8,1.0,0.8,0.939,0.954,1.266,0.366,0.375
+s179,801,926,kettle,Move kettle from table to sink,True,1.5,0.0,0.0,1.0,0.722,0.739,1.199,0.549,0.422
+s179,1110,1200,cup,Move cup from table to sink,True,0.7,0.0,0.0,1.0,0.841,0.848,0.591,0.103,0.118
+s179,1260,1380,book,Move book from bookshelf to table,True,1.43,0.0,1.0,0.0,0.818,0.832,1.613,0.342,0.156
+s18,1290,1380,cuttingboard,Take out cutting board and knife from cabinet,True,1.27,1.0,1.0,1.0,0.19,0.928,0.44,0.064,0.738
+s18,1380,1410,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s18,1740,1800,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s18,2130,2190,pan,Take out pan from cabinet,True,0.3,0.0,0.0,1.0,0.216,0.361,0.351,0.038,0.145
+s18,2236,2370,pan,Put pan on gas stove,True,4.47,0.0,0.0,0.84,0.818,0.942,0.677,0.489,0.324
+s18,2700,2790,cuttingboard,Put cutting board and knife in sink,True,1.07,0.34,0.34,1.0,1.018,1.016,0.652,0.172,0.24
+s18,3480,3540,bowl,Take out bowl from refrigerator,True,0.9,0.0,1.0,0.0,0.416,0.666,0.832,0.097,0.25
+s18,3840,3930,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s180,300,570,kettle,Move kettle from table to desk,True,3.7,0.0,0.0,1.0,0.722,0.742,1.713,0.568,0.292
+s180,630,840,cup,Move cup from table to desk,True,3.63,0.0,0.0,1.0,0.721,0.74,2.173,1.018,0.271
+s180,2640,2760,book,Move book from bookshelf to table,True,2.6,0.4,0.63,0.77,0.823,0.944,1.226,1.301,0.158
+s180,3810,4140,kettle,Move kettle from desk to sink,True,5.5,0.0,1.0,0.0,0.717,0.732,2.277,1.47,0.341
+s181,360,510,cuttingboard,Take out cutting board and knife from cabinet,True,1.07,1.0,1.0,1.0,0.228,0.866,0.368,0.016,0.638
+s181,576,690,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s181,986,1110,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s181,1483,1650,pot,Take out pot from cabinet,True,2.6,0.0,1.0,0.0,0.188,0.889,0.44,0.119,0.701
+s181,1770,1920,pot,Put pot on gas stove,True,1.27,0.0,1.0,0.0,1.075,1.089,0.783,1.007,0.068
+s181,3480,3660,pot,Move pot from gas stove to table,True,1.87,1.0,1.0,1.0,0.931,0.947,1.277,0.398,0.279
+s181,3750,4080,cup,Move cup from desk to sink,True,7.0,0.1,0.1,1.0,0.717,0.737,2.049,0.382,0.313
+s182,339,510,kettle,Move kettle from table to desk,True,2.57,0.0,1.0,0.0,0.722,0.741,1.556,0.47,0.321
+s182,1860,2100,laptop,Move laptop from desk to table,True,3.5,1.0,1.0,1.0,0.718,0.738,1.876,0.903,0.263
+s182,2430,2670,cup,Move cup from table to desk,True,4.27,0.0,0.0,1.0,0.721,0.739,2.24,1.251,0.382
+s182,3270,3420,cuttingboard,Take out cutting board and knife from cabinet,True,0.67,1.0,1.0,1.0,0.235,0.762,0.384,0.041,0.526
+s182,3420,3510,cuttingboard,Put cutting board and knife in sink,True,3.0,0.43,0.66,0.78,0.762,0.847,0.386,0.133,0.165
+s182,3870,3960,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s182,4320,4500,pan,Take out pan from cabinet,True,4.1,0.15,0.98,0.17,0.206,0.855,0.495,0.029,0.649
+s182,4564,4735,pan,Put pan on gas stove,True,1.4,0.0,0.0,1.0,0.943,0.96,0.807,0.619,0.248
+s183,1870,2010,pan,Put ingredients in pan,False,,,,,,,,,
+s183,2160,2370,pan,Move pan from gas stove to table,True,1.97,0.0,0.0,1.0,0.934,0.948,1.211,0.343,0.334
+s183,2490,2700,kettle,Move kettle from desk to sink,True,2.63,0.0,1.0,0.0,0.717,0.731,2.24,0.632,0.285
+s183,2790,2880,book,Move book from bookshelf to table,True,2.3,0.49,1.0,0.49,0.822,0.91,0.969,0.363,0.101
+s183,3510,3720,cup,Put cup in sink,False,,,,,,,,,
+s184,240,420,cup,Move cup from desk to table,True,3.47,0.0,1.0,0.0,0.717,0.735,1.764,0.671,0.278
+s184,600,780,cuttingboard,Take out cutting board and knife from cabinet,True,3.93,0.54,0.75,0.8,0.129,0.847,0.022,0.166,0.838
+s184,1080,1170,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s184,1530,1680,pot,Take out pot from cabinet,True,3.0,0.0,1.0,0.0,0.212,0.965,0.531,0.22,0.754
+s184,1770,1890,pot,Put pot on gas stove,True,1.0,1.0,1.0,1.0,1.029,1.039,0.792,0.997,0.151
+s184,3120,3180,bowl,Take out bowl from refrigerator,True,0.67,0.0,1.0,0.0,0.405,0.633,0.525,0.072,0.228
+s184,3540,3780,bowl,Move bowl from gas stove to table,True,1.8,0.59,0.59,1.0,1.002,1.016,1.005,0.551,0.111
+s184,3870,4050,kettle,Move kettle from desk to table,True,2.33,0.0,1.0,0.0,0.717,0.736,1.389,0.261,0.174
+s185,690,870,laptop,Move laptop from table to desk,True,3.17,1.0,1.0,1.0,0.721,0.74,1.808,1.119,0.319
+s185,990,1290,book,Move book from bookshelf to table,True,6.97,0.2,0.37,0.83,0.821,0.834,1.6,0.641,0.129
+s185,2730,2880,kettle,Move kettle from table to sink,True,1.63,0.0,0.0,1.0,0.722,0.734,1.108,0.686,0.237
+s185,3090,3330,cup,Move cup from table to sink,True,4.33,0.18,0.18,1.0,0.72,0.736,1.221,0.949,0.253
+s186,240,480,kettle,Move kettle from table to desk,True,3.2,0.0,1.0,0.0,0.721,0.737,2.145,0.483,0.333
+s186,990,1170,cuttingboard,Take out cutting board and knife from cabinet,True,1.13,0.29,0.29,1.0,0.152,0.583,0.43,0.139,0.432
+s186,1170,1230,cuttingboard,Put cutting board and knife in sink,True,2.0,0.75,0.75,1.0,0.583,0.845,0.426,0.156,0.317
+s186,1890,2160,pan,Take out pan from cabinet,True,7.47,0.0,1.0,0.0,0.106,1.027,0.71,0.085,0.921
+s186,2160,2280,pan,Put pan on gas stove,True,1.37,0.0,1.0,0.0,1.027,1.044,0.902,1.074,0.225
+s186,2520,2610,pan,Put ingredients in pan,False,,,,,,,,,
+s186,3690,3750,pan,Put ingredients in pan,False,,,,,,,,,
+s186,3900,4080,pan,Move pan from gas stove to table,True,1.73,0.0,0.0,1.0,0.933,0.944,1.224,0.47,0.273
+s186,4560,4890,cup,Move cup from sink to desk,True,9.3,0.1,0.96,0.13,0.693,0.718,2.044,1.845,0.502
+s187,180,390,kettle,Move kettle from table to desk,True,2.4,0.0,0.0,1.0,0.721,0.741,1.784,1.226,0.365
+s187,420,570,cup,Move cup from table to desk,True,2.2,0.0,1.0,0.0,0.72,0.74,1.561,0.409,0.331
+s187,1200,1380,kettle,Put kettle in sink,True,2.93,0.66,0.66,1.0,0.717,0.735,1.972,0.994,0.268
+s187,1590,1680,cuttingboard,Take out cutting board and knife from cabinet,True,1.27,1.0,1.0,1.0,0.262,0.942,0.375,0.072,0.68
+s187,1680,1770,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s187,2250,2280,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s187,2760,2850,pan,Take out pan from cabinet,True,2.67,0.0,0.0,1.0,0.176,0.766,0.709,0.055,0.59
+s187,2970,3120,pan,Put pan on gas stove,False,,,,,,,,,
+s187,3600,3720,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s188,300,360,bowl,Take out bowl from refrigerator,True,1.63,0.0,1.0,0.0,0.392,0.904,0.779,0.086,0.512
+s188,630,750,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s188,1560,1740,cup,Move cup from desk to sink,True,3.6,0.0,0.0,1.0,0.718,0.738,2.656,1.591,0.367
+s188,2130,2220,book,Move book from bookshelf to table,True,0.93,0.0,1.0,0.0,0.821,0.834,1.486,0.199,0.119
+s189,810,930,cup,Move cup from table to desk,True,2.23,0.0,0.0,1.0,0.721,0.736,1.963,0.887,0.456
+s189,990,1170,laptop,Move laptop from desk to table,True,3.03,0.66,0.66,1.0,0.717,0.736,2.137,0.875,0.38
+s189,1920,2010,kettle,Move kettle from table to desk,True,1.93,0.0,0.0,1.0,0.721,0.893,1.505,0.647,0.23
+s189,2250,2310,cup,Move cup from desk to table,True,1.93,0.0,1.0,0.0,0.741,1.075,1.32,0.735,0.334
+s189,2610,2730,book,Move book from bookshelf to table,True,1.4,0.0,1.0,0.0,0.821,0.834,1.293,0.026,0.175
+s189,3090,3210,cuttingboard,Take out cutting board and knife from cabinet,True,2.03,0.0,0.0,1.0,0.175,0.956,0.619,0.093,0.782
+s189,3270,3330,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s189,3570,3600,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s19,180,300,book,Move book from bookshelf to table,True,2.4,0.26,1.0,0.26,0.802,0.803,1.614,0.557,0.151
+s19,821,960,book,Move book from desk to bookshelf,True,3.77,0.23,1.0,0.23,0.716,0.81,1.781,0.767,0.382
+s19,1740,1860,cup,Move cup from table to sink,True,2.07,0.0,1.0,0.0,0.724,0.74,1.354,0.946,0.251
+s190,900,990,cup,Move cup from table to desk,True,1.9,0.0,0.0,1.0,0.722,0.742,1.402,0.492,0.219
+s190,2340,2430,kettle,Move kettle from table to desk,True,2.07,0.0,0.0,1.0,0.721,0.926,1.551,0.678,0.215
+s190,2580,2700,kettle,Move kettle from desk to sink,True,2.6,0.0,0.0,1.0,0.9,0.92,1.99,1.554,0.143
+s190,3210,3360,cuttingboard,Take out cutting board and knife from cabinet,True,0.83,1.0,1.0,1.0,0.167,0.801,0.488,0.032,0.634
+s190,3360,3420,cuttingboard,Put cutting board and knife in sink,True,2.0,0.95,0.95,0.97,0.801,0.842,0.504,0.271,0.142
+s190,3780,3810,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s190,4140,4260,pan,Take out pan from cabinet,True,0.97,0.0,1.0,0.0,0.109,0.481,0.798,0.028,0.372
+s190,4320,4410,pan,Put pan on gas stove,True,3.0,0.0,0.82,0.0,0.854,0.933,0.801,0.782,0.409
+s190,4830,4893,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s191,240,330,pot,Take out pot from cabinet,True,1.57,0.17,1.0,0.17,0.197,0.688,0.46,0.131,0.49
+s191,330,420,pot,Put pot on gas stove,True,2.97,1.0,1.0,1.0,0.688,0.935,0.897,0.378,0.547
+s191,870,930,pot,Put ingredients in pot,False,,,,,,,,,
+s191,1740,1770,bowl,Take out bowl from refrigerator,True,0.37,0.0,1.0,0.0,0.395,0.448,0.194,0.024,0.053
+s191,2130,2220,bowl,Move bowl from gas stove to table,True,0.4,0.0,1.0,0.0,1.189,1.202,1.156,0.164,0.049
+s191,2250,2370,pan,Move pan from gas stove to table,True,1.2,0.0,0.0,1.0,0.931,0.934,1.158,0.175,0.396
+s191,2610,2700,book,Move book from bookshelf to table,True,1.37,0.29,0.93,0.37,0.82,0.966,1.118,0.405,0.153
+s191,3180,3390,cup,Move cup from desk to sink,True,5.37,0.0,1.0,0.0,0.719,0.738,2.058,1.675,0.295
+s192,870,1050,cup,Move cup from table to desk,True,4.47,0.0,1.0,0.0,0.721,0.738,2.446,1.914,0.346
+s192,2160,2250,kettle,Move kettle from table to desk,True,2.2,0.0,1.0,0.0,0.721,1.031,1.533,0.761,0.4
+s192,2460,2610,kettle,Move kettle from desk to sink,True,1.1,0.0,1.0,0.0,1.047,1.065,2.639,1.991,0.146
+s192,2760,2880,cuttingboard,Take out cutting board and knife from cabinet,True,1.27,0.74,0.74,1.0,0.153,0.935,0.363,0.106,0.783
+s192,2880,2940,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s192,3210,3270,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s192,3720,3810,pot,Take out pot from cabinet,True,1.37,1.0,1.0,1.0,0.197,0.711,0.51,0.107,0.514
+s192,3810,3900,pot,Put pot on gas stove,True,3.0,1.0,1.0,1.0,0.711,0.934,0.932,0.395,0.498
+s192,4380,4470,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s193,1230,1290,pot,Put ingredients in pot,False,,,,,,,,,
+s193,1470,1620,pot,Move pot from gas stove to table,True,1.3,0.38,0.38,1.0,0.935,0.955,1.145,0.177,0.248
+s193,1770,1980,cup,Move cup from desk to sink,True,4.67,0.0,1.0,0.0,0.717,0.736,2.403,1.684,0.49
+s193,2520,2640,book,Move book from desk to bookshelf,True,2.2,0.71,1.0,0.71,0.717,1.017,1.436,0.721,0.4
+s193,2700,2790,book,Move book from desk to bookshelf,False,,,,,,,,,
+s194,300,360,pot,Put ingredients in pot,False,,,,,,,,,
+s194,480,600,pot,Move pot from gas stove to table,True,1.77,0.62,0.62,1.0,0.932,0.948,1.348,0.354,0.301
+s194,720,840,kettle,Move kettle from table to sink,True,1.37,0.0,0.0,1.0,0.723,0.736,1.245,0.344,0.216
+s194,2520,2670,cup,Move cup from desk to sink,True,2.87,0.0,1.0,0.0,0.718,0.734,1.996,1.585,0.236
+s194,2910,2970,book,Move book from bookshelf to table,True,0.4,1.0,1.0,1.0,0.819,0.915,1.275,0.481,0.096
+s195,210,300,kettle,Move kettle from sink to table,True,1.3,0.0,1.0,0.0,0.846,0.847,1.349,0.482,0.339
+s195,360,450,cup,Move cup from sink to table,True,1.43,0.0,0.0,1.0,0.849,0.859,1.514,0.323,0.414
+s195,1110,1260,laptop,Move laptop from desk to table,True,2.93,1.0,1.0,1.0,0.718,0.738,1.729,1.086,0.305
+s195,3330,3450,cuttingboard,Take out cutting board and knife from cabinet,True,1.2,0.42,0.42,1.0,0.163,0.641,0.542,0.109,0.478
+s195,3450,3510,cuttingboard,Put cutting board and knife in sink,True,2.0,1.0,1.0,1.0,0.641,0.842,0.571,0.38,0.31
+s195,3750,3810,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s195,4080,4290,pot,Take out pot from cabinet,True,1.5,0.64,0.64,1.0,0.182,0.952,0.512,0.106,0.77
+s195,4500,4590,pot,Put pot on gas stove,True,1.4,0.69,1.0,0.69,0.983,0.99,1.373,0.676,0.226
+s195,4950,5010,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s196,810,960,kettle,Move kettle from table to desk,True,3.27,0.0,0.0,1.0,0.722,0.742,1.759,1.26,0.371
+s196,1530,1680,cup,Move cup from table to desk,True,3.33,0.0,1.0,0.0,0.721,0.742,1.999,0.393,0.275
+s196,1950,2070,kettle,Move kettle from desk to sink,True,2.87,0.0,0.0,1.0,0.824,0.843,2.184,1.496,0.239
+s196,3630,3840,cuttingboard,Take out cutting board and knife from cabinet,True,1.83,1.0,1.0,1.0,0.222,0.599,0.44,0.045,0.377
+s196,3840,3930,cuttingboard,Put cutting board and knife in sink,True,2.97,0.42,0.91,0.42,0.599,0.846,0.421,0.17,0.375
+s196,4350,4440,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s197,270,390,pan,Take out pan from cabinet,True,1.67,0.0,1.0,0.0,0.206,0.574,0.507,0.054,0.368
+s197,450,540,pan,Put pan on gas stove,True,2.8,0.48,0.54,0.94,0.879,0.933,1.16,0.594,0.283
+s197,1230,1290,cuttingboard,Put cutting board in sink,False,,,,,,,,,
+s197,2790,2850,pan,Put ingredients in pan,False,,,,,,,,,
+s197,3210,3360,pan,Move pan from gas stove to table,True,2.3,0.0,0.0,1.0,0.933,0.943,1.412,0.606,0.37
+s197,4140,4380,cup,Move cup from desk to sink,True,1.8,0.0,1.0,0.0,0.997,1.013,1.312,1.369,0.096
+s198,270,390,kettle,Move kettle from table to desk,True,2.9,0.0,1.0,0.0,0.721,0.739,2.251,0.677,0.397
+s198,570,720,cup,Move cup from sink to desk,True,3.27,0.0,0.0,1.0,0.849,0.867,2.472,1.333,0.665
+s198,870,1170,laptop,Move laptop from table to desk,True,7.2,0.45,0.88,0.56,0.72,0.74,1.767,0.781,0.442
+s198,1740,1860,book,Move book from bookshelf to table,True,2.97,0.26,0.49,0.76,0.818,1.013,1.939,0.659,0.252
+s198,2400,2610,cuttingboard,Take out cutting board and knife from cabinet,True,0.27,0.0,0.0,1.0,0.23,0.344,0.434,0.03,0.114
+s198,2670,2760,cuttingboard,Put cutting board and knife in sink,True,0.73,0.55,0.55,1.0,0.932,0.948,0.48,0.267,0.047
+s198,3120,3180,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s198,3540,3660,pan,Take out pan from cabinet,True,2.17,0.0,0.0,1.0,0.15,0.591,0.513,0.086,0.442
+s198,3750,3840,pan,Put pan on gas stove,True,1.0,0.0,0.0,1.0,1.023,1.028,0.677,0.575,0.175
+s198,4230,4290,cuttingboard,Put cutting board in sink,False,,,,,,,,,
+s199,990,1080,pot,Put ingredients in pot,False,,,,,,,,,
+s199,1260,1410,pot,Move pot from gas stove to table,True,2.27,1.0,1.0,1.0,0.933,0.94,1.201,0.508,0.376
+s199,3390,3510,book,Move book from bookshelf to table,True,1.33,0.0,1.0,0.0,0.819,0.828,1.429,0.111,0.186
+s2,210,360,cup,Move cup from sink to table,True,1.87,0.0,0.0,1.0,0.858,0.869,1.364,0.37,0.181
+s2,1410,1530,cup,Move cup from table to sink,True,2.4,0.0,0.0,1.0,0.724,0.739,1.449,0.612,0.278
+s2,1560,1680,kettle,Move kettle from table to sink,True,2.13,0.0,0.0,1.0,0.721,0.739,1.384,0.304,0.255
+s2,2250,2460,book,Move book from bookshelf to table,True,4.47,0.66,1.0,0.66,0.815,0.835,1.195,0.473,0.252
+s2,2610,2790,cuttingboard,Take out cutting board and knife from cabinet,True,1.5,0.51,0.51,1.0,0.192,0.888,0.513,0.154,0.697
+s2,2790,2880,cuttingboard,Put cutting board and knife in sink,True,0.77,0.3,0.3,1.0,0.888,0.908,0.475,0.344,0.071
+s2,3960,4170,pan,Take out pan from cabinet,True,3.63,0.02,1.0,0.02,0.228,0.778,0.634,0.121,0.549
+s2,4260,4350,pan,Put pan on gas stove,True,2.13,0.0,1.0,0.0,0.925,0.944,1.276,1.054,0.257
+s2,4650,4920,pan,Put ingredients in pan,False,,,,,,,,,
+s20,360,510,book,Move book from bookshelf to table,True,2.67,0.72,1.0,0.72,0.809,0.819,1.692,0.305,0.168
+s20,2670,2790,cuttingboard,Take out cutting board and knife from cabinet,True,1.1,0.24,1.0,0.24,0.194,0.821,0.631,0.11,0.627
+s20,2820,2910,cuttingboard,Put cutting board and knife in sink,True,2.8,0.46,0.79,0.46,0.804,0.852,0.683,0.327,0.179
+s20,3100,3166,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s20,3480,3570,pot,Take out pot from cabinet,True,1.87,0.0,0.0,1.0,0.167,0.379,0.455,0.104,0.216
+s20,3690,3780,pot,Put pot on gas stove,True,2.53,0.7,0.7,1.0,0.816,0.938,1.032,1.136,0.353
+s20,4230,4320,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s200,360,450,pan,Take out pan from cabinet,True,1.37,0.0,0.0,1.0,0.052,0.435,0.561,0.033,0.383
+s200,510,570,pan,Put pan on gas stove,False,,,,,,,,,
+s200,1080,1200,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s200,1260,1380,pot,Take out pot from cabinet,True,3.37,0.0,0.0,1.0,0.189,0.792,0.524,0.139,0.603
+s200,1440,1500,pot,Put pot on gas stove,False,,,,,,,,,
+s200,2010,2070,pot,Put ingredients in pot,False,,,,,,,,,
+s200,2820,2880,bowl,Take out bowl from refrigerator,True,0.03,0.0,0.0,1.0,0.419,0.439,0.37,0.021,0.02
+s200,3300,3480,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s200,3900,4020,pot,Move pot from gas stove to table,True,2.3,1.0,1.0,1.0,0.933,0.932,0.992,0.41,0.396
+s200,4800,5100,kettle,Move kettle from table to sink,True,4.2,0.1,0.1,1.0,0.721,0.739,1.327,1.057,0.275
+s201,570,780,laptop,Move laptop from table to desk,True,3.37,1.0,1.0,1.0,0.72,0.74,1.647,1.152,0.345
+s201,1290,1470,cup,Move cup from table to sink,True,0.67,0.0,1.0,0.0,0.878,0.892,1.679,1.463,0.116
+s201,3090,3270,kettle,Move kettle from table to sink,True,2.43,0.0,0.0,1.0,0.72,0.74,1.659,0.725,0.343
+s201,3510,3720,book,Move book from desk to bookshelf,True,5.5,0.32,0.87,0.32,0.718,0.818,2.041,0.97,0.356
+s202,270,450,cup,Move cup from table to desk,True,3.4,0.0,0.0,1.0,0.721,0.74,2.082,1.358,0.277
+s202,630,780,kettle,Move kettle from table to desk,True,3.93,0.0,0.0,1.0,0.721,0.736,2.242,1.685,0.313
+s202,3030,3150,book,Move book from bookshelf to table,True,3.3,0.37,0.7,0.68,0.817,1.027,1.9,1.662,0.233
+s202,4170,4320,kettle,Move kettle from desk to sink,True,2.83,0.0,0.0,1.0,0.733,0.751,2.04,1.355,0.282
+s203,525,660,cuttingboard,Take out cutting board and knife from cabinet,True,0.53,1.0,1.0,1.0,0.26,0.795,0.498,0.02,0.534
+s203,660,711,cuttingboard,Put cutting board and knife in sink,True,1.7,0.8,1.0,0.8,0.795,0.849,0.422,0.165,0.149
+s203,971,1050,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s203,1335,1523,pot,Take out pot from cabinet,True,0.73,0.0,0.0,1.0,0.19,0.718,0.655,0.068,0.529
+s203,1549,1650,pot,Put pot on gas stove,True,0.63,0.0,0.0,1.0,1.034,1.053,0.554,0.522,0.124
+s203,2190,2250,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s203,3330,3390,pot,Put ingredients in pot,False,,,,,,,,,
+s203,3630,3780,pot,Move pot from gas stove to table,True,1.57,1.0,1.0,1.0,0.936,0.939,1.207,0.382,0.321
+s204,270,450,kettle,Move kettle from table to desk,True,3.33,0.71,0.71,1.0,0.723,0.74,2.206,1.797,0.298
+s204,570,780,cup,Move cup from sink to desk,True,3.33,0.85,0.91,0.94,0.852,0.871,2.337,1.57,0.242
+s204,840,1230,laptop,Move laptop from desk to table,True,6.87,1.0,1.0,1.0,0.72,0.738,1.831,1.276,0.275
+s204,3030,3120,book,Move book from bookshelf to table,True,1.17,0.0,0.0,1.0,0.814,0.83,0.984,0.006,0.089
+s205,600,720,cup,Move cup from desk to table,True,1.7,0.0,1.0,0.0,0.718,0.735,1.721,0.9,0.269
+s205,1410,1590,laptop,Move laptop from table to desk,True,2.77,1.0,1.0,1.0,0.721,0.74,1.848,0.748,0.292
+s205,1740,1980,kettle,Move kettle from sink to table,True,4.07,0.0,0.0,1.0,0.852,0.866,1.361,1.242,0.343
+s205,3630,3780,cuttingboard,Take out cutting board and knife from cabinet,True,3.33,0.27,0.27,0.8,0.165,0.946,0.286,0.14,0.786
+s205,3780,3827,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s205,4140,4191,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s206,270,360,pan,Take out pan from cabinet,True,1.37,0.0,0.0,1.0,0.076,0.585,0.594,0.071,0.509
+s206,430,497,pan,Put pan on gas stove,True,0.53,0.0,0.0,1.0,1.105,1.123,0.529,0.709,0.048
+s206,840,930,cuttingboard,Put cutting board and knife in sink,True,0.53,0.0,1.0,0.0,1.128,1.134,0.441,0.222,0.09
+s206,1080,1260,pot,Take out pot from cabinet,True,1.73,0.29,1.0,0.29,0.178,0.803,0.526,0.259,0.625
+s206,1320,1392,pot,Put pot on gas stove,False,,,,,,,,,
+s206,1740,1830,pot,Put ingredients in pot,False,,,,,,,,,
+s206,2820,2880,bowl,Take out bowl from refrigerator,True,0.63,0.0,1.0,0.0,0.386,0.462,0.506,0.076,0.077
+s206,3240,3330,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s206,3450,3570,pot,Move pot from gas stove to table,True,1.87,1.0,1.0,1.0,0.939,0.946,1.209,0.238,0.283
+s207,660,840,cup,Move cup from bookshelf to table,True,0.33,0.0,1.0,0.0,1.188,1.207,1.371,0.308,0.03
+s207,1140,1260,kettle,Move kettle from desk to table,True,2.13,0.0,0.0,1.0,0.72,0.74,2.046,0.693,0.3
+s207,3240,3360,cuttingboard,Take out cutting board and knife from cabinet,True,1.07,1.0,1.0,1.0,0.187,0.864,0.448,0.058,0.677
+s207,3360,3405,cuttingboard,Put cutting board and knife in sink,True,0.67,1.0,1.0,1.0,0.864,0.883,0.439,0.19,0.06
+s207,3668,3720,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s207,4020,4129,pan,Take out pan from cabinet,True,1.93,0.0,1.0,0.0,0.161,0.618,0.524,0.04,0.457
+s207,4187,4320,pan,Put pan on gas stove,True,1.2,0.0,0.0,1.0,1.011,1.022,0.967,0.998,0.142
+s207,4650,4740,cuttingboard,Put cutting board and knife in sink,True,0.5,0.0,1.0,0.0,1.124,1.14,0.453,0.277,0.085
+s21,1770,1950,cuttingboard,Take out cutting board and knife from cabinet,True,3.4,0.0,1.0,0.0,0.078,0.829,0.449,0.115,0.751
+s21,1950,2027,cuttingboard,Put cutting board and knife in sink,True,0.97,0.72,1.0,0.72,0.829,0.847,0.367,0.186,0.104
+s21,2430,2520,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s21,3090,3300,pot,Take out pot from cabinet,True,2.07,0.0,0.0,1.0,0.178,0.477,0.511,0.374,0.299
+s21,3450,3540,pot,Put pot on gas stove,False,,,,,,,,,
+s21,4050,4170,pot,Put ingredients in pot,False,,,,,,,,,
+s22,270,480,pot,Move pot from gas stove to table,True,2.87,1.0,1.0,1.0,0.923,0.943,1.375,0.699,0.258
+s22,1560,1800,cup,Move cup from table to desk,True,4.1,0.0,0.0,1.0,0.721,0.74,1.587,1.56,0.25
+s22,2430,2610,cup,Move cup from desk to sink,True,3.23,0.0,0.0,1.0,0.714,0.732,2.018,1.194,0.302
+s22,2670,2820,kettle,Move kettle from table to sink,True,4.27,0.12,0.12,0.97,0.72,0.835,1.345,0.496,0.291
+s22,3660,3780,book,Move book from bookshelf to table,True,2.57,0.31,0.74,0.57,0.824,0.83,1.798,0.736,0.183
+s23,210,420,kettle,Move kettle from table to desk,True,4.13,0.0,0.0,1.0,0.72,0.74,1.459,1.401,0.189
+s23,1590,1650,book,Move book from bookshelf to table,True,0.33,0.0,1.0,0.0,0.825,0.899,0.829,0.29,0.074
+s24,1290,1440,cuttingboard,Take out cutting board and knife from cabinet,True,3.8,0.77,0.77,1.0,0.183,0.748,0.543,0.089,0.565
+s24,1440,1500,cuttingboard,Put cutting board and knife in sink,True,2.0,1.0,1.0,1.0,0.748,0.843,0.4,0.271,0.164
+s24,1890,2010,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s24,2520,2640,pot,Take out pot from cabinet,True,2.8,0.0,0.0,1.0,0.103,0.888,0.666,0.012,0.785
+s24,2760,2850,pot,Put pot on gas stove,True,1.33,0.0,0.0,1.0,0.958,0.978,0.631,0.725,0.228
+s24,3120,3240,pot,Put ingredients in pot,False,,,,,,,,,
+s24,4080,4260,pot,Move pot from gas stove to table,True,2.33,1.0,1.0,1.0,0.923,0.939,1.368,0.408,0.393
+s24,4530,4710,cup,Move cup from desk to sink,True,0.23,0.0,0.0,1.0,1.04,1.051,2.284,1.497,0.032
+s24,4770,5010,book,Move book from desk to bookshelf,True,6.27,0.13,0.88,0.23,0.717,0.824,1.423,1.016,0.335
+s25,240,420,cuttingboard,Take out cutting board and knife from cabinet,True,1.4,1.0,1.0,1.0,0.287,0.74,0.471,0.023,0.453
+s25,420,510,cuttingboard,Put cutting board and knife in sink,True,3.0,1.0,1.0,1.0,0.74,0.836,0.485,0.303,0.193
+s25,870,960,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s25,1260,1440,pan,Take out pan from cabinet,True,3.67,0.21,1.0,0.21,0.117,0.812,0.656,0.079,0.695
+s25,1590,1680,pan,Put pan on gas stove,True,0.7,0.0,0.0,1.0,1.038,1.053,0.558,0.59,0.112
+s25,2010,2070,pan,Put ingredients in pan,False,,,,,,,,,
+s25,2160,2250,pan,Put ingredients in pan,False,,,,,,,,,
+s25,3060,3150,bowl,Take out bowl from refrigerator,True,0.93,0.0,1.0,0.0,0.402,0.698,0.691,0.023,0.296
+s25,3180,3300,bowl,Move bowl from refrigerator to gas stove,True,2.73,0.79,0.79,1.0,0.693,1.001,2.621,2.125,0.397
+s25,3450,3570,bowl,Move bowl from gas stove to table,True,1.8,0.59,0.59,1.0,0.851,0.864,1.309,0.612,0.235
+s26,300,420,kettle,Move kettle from desk to table,True,2.17,0.0,0.0,1.0,0.734,0.752,1.684,0.504,0.209
+s26,1410,1530,book,Move book from bookshelf to table,True,1.7,0.43,0.84,0.59,0.825,0.833,1.47,0.504,0.21
+s26,2940,3067,book,Move book from desk to bookshelf,True,3.17,0.51,1.0,0.51,0.718,0.825,1.481,0.429,0.341
+s26,3420,3570,cup,Move cup from desk to sink,True,2.77,0.0,0.0,1.0,0.714,0.729,2.05,1.035,0.301
+s26,3660,3780,kettle,Move kettle from table to sink,True,2.9,0.0,0.0,1.0,0.721,0.838,1.505,0.37,0.464
+s27,600,765,book,Move book from bookshelf to table,True,2.13,0.77,0.77,1.0,0.828,0.846,1.751,1.777,0.171
+s27,1110,1320,cup,Move cup from table to desk,True,4.0,0.0,0.0,1.0,0.722,0.741,1.87,1.397,0.189
+s27,2850,2940,pan,Take out pan from cabinet,True,1.1,0.0,1.0,0.0,0.244,0.723,0.49,0.037,0.479
+s27,3000,3090,pan,Put pan on gas stove,False,,,,,,,,,
+s27,3450,3570,pan,Put ingredients in pan,False,,,,,,,,,
+s27,4140,4290,pan,Move pan from gas stove to table,True,1.7,0.0,0.0,1.0,0.927,0.941,1.381,0.551,0.363
+s28,1440,1620,cup,Move cup from sink to table,True,1.73,0.0,0.0,1.0,0.837,0.849,1.183,0.222,0.295
+s28,1680,1770,kettle,Move kettle from sink to table,True,1.27,0.68,0.68,1.0,0.834,0.846,1.05,0.442,0.146
+s28,3090,3390,cuttingboard,Take out cutting board and knife from cabinet,True,6.23,0.18,0.18,1.0,0.15,0.524,0.502,0.134,0.374
+s28,3390,3540,cuttingboard,Put cutting board and knife in sink,True,4.87,0.68,0.79,0.74,0.524,0.835,0.48,0.25,0.457
+s28,3900,4110,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s29,240,510,pot,Take out pot from cabinet,True,2.93,0.05,0.05,1.0,0.165,0.727,0.478,0.095,0.562
+s29,630,780,pot,Put pot on gas stove,True,1.03,0.42,0.42,1.0,1.086,1.101,0.508,0.352,0.154
+s29,1200,1320,pot,Put ingredients in pot,False,,,,,,,,,
+s29,2220,2400,pot,Move pot from gas stove to table,True,2.6,1.0,1.0,1.0,0.925,0.932,1.424,0.357,0.333
+s29,4080,4230,kettle,Move kettle from table to sink,True,2.13,1.0,1.0,1.0,0.72,0.739,1.291,1.101,0.292
+s29,4260,4470,cup,Move cup from table to sink,True,4.03,0.74,1.0,0.74,0.718,0.736,1.415,0.472,0.306
+s3,870,1110,pan,Move pan from gas stove to table,True,4.2,0.0,1.0,0.0,0.941,0.958,1.371,0.659,0.202
+s30,570,900,cuttingboard,Take out cutting board and knife from cabinet,True,2.6,0.41,0.41,1.0,0.074,0.764,0.569,0.089,0.69
+s30,900,1020,cuttingboard,Put cutting board and knife in sink,True,4.0,0.51,0.73,0.64,0.764,0.837,0.516,0.083,0.234
+s30,1950,2100,pot,Take out pot from cabinet,True,2.2,0.0,0.0,1.0,0.152,0.582,0.693,0.073,0.43
+s30,2190,2265,pot,Put pot on gas stove,True,0.7,0.05,0.05,1.0,1.125,1.139,0.513,0.402,0.071
+s30,2580,2670,pot,Put ingredients in pot,False,,,,,,,,,
+s30,3720,3900,pot,Move pot from gas stove to table,True,2.27,1.0,1.0,1.0,0.927,0.94,1.666,0.457,0.38
+s30,4110,4350,book,Move book from bookshelf to table,True,5.03,0.9,1.0,0.9,0.825,0.836,1.72,0.544,0.283
+s31,390,540,cup,Move cup from table to desk,True,3.43,0.78,0.78,1.0,0.723,0.739,1.998,0.928,0.422
+s31,1500,1650,book,Move book from desk to bookshelf,False,,,,,,,,,
+s31,3000,3120,kettle,Move kettle from desk to table,True,1.2,1.0,1.0,1.0,1.037,1.056,1.59,0.632,0.067
+s31,3840,4020,cup,Move cup from desk to sink,True,3.3,0.0,1.0,0.0,0.703,0.722,2.629,1.809,0.423
+s31,4110,4320,kettle,Move kettle from table to sink,True,3.93,0.05,1.0,0.05,0.721,0.737,1.48,0.711,0.326
+s32,1140,1320,kettle,Move kettle from sink to desk,True,3.23,0.0,0.0,1.0,0.835,0.849,2.921,1.562,0.191
+s32,3300,3450,pot,Take out pot from cabinet,True,2.57,0.0,0.0,1.0,0.202,0.831,0.572,0.05,0.628
+s32,3600,3672,pot,Put pot on gas stove,False,,,,,,,,,
+s32,4080,4140,pot,Put ingredients in pot,False,,,,,,,,,
+s33,270,420,cuttingboard,Take out cutting board and knife from cabinet,True,2.5,0.96,0.96,1.0,0.203,0.704,0.489,0.08,0.501
+s33,630,750,cuttingboard,Put cutting board and knife in sink,True,0.27,1.0,1.0,1.0,1.096,1.113,0.345,0.214,0.033
+s33,1140,1200,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s33,1440,1530,pot,Put ingredients in pot,False,,,,,,,,,
+s33,2160,2250,bowl,Take out bowl from refrigerator,True,1.57,0.0,1.0,0.0,0.393,0.691,0.585,0.117,0.298
+s33,2820,2970,bowl,Move bowl from gas stove to table,True,0.8,0.5,1.0,0.5,1.114,1.131,1.558,0.241,0.085
+s33,3090,3360,kettle,Move kettle from desk to sink,True,3.77,0.43,1.0,0.43,0.715,0.735,2.89,1.466,0.4
+s33,3510,3660,book,Move book from bookshelf to table,True,1.4,0.71,1.0,0.71,0.824,0.833,1.414,0.319,0.197
+s34,660,750,cup,Move cup from table to desk,True,2.6,0.37,0.56,0.81,0.721,0.923,1.141,1.123,0.228
+s34,1500,1740,book,Move book from desk to bookshelf,True,7.23,0.18,0.9,0.18,0.715,0.825,1.752,0.567,0.357
+s35,2130,2280,cuttingboard,Take out cutting board and knife from cabinet,True,0.9,0.0,0.0,1.0,0.199,0.884,0.404,0.077,0.686
+s35,2280,2340,cuttingboard,Put cutting board in sink,True,0.03,0.0,0.0,1.0,0.884,0.903,0.399,0.032,0.02
+s35,3240,3420,pot,Take out pot from cabinet,True,4.0,0.47,0.47,1.0,0.171,0.891,0.497,0.155,0.723
+s35,3540,3660,pot,Put pot on gas stove,True,0.7,0.0,0.0,1.0,1.084,1.103,0.64,0.528,0.088
+s35,4215,4340,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s36,300,420,pot,Move pot from gas stove to table,True,1.63,1.0,1.0,1.0,0.923,0.93,1.328,0.38,0.333
+s36,1200,1350,kettle,Move kettle from desk to sink,True,2.53,0.0,1.0,0.0,0.747,0.765,2.241,1.374,0.283
+s36,2610,2910,cup,Move cup from desk to sink,True,7.27,0.0,0.0,1.0,0.713,0.731,2.17,1.262,0.332
+s36,3330,3450,book,Move book from bookshelf to table,True,3.07,0.78,1.0,0.78,0.825,1.044,1.519,0.542,0.228
+s36,3900,4110,book,Move book from desk to bookshelf,True,6.2,0.13,0.99,0.13,0.718,0.824,1.413,0.556,0.382
+s37,780,900,kettle,Move kettle from table to desk,True,2.27,0.0,0.0,1.0,0.721,0.739,1.346,0.405,0.233
+s37,2220,2400,cuttingboard,Take out cutting board and knife from cabinet,True,1.33,0.0,0.0,1.0,0.161,0.916,0.227,0.119,0.758
+s37,2400,2460,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s37,2850,2910,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s37,3330,3570,pan,Take out pan from cabinet,True,4.9,0.0,0.0,1.0,0.051,0.76,0.606,0.045,0.71
+s37,3630,3690,pan,Put pan on gas stove,True,0.5,0.0,0.0,1.0,1.104,1.109,0.496,0.307,0.096
+s38,840,930,pan,Put ingredients in pan,False,,,,,,,,,
+s38,1170,1320,pan,Move pan from gas stove to table,True,1.57,0.15,0.15,1.0,0.926,0.945,1.382,0.227,0.21
+s38,3300,3390,kettle,Move kettle from desk to sink,True,2.3,0.0,0.0,1.0,0.713,0.998,1.723,0.682,0.299
+s38,3390,3480,kettle,Put kettle in sink,False,,,,,,,,,
+s39,120,270,book,Move book from bookshelf to table,True,3.1,0.65,0.77,0.87,0.826,0.83,1.723,1.104,0.249
+s39,840,990,cup,Move cup from table to desk,True,2.73,0.0,0.0,1.0,0.721,0.741,1.485,0.58,0.374
+s39,2580,2670,book,Move book from desk to bookshelf,False,,,,,,,,,
+s39,3780,3990,cup,Move cup from desk to sink,True,4.17,0.0,0.0,1.0,0.716,0.732,2.117,1.952,0.343
+s4,240,360,book,Move book from bookshelf to table,True,1.6,0.58,1.0,0.58,0.812,0.822,1.391,0.365,0.219
+s4,450,780,kettle,Move kettle from sink to desk,True,7.53,0.64,0.64,1.0,0.857,0.872,2.319,0.747,0.186
+s4,1950,2100,cuttingboard,Take out cutting board and knife from cabinet,True,0.9,0.0,0.0,1.0,0.217,0.742,0.537,0.017,0.525
+s4,2100,2190,cuttingboard,Put cutting board and knife in sink,True,2.97,0.0,0.2,0.64,0.742,0.856,0.496,0.281,0.18
+s4,2400,2550,pot,Take out pot from cabinet,True,1.27,1.0,1.0,1.0,0.247,0.743,0.604,0.099,0.496
+s4,2550,2670,pot,Put pot on gas stove,True,3.97,0.89,0.95,0.89,0.743,0.937,0.926,0.85,0.436
+s4,3780,4050,pot,Put ingredients in pot,False,,,,,,,,,
+s40,210,390,book,Move book from bookshelf to table,True,2.67,0.26,0.88,0.39,0.823,0.84,1.712,0.486,0.162
+s40,1170,1290,cuttingboard,Take out cutting board and knife from cabinet,True,2.33,0.34,0.34,0.86,0.154,0.938,0.465,0.132,0.783
+s40,1290,1350,cuttingboard,Put cutting board and knife in sink,True,0.03,0.0,0.0,1.0,0.938,0.955,0.281,0.064,0.02
+s40,1740,1770,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s40,2070,2190,pan,Take out pan from cabinet,True,1.4,0.0,0.0,1.0,0.178,0.713,0.601,0.078,0.536
+s40,2220,2280,pan,Put pan on gas stove,True,0.93,0.0,0.0,1.0,0.984,0.996,0.605,0.489,0.187
+s40,2490,2610,pan,Put ingredients in pan,False,,,,,,,,,
+s40,3780,3810,pan,Put ingredients in pan,False,,,,,,,,,
+s40,3982,4110,pan,Move pan from gas stove to table,True,2.23,0.0,0.0,1.0,0.926,0.941,1.674,0.744,0.29
+s41,630,810,kettle,Move kettle from table to desk,True,3.4,0.0,1.0,0.0,0.723,0.742,1.979,1.367,0.175
+s41,1200,1320,book,Move book from bookshelf to table,True,2.57,0.18,0.66,0.52,0.823,0.973,1.409,0.231,0.319
+s41,2340,2460,book,Move book from desk to bookshelf,True,3.57,0.28,0.94,0.28,0.72,0.824,1.357,0.204,0.167
+s41,2940,3090,cup,Move cup from desk to sink,True,2.27,0.0,0.0,1.0,0.86,0.879,1.983,1.155,0.125
+s42,300,480,cuttingboard,Take out cutting board and knife from cabinet,True,3.23,0.8,0.85,0.96,0.211,0.836,0.135,0.276,0.682
+s42,810,840,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s42,1170,1350,pan,Take out pan from cabinet,True,4.1,0.0,0.0,1.0,0.099,0.462,0.466,0.11,0.405
+s42,1440,1530,pan,Put pan on gas stove,True,0.5,0.0,0.0,1.0,1.074,1.089,0.527,0.386,0.04
+s42,1680,1830,pan,Put ingredients in pan,False,,,,,,,,,
+s43,150,360,cup,Move cup from sink to desk,True,2.8,0.0,1.0,0.0,0.835,0.845,2.275,1.147,0.137
+s43,450,600,book,Move book from bookshelf to table,True,2.97,0.45,0.82,0.63,0.823,0.834,1.714,0.687,0.144
+s43,1230,1380,kettle,Move kettle from sink to table,True,1.17,0.0,1.0,0.0,0.837,0.855,1.573,0.748,0.216
+s43,3090,3210,cuttingboard,Take out cutting board and knife from cabinet,True,1.1,1.0,1.0,1.0,0.175,0.865,0.374,0.041,0.69
+s43,3210,3300,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s43,3600,3660,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s43,4050,4230,pot,Take out pot from cabinet,True,3.9,0.74,0.95,0.79,0.112,0.747,0.482,0.035,0.635
+s43,4380,4530,pot,Put pot on gas stove,True,2.7,0.89,1.0,0.89,0.965,0.981,1.344,0.866,0.243
+s44,2310,2490,pot,Move pot from gas stove to table,True,2.13,1.0,1.0,1.0,0.928,0.941,1.211,0.504,0.215
+s44,2580,2730,kettle,Move kettle from desk to sink,True,2.6,0.0,1.0,0.0,0.715,0.733,2.07,1.167,0.294
+s44,2910,3030,book,Move book from desk to bookshelf,True,3.4,0.32,1.0,0.32,0.715,0.824,1.718,0.763,0.304
+s45,900,1050,kettle,Move kettle from table to desk,True,3.6,0.0,0.0,1.0,0.722,0.741,1.313,1.332,0.223
+s45,1890,2100,book,Move book from bookshelf to table,True,1.77,0.17,0.17,1.0,0.813,0.829,1.382,0.284,0.127
+s45,3630,3720,cup,Move cup,True,1.33,0.0,0.0,1.0,0.716,0.736,0.333,0.022,0.061
+s46,870,1320,cuttingboard,Take out cutting board and knife from cabinet,True,4.1,0.84,0.84,1.0,0.221,0.902,0.33,0.123,0.681
+s46,1320,1410,cuttingboard,Put cutting board and knife in sink,True,0.2,1.0,1.0,1.0,0.902,0.919,0.38,0.147,0.023
+s46,2010,2100,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s46,2490,2700,pan,Take out pan from cabinet,True,4.77,0.19,0.97,0.22,0.215,0.797,0.839,0.056,0.582
+s46,2760,2880,pan,Put pan on gas stove,True,3.57,0.0,0.0,1.0,0.595,0.938,0.71,0.384,0.56
+s46,4590,4680,bowl,Take out bowl from refrigerator,True,1.23,0.0,1.0,0.0,0.395,0.551,0.432,0.04,0.156
+s46,4740,4920,bowl,Move bowl from refrigerator to table,True,5.3,0.46,0.93,0.48,0.681,0.721,1.696,1.142,0.21
+s47,240,600,bowl,Put ingredients in bowl,False,,,,,,,,,
+s47,2040,2280,book,Move book from desk to bookshelf,True,6.7,0.54,0.89,0.54,0.712,0.811,1.797,0.752,0.404
+s48,540,750,book,Move book from bookshelf to table,True,3.6,0.0,1.0,0.0,0.815,0.833,1.431,0.212,0.112
+s48,1920,2070,kettle,Put kettle in sink,True,2.9,0.0,1.0,0.0,0.716,0.734,2.286,1.355,0.326
+s48,3570,3720,book,Move book from desk to bookshelf,True,4.53,0.34,0.78,0.34,0.72,0.816,1.29,0.287,0.294
+s49,540,630,cup,Move cup from sink to table,True,1.5,0.0,1.0,0.0,0.849,0.855,1.334,0.465,0.27
+s49,787,990,cuttingboard,Take out cutting board and knife from cabinet,True,2.2,0.0,0.88,0.0,0.132,0.676,0.529,0.093,0.544
+s49,990,1110,cuttingboard,Put cutting board and knife in sink,True,4.0,0.0,0.71,0.13,0.676,0.853,0.485,0.091,0.32
+s49,1410,1530,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s49,1890,2040,pot,Take out pot from cabinet,True,1.07,1.0,1.0,1.0,0.218,0.762,0.456,0.054,0.544
+s49,2040,2160,pot,Put pot on gas stove,True,3.97,0.86,0.86,0.86,0.762,0.933,1.18,0.767,0.462
+s49,2700,2790,pot,Put ingredients in pot,False,,,,,,,,,
+s49,3480,3570,pot,Put ingredients in pot,False,,,,,,,,,
+s49,3810,3960,pot,Move pot from gas stove to table,True,2.03,1.0,1.0,1.0,0.933,0.95,1.415,0.427,0.214
+s5,420,660,pot,Put ingredients in pot,False,,,,,,,,,
+s5,960,1200,pot,Move pot from gas stove to table,True,3.73,1.0,1.0,1.0,0.937,0.956,1.45,0.596,0.264
+s5,1860,2010,book,Move book from desk to bookshelf,True,3.8,0.2,0.36,0.68,0.713,0.813,1.326,1.137,0.256
+s5,2100,2310,kettle,Move kettle from desk to sink,True,4.3,0.0,0.0,1.0,0.717,0.734,2.054,1.196,0.283
+s50,1560,1740,cup,Move cup from table to desk,True,3.6,0.0,0.0,1.0,0.722,0.738,1.534,1.422,0.25
+s50,2370,2550,book,Move book from bookshelf to table,True,1.17,0.0,1.0,0.0,0.812,0.829,1.452,0.262,0.095
+s50,3330,3450,cup,Move cup from desk to sink,True,2.93,0.0,0.0,1.0,0.717,0.73,2.114,1.254,0.332
+s50,3510,3750,kettle,Move kettle from table to sink,True,4.1,0.0,1.0,0.0,0.721,0.74,1.525,0.189,0.243
+s51,1050,1140,kettle,Move kettle from desk to table,True,1.07,0.0,1.0,0.0,0.86,0.877,1.46,0.487,0.062
+s51,1260,1470,book,Move book from bookshelf to table,True,3.9,0.0,1.0,0.0,0.817,0.825,1.922,0.903,0.108
+s51,1560,1710,kettle,Put kettle in sink,True,2.13,0.0,1.0,0.0,0.723,0.736,1.407,0.848,0.229
+s51,3870,4050,cup,Put cup in sink,True,3.37,0.0,0.0,1.0,0.716,0.733,2.165,0.888,0.275
+s52,450,630,book,Move book from bookshelf to table,True,2.7,0.0,1.0,0.0,0.815,0.828,2.141,0.802,0.128
+s52,930,1110,cuttingboard,Take out cutting board and knife from cabinet,True,0.63,0.0,1.0,0.0,0.179,0.549,0.411,0.005,0.37
+s52,1110,1290,cuttingboard,Put cutting board and knife in sink,True,6.0,0.0,0.51,0.08,0.549,0.854,0.447,0.061,0.392
+s52,1530,1620,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s52,1950,2070,pot,Take out pot from cabinet,True,3.27,0.95,0.99,0.95,0.189,0.563,0.45,0.069,0.373
+s52,2070,2190,pot,Put pot on gas stove,True,3.93,0.95,0.95,0.97,0.563,0.936,1.178,0.713,0.672
+s52,2550,2640,pot,Put ingredients in pot,False,,,,,,,,,
+s52,3420,3570,pot,Move pot from gas stove to table,True,2.27,1.0,1.0,1.0,0.936,0.945,1.371,0.431,0.337
+s53,1500,1860,cuttingboard,Take out cutting board and knife from cabinet,True,2.53,0.12,0.12,1.0,0.22,0.721,1.323,0.068,0.693
+s53,2340,2550,cuttingboard,Put cutting board and knife in sink,True,4.57,0.0,0.15,0.53,0.721,0.852,1.41,0.124,0.295
+s53,2850,2940,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s53,3390,3540,pot,Take out pot from cabinet,True,2.63,0.0,0.0,1.0,0.159,0.783,0.689,0.225,0.624
+s53,3690,3780,pot,Put pot on gas stove,False,,,,,,,,,
+s53,5130,5280,pot,Move pot from gas stove to table,True,2.23,1.0,1.0,1.0,0.934,0.953,1.493,0.697,0.309
+s54,1560,1680,kettle,Put kettle in sink,True,1.87,0.0,0.0,1.0,0.719,0.735,1.691,0.385,0.514
+s54,1710,1860,cup,Put cup in sink,True,2.4,0.0,0.0,1.0,0.72,0.736,1.463,0.242,0.448
+s54,2730,3030,book,Move book from bookshelf to table,True,5.97,0.27,0.51,0.75,0.812,0.832,1.403,0.573,0.222
+s55,150,300,kettle,Move kettle from table to desk,True,2.77,0.0,0.0,1.0,0.721,0.739,1.576,0.449,0.325
+s55,840,990,book,Move book from bookshelf to table,True,3.03,0.4,0.57,0.82,0.814,0.825,1.385,0.577,0.198
+s55,3690,3840,cuttingboard,Take out cutting board and knife from cabinet,True,2.67,0.15,0.15,1.0,0.171,0.938,0.184,0.213,0.766
+s55,3840,3900,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s55,4440,4485,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s56,240,390,pot,Take out pot from cabinet,True,2.5,0.4,0.4,1.0,0.105,1.116,0.54,0.073,1.012
+s56,510,570,pot,Put pot on gas stove,False,,,,,,,,,
+s56,930,1020,cuttingboard,Put cutting board and knife in sink,True,0.7,0.0,1.0,0.0,1.073,1.077,0.605,0.341,0.094
+s56,1830,1980,pot,Move pot from gas stove to table,True,2.13,1.0,1.0,1.0,0.938,0.958,1.593,0.808,0.279
+s56,2280,2400,cup,Put cup in sink,True,2.73,0.0,0.0,1.0,0.73,0.739,2.107,1.341,0.274
+s56,2490,2640,book,Move book from desk to bookshelf,True,3.93,0.11,0.62,0.25,0.716,0.816,1.201,0.648,0.308
+s57,240,420,cuttingboard,Take out cutting board and knife from cabinet,True,1.0,0.0,1.0,0.0,0.134,0.688,0.456,0.048,0.553
+s57,420,510,cuttingboard,Put cutting board and knife in sink,True,3.0,0.0,0.68,0.16,0.688,0.853,0.552,0.376,0.307
+s57,870,960,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s57,1410,1590,pan,Take out pan from cabinet,True,0.77,0.0,0.0,1.0,0.187,0.497,0.6,0.171,0.31
+s57,1710,1770,pan,Put pan on gas stove,True,1.97,0.0,0.0,1.0,0.872,0.937,0.773,0.774,0.277
+s57,3090,3150,bowl,Take out bowl from refrigerator,True,0.87,0.0,1.0,0.0,0.408,0.521,0.562,0.062,0.113
+s57,3570,3660,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s58,1170,1299,book,Move book from bookshelf to table,True,1.47,0.39,1.0,0.39,0.811,0.823,1.442,0.298,0.115
+s58,2280,2460,book,Move book from desk to bookshelf,True,3.87,0.14,0.71,0.26,0.718,0.815,1.436,0.614,0.314
+s58,2910,3060,cup,Put cup in sink,True,3.0,0.0,0.0,1.0,0.717,0.736,2.107,1.085,0.471
+s58,3120,3330,kettle,Put kettle in sink,True,3.73,0.16,0.16,1.0,0.718,0.733,1.943,0.639,0.4
+s59,853,1020,cup,Move cup from table to desk,True,3.47,0.27,0.39,0.88,0.722,0.741,1.887,1.506,0.304
+s59,2430,2580,pan,Take out pan from cabinet,True,1.37,0.0,0.0,1.0,0.172,0.873,0.641,0.067,0.701
+s59,2700,2790,pan,Put pan on gas stove,True,0.37,0.0,0.0,1.0,1.125,1.142,0.563,0.595,0.053
+s59,3150,3240,pan,Put ingredients in pan,False,,,,,,,,,
+s59,3930,4110,pan,Move pan from gas stove to table,True,2.57,0.0,0.0,1.0,0.938,0.945,1.56,1.328,0.32
+s6,2460,2670,book,Move book from desk to bookshelf,True,4.87,0.01,0.93,0.01,0.717,0.807,1.731,0.911,0.336
+s60,180,330,book,Move book from bookshelf to table,True,1.7,0.39,0.88,0.51,0.815,0.818,1.552,0.397,0.217
+s60,2340,2490,book,Move book from desk to bookshelf,True,3.7,0.3,0.98,0.3,0.718,0.812,1.783,0.518,0.308
+s60,3870,4050,kettle,Put kettle in sink,True,3.37,0.41,0.41,1.0,0.714,0.727,2.63,1.648,0.454
+s60,4200,4380,cuttingboard,Take out cutting board and knife from cabinet,True,1.47,1.0,1.0,1.0,0.188,0.933,0.418,0.091,0.745
+s60,4380,4452,cuttingboard,Put cutting board and knife in sink,True,0.43,1.0,1.0,1.0,0.933,0.949,0.368,0.247,0.04
+s61,390,480,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s61,900,1020,pan,Take out pan from cabinet,True,1.2,0.0,0.0,1.0,0.307,0.62,0.789,0.145,0.313
+s61,1170,1260,pan,Put pan on gas stove,True,0.47,0.0,0.0,1.0,1.139,1.153,0.584,0.787,0.046
+s61,1590,1740,pan,Put ingredients in pan,False,,,,,,,,,
+s61,2520,2610,pan,Put ingredients in pan,False,,,,,,,,,
+s61,2850,3030,pan,Move pan from gas stove to table,True,1.97,0.0,0.0,1.0,0.938,0.954,1.603,0.477,0.29
+s62,240,360,cuttingboard,Take out cutting board and knife from cabinet,True,0.6,1.0,1.0,1.0,0.226,0.534,0.504,0.059,0.309
+s62,360,450,cuttingboard,Put cutting board and knife in sink,True,3.0,0.76,0.94,0.76,0.534,0.851,0.38,0.29,0.42
+s62,870,960,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s62,1440,1620,pot,Take out pot from cabinet,True,3.83,0.44,0.44,1.0,0.118,0.817,0.711,0.106,0.699
+s62,1770,1920,pot,Put pot on gas stove,True,1.53,0.0,0.0,1.0,1.057,1.075,0.613,0.529,0.154
+s62,2250,2370,pot,Put ingredients in pot,False,,,,,,,,,
+s62,3600,3690,pot,Put ingredients in pot,False,,,,,,,,,
+s62,3840,4020,pot,Move pot from gas stove to table,True,1.87,1.0,1.0,1.0,0.938,0.955,1.218,0.35,0.297
+s62,4260,4530,cup,Move cup from table to desk,True,4.73,0.32,0.32,1.0,0.722,0.74,1.728,1.372,0.463
+s63,2250,2400,book,Move book from bookshelf to table,True,1.67,0.36,1.0,0.36,0.811,0.822,1.002,0.958,0.145
+s63,2730,2910,kettle,Put kettle in sink,True,2.67,0.0,0.0,1.0,0.721,0.741,1.522,1.234,0.356
+s64,390,510,book,Move book from bookshelf to table,False,,,,,,,,,
+s64,2550,2760,book,Move book from table to bookshelf,True,5.4,0.3,0.88,0.3,0.723,0.814,1.279,0.207,0.133
+s64,3480,3750,laptop,Move laptop from table to desk,True,3.37,1.0,1.0,1.0,0.723,0.743,1.891,0.818,0.323
+s64,3840,3990,kettle,Put kettle in sink,True,2.1,0.49,0.49,1.0,0.723,0.74,1.195,1.033,0.257
+s65,1710,1860,cuttingboard,Take out cutting board and knife from cabinet,True,0.83,1.0,1.0,1.0,0.267,0.804,0.482,0.101,0.537
+s65,1860,1950,cuttingboard,Put cutting board and knife in sink,True,2.97,0.76,0.84,0.76,0.804,0.85,0.418,0.158,0.147
+s65,2294,2370,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s65,2730,2940,pan,Take out pan from cabinet,True,5.57,0.05,0.05,1.0,0.187,0.507,0.615,0.078,0.32
+s65,3000,3090,pan,Put pan on gas stove,True,0.7,0.0,0.0,1.0,1.057,1.062,0.594,0.488,0.169
+s65,3270,3390,pan,Put ingredients in pan,False,,,,,,,,,
+s65,3729,3840,bowl,Take out bowl from refrigerator,True,1.6,0.0,1.0,0.0,0.414,0.785,0.626,0.061,0.372
+s65,4290,4440,bowl,Move bowl from gas stove to table,False,,,,,,,,,
+s66,450,600,book,Move book from bookshelf to table,True,1.13,0.76,1.0,0.76,0.814,0.83,1.436,0.261,0.196
+s66,1299,1440,cuttingboard,Take out cutting board and knife from cabinet,True,1.27,0.42,0.42,1.0,0.232,0.862,0.668,0.262,0.629
+s66,1523,1620,cuttingboard,Move cutting board and knife to table,False,,,,,,,,,
+s66,1950,2010,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s66,2340,2580,pan,Take out pan from cabinet,True,6.37,0.16,1.0,0.16,0.16,0.513,0.394,0.073,0.358
+s66,2655,2730,pan,Put pan on gas stove,True,0.53,0.0,0.0,1.0,1.134,1.151,0.476,0.321,0.108
+s66,2880,3000,pan,Put ingredients in pan,False,,,,,,,,,
+s66,3600,3780,pan,Move pan from gas stove to table,True,3.0,0.0,0.0,1.0,0.939,0.955,1.508,0.404,0.338
+s66,3810,4110,cuttingboard,Put cutting board and knife in sink,True,4.6,0.88,0.88,1.0,0.723,0.742,1.349,0.404,0.386
+s67,51,201,kettle,Move kettle from sink to table,True,4.0,0.58,1.0,0.58,0.696,0.876,1.437,0.319,0.288
+s67,531,651,book,Move book from bookshelf to table,True,3.33,0.67,0.79,0.88,0.816,1.036,1.434,0.419,0.22
+s67,1371,1521,cuttingboard,Take out cutting board and knife from cabinet,True,1.4,0.5,1.0,0.5,0.181,0.749,0.533,0.08,0.568
+s67,1521,1601,cuttingboard,Move cutting board and knife from sink to table,True,1.83,0.69,1.0,0.69,0.749,0.763,0.771,0.102,0.209
+s67,1601,1671,cuttingboard,Move cutting board and knife from table to sink,True,2.3,0.77,1.0,0.77,0.735,0.852,1.188,0.296,0.235
+s67,2241,2339,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s67,2811,2991,pot,Take out pot from cabinet,True,4.17,0.2,0.2,1.0,0.1,0.893,0.593,0.309,0.793
+s67,3141,3261,pot,Put pot on gas stove,True,1.0,0.8,1.0,0.8,1.038,1.052,0.657,0.29,0.133
+s67,3681,3771,cuttingboard,Put cutting board and knife in sink,True,0.63,0.16,1.0,0.16,1.052,1.07,0.359,0.144,0.054
+s68,1470,1542,pot,Put ingredients in pot,False,,,,,,,,,
+s68,1800,1950,pot,Move pot from gas stove to table,True,1.7,1.0,1.0,1.0,0.934,0.945,1.375,0.441,0.296
+s68,4770,4890,kettle,Put kettle in sink,True,2.4,0.0,0.0,1.0,0.736,0.75,2.056,1.297,0.351
+s68,4950,5130,cup,Put cup in sink,True,3.43,0.0,0.0,1.0,0.718,0.738,2.158,0.775,0.413
+s69,2820,3030,cup,Move cup from table to desk,True,5.3,0.0,0.0,1.0,0.723,0.743,1.748,1.031,0.274
+s69,3060,3210,book,Move book from bookshelf to table,True,2.13,0.36,1.0,0.36,0.812,0.818,2.067,0.246,0.199
+s69,4050,4230,book,Move book from desk to bookshelf,True,5.5,0.31,0.62,0.62,0.714,0.765,1.557,0.829,0.349
+s7,420,570,cup,Move cup from table to desk,True,3.53,0.0,0.0,1.0,0.732,0.752,1.659,1.408,0.231
+s7,900,990,pan,Take out pan from cabinet,True,1.83,0.0,0.0,1.0,0.15,0.47,0.843,0.138,0.32
+s7,1050,1140,pan,Put pan on gas stove,True,2.97,0.0,0.0,0.97,0.795,0.941,0.627,0.289,0.342
+s7,2010,2070,pan,Put ingredients in pan,False,,,,,,,,,
+s7,2580,2940,cuttingboard,Take out cutting board from cabinet,True,3.83,0.0,1.0,0.0,0.137,0.25,0.423,0.064,0.157
+s7,3000,3180,cuttingboard,Put cutting board in sink,True,5.93,0.4,0.73,0.5,0.523,0.856,0.429,0.21,0.613
+s7,3360,3420,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s7,3930,4020,cuttingboard,Put cutting board and knife in sink,True,0.3,0.0,1.0,0.0,1.16,1.177,0.385,0.435,0.047
+s70,733,840,cuttingboard,Take out cutting board and knife from cabinet,True,0.9,0.59,0.59,1.0,0.175,0.738,0.502,0.109,0.563
+s70,840,912,cuttingboard,Put cutting board and knife in sink,True,2.4,0.1,0.26,0.83,0.738,0.852,0.492,0.249,0.214
+s70,1260,1320,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s70,1680,1980,pan,Take out pan from cabinet,True,5.13,0.0,0.0,1.0,0.152,0.415,0.453,0.137,0.314
+s70,1980,2070,pan,Put pan in sink,True,3.0,0.0,0.0,0.91,0.415,0.848,0.604,0.037,0.67
+s70,2220,2340,pan,Put pan on gas stove,True,2.97,0.0,0.0,1.0,0.848,0.939,0.566,0.761,0.457
+s70,2760,2820,pan,Put ingredients in pan,False,,,,,,,,,
+s70,3060,3120,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s70,3330,3480,pan,Move pan from gas stove to table,True,1.87,0.0,0.0,1.0,0.939,0.955,1.306,0.371,0.295
+s71,150,330,cuttingboard,Take out cutting board and knife from cabinet,True,1.7,0.8,0.8,1.0,0.152,1.045,0.405,0.074,0.893
+s71,330,367,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s71,780,816,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s71,1155,1230,pan,Take out pan from cabinet,True,1.13,0.0,0.0,1.0,0.158,0.684,0.545,0.043,0.527
+s71,1266,1380,pan,Put pan in sink,True,0.57,0.0,0.0,1.0,1.121,1.128,0.416,0.119,0.081
+s71,1380,1500,pan,Put pan on gas stove,True,3.1,0.0,0.0,0.96,0.852,0.937,0.371,0.041,0.333
+s71,2070,2130,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s71,2717,2775,bowl,Take out bowl from refrigerator,True,0.5,0.0,1.0,0.0,0.439,0.683,0.579,0.116,0.244
+s71,2820,3030,bowl,Put bowl in sink,True,6.67,0.55,0.96,0.58,0.831,0.863,0.864,1.064,0.241
+s71,3300,3420,bowl,Move bowl from sink to table,True,1.53,0.8,0.8,1.0,0.861,0.879,1.48,0.353,0.211
+s71,3690,3900,cup,Move cup from table to desk,True,5.47,0.0,0.0,1.0,0.723,0.741,1.582,1.451,0.229
+s72,540,660,book,Move book from bookshelf to table,True,1.4,0.31,0.86,0.45,0.813,0.825,1.556,0.198,0.151
+s72,1431,1560,cup,Put cup in sink,True,2.4,0.0,1.0,0.0,0.717,0.735,2.128,1.322,0.3
+s72,2010,2160,book,Move book from desk to bookshelf,True,3.87,0.11,0.22,0.83,0.718,0.812,1.566,1.083,0.377
+s73,360,480,cup,Move cup from table to desk,True,2.57,0.34,0.78,0.56,0.738,0.755,1.772,1.157,0.259
+s73,1170,1290,cuttingboard,Take out cutting board and knife from cabinet,True,0.9,0.0,0.0,1.0,0.217,0.947,0.288,0.131,0.73
+s73,1290,1350,cuttingboard,Put cutting board in sink,False,,,,,,,,,
+s73,1750,1830,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s73,2044,2280,pot,Take out pot from cabinet,True,0.77,0.0,0.0,1.0,0.194,0.547,0.514,0.121,0.353
+s73,2340,2445,pot,Put pot on gas stove,True,3.27,0.87,0.87,0.89,0.83,0.939,0.587,0.356,0.355
+s73,2910,3000,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s73,3480,3630,pot,Move pot from gas stove to table,True,1.63,1.0,1.0,1.0,0.939,0.945,1.482,0.359,0.319
+s73,3720,3840,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s73,4980,5190,book,Move book from bookshelf to table,True,1.23,0.0,1.0,0.0,0.811,0.827,1.351,0.43,0.195
+s74,1710,1830,pot,Put ingredients in pot,False,,,,,,,,,
+s74,2040,2280,pot,Move pot from gas stove to table,True,2.3,1.0,1.0,1.0,0.934,0.937,1.566,0.632,0.345
+s75,870,1080,cuttingboard,Take out cutting board and knife from cabinet,True,0.87,0.0,0.0,1.0,0.213,0.278,0.244,0.07,0.065
+s75,1080,1230,cuttingboard,Put cutting board and knife in sink,True,4.97,0.32,0.48,0.83,0.278,0.852,0.279,0.275,0.64
+s75,1560,1620,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s75,2070,2190,pan,Take out pan from cabinet,True,0.83,0.0,0.0,1.0,0.138,0.464,0.395,0.022,0.326
+s75,2340,2490,pan,Put pan on gas stove,True,1.07,0.0,0.0,1.0,1.085,1.095,0.877,1.071,0.146
+s75,3870,4080,pan,Move pan from gas stove to table,True,2.07,0.0,0.0,1.0,0.938,0.954,1.323,1.335,0.322
+s76,540,630,cup,Move cup from table to sink,True,1.27,0.0,1.0,0.0,0.721,0.933,1.079,1.567,0.267
+s76,630,720,cup,Put cup in sink,False,,,,,,,,,
+s77,60,270,cup,Move cup from table to desk,True,3.9,0.86,1.0,0.86,0.72,0.739,2.042,0.961,0.323
+s77,750,983,kettle,Move kettle from table to desk,True,4.1,0.0,1.0,0.0,0.722,0.742,1.927,1.834,0.307
+s77,1170,1380,cuttingboard,Take out cutting board and knife from cabinet,True,2.77,0.0,1.0,0.0,0.117,0.984,0.161,0.015,0.871
+s77,1380,1440,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s77,1738,1797,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s77,2130,2230,pan,Take out pan from cabinet,True,1.33,0.0,1.0,0.0,0.21,0.961,0.447,0.083,0.751
+s77,2274,2426,pan,Put pan on gas stove,True,1.47,0.75,1.0,0.75,1.063,1.081,0.742,0.868,0.112
+s77,3540,3630,pan,Put ingredients in pan,False,,,,,,,,,
+s77,3780,3930,pan,Move pan from gas stove to table,True,1.6,0.0,0.0,1.0,0.938,0.957,1.273,1.392,0.356
+s77,4530,4860,laptop,Move laptop from table to desk,True,6.57,0.69,1.0,0.69,0.723,0.739,1.891,0.639,0.388
+s79,150,330,cup,Move cup from desk to table,True,2.33,0.0,1.0,0.0,0.725,0.744,1.795,0.123,0.262
+s79,1290,1380,cup,Move cup from table to sink,True,1.6,0.0,0.0,1.0,0.724,0.791,1.275,1.622,0.365
+s79,1380,1440,cup,Put cup in sink,False,,,,,,,,,
+s79,2250,2370,cuttingboard,Take out cutting board and knife from cabinet,True,0.97,0.0,0.0,1.0,0.196,0.808,0.522,0.054,0.612
+s79,2370,2430,cuttingboard,Put cutting board and knife in sink,True,2.0,0.43,0.67,0.77,0.808,0.852,0.519,0.268,0.102
+s79,2760,2790,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s79,3030,3270,pot,Take out pot from cabinet,True,0.47,1.0,1.0,1.0,0.191,0.332,0.255,0.459,0.141
+s79,3270,3360,pot,Put pot on gas stove,True,2.97,1.0,1.0,1.0,0.332,0.935,1.158,0.51,0.802
+s79,4680,4830,pot,Move pot from gas stove to table,True,1.67,1.0,1.0,1.0,0.935,0.942,1.383,1.166,0.273
+s79,4980,5070,kettle,Move kettle from table to sink,True,1.33,0.0,1.0,0.0,0.726,1.126,0.914,1.627,0.438
+s79,5070,5190,kettle,Put kettle in sink,False,,,,,,,,,
+s8,120,270,pan,Move pan from gas stove to table,True,1.67,0.0,1.0,0.0,0.941,0.948,1.516,0.373,0.287
+s8,780,960,cup,Move cup from desk to sink,True,3.07,0.0,0.0,1.0,0.716,0.733,2.137,1.126,0.313
+s8,1020,1290,kettle,Move kettle from table to sink,True,6.5,0.0,1.0,0.0,0.723,0.743,1.341,0.411,0.261
+s8,1350,1500,book,Move book from bookshelf to table,True,1.83,0.0,1.0,0.0,0.811,0.825,1.652,0.275,0.211
+s80,2166,2370,cuttingboard,Take out cutting board and knife from cabinet,True,2.2,0.0,0.0,1.0,-0.002,0.672,0.445,0.191,0.674
+s80,2370,2460,cuttingboard,Put cutting board and knife in sink,True,2.97,0.01,0.2,0.79,0.672,0.854,0.452,0.192,0.272
+s80,3030,3060,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s80,3450,3660,pot,Take out pot from cabinet,True,3.83,0.23,0.23,1.0,0.23,0.613,0.6,0.265,0.383
+s80,3660,3780,pot,Put pot on gas stove,True,3.97,0.11,0.11,1.0,0.613,0.933,0.868,0.188,0.555
+s81,385,450,bowl,Take out bowl from refrigerator,True,1.17,0.0,1.0,0.0,0.403,0.714,0.655,0.082,0.311
+s81,486,660,bowl,Put bowl in sink,True,5.53,0.31,0.6,0.57,0.738,0.873,1.271,1.166,0.234
+s81,960,1091,bowl,Move bowl from sink to table,True,0.8,1.0,1.0,1.0,0.873,0.893,1.178,0.336,0.039
+s82,409,477,bowl,Take out bowl from refrigerator,True,0.6,0.0,1.0,0.0,0.414,0.649,0.711,0.053,0.236
+s82,510,630,bowl,Move bowl from refrigerator to table,True,2.8,0.62,0.83,0.79,0.728,0.745,1.168,1.062,0.092
+s82,1386,1530,pot,Move pot from gas stove to table,True,1.53,1.0,1.0,1.0,0.938,0.953,1.154,0.081,0.28
+s84,240,556,cup,Move cup from table to desk,True,5.2,0.0,0.0,1.0,0.723,0.742,1.349,1.334,0.367
+s84,1650,1902,kettle,Move kettle from table to desk,True,5.67,0.0,0.0,1.0,0.721,0.74,2.048,1.714,0.305
+s84,3330,3480,cuttingboard,Take out cutting board and knife from cabinet,True,1.2,0.72,0.72,1.0,0.18,0.838,0.5,0.062,0.658
+s84,3480,3600,cuttingboard,Put cutting board and knife in sink,True,1.3,1.0,1.0,1.0,0.838,0.856,0.424,0.254,0.108
+s84,4189,4290,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s84,4740,4860,pan,Take out pan from cabinet,True,1.87,0.23,1.0,0.23,0.235,0.624,0.668,0.078,0.389
+s84,4933,5057,pan,Put pan on gas stove,True,0.3,0.0,0.0,1.0,1.111,1.13,0.449,0.263,0.031
+s85,2250,2340,pan,Put ingredients in pan,False,,,,,,,,,
+s85,2580,2818,pan,Move pan from gas stove to table,True,2.53,0.0,0.0,1.0,0.94,0.953,1.428,0.367,0.21
+s86,630,786,kettle,Move kettle from desk to table,True,2.47,0.0,1.0,0.0,0.717,0.736,1.897,0.294,0.334
+s86,840,1003,cup,Move cup from desk to table,True,1.83,0.0,0.0,1.0,0.718,0.736,1.358,0.264,0.366
+s86,1650,2015,kettle,Move kettle from desk to sink,True,8.17,0.0,0.0,1.0,0.72,0.738,1.76,1.379,0.426
+s86,4050,4170,cuttingboard,Take out cutting board and knife from cabinet,True,2.3,0.01,0.01,1.0,0.217,0.926,0.586,0.099,0.71
+s86,4230,4350,cuttingboard,Put cutting board and knife in sink,True,1.1,1.0,1.0,1.0,1.04,1.056,0.547,0.103,0.081
+s87,1110,1269,kettle,Move kettle from table to desk,True,3.9,0.82,0.82,1.0,0.724,0.934,1.321,0.563,0.212
+s87,1456,1650,kettle,Move kettle from desk to sink,True,0.57,0.12,0.12,1.0,0.937,0.957,1.808,1.431,0.049
+s87,2880,3210,cuttingboard,Take out cutting board and knife from cabinet,True,4.5,0.0,1.0,0.0,0.103,0.723,0.561,0.058,0.62
+s87,3316,3521,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s87,3780,3840,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s87,4230,4410,pan,Take out pan from cabinet,True,4.2,0.0,0.0,1.0,0.181,0.63,0.591,0.071,0.448
+s87,4470,4620,pan,Put pan on gas stove,True,4.93,0.71,0.79,0.74,0.915,0.941,0.807,0.879,0.27
+s88,960,1151,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s88,2340,2460,pan,Put ingredients in pan,False,,,,,,,,,
+s88,2640,2880,pan,Move pan from gas stove to table,True,1.97,0.0,0.0,1.0,0.94,0.959,1.31,0.311,0.257
+s88,3030,3300,cup,Move cup from desk to sink,True,5.9,0.45,0.77,0.68,0.718,0.738,2.186,0.869,0.27
+s89,180,480,cup,Move cup from table to desk,True,4.5,0.0,1.0,0.0,0.722,0.742,1.476,0.627,0.362
+s89,2190,2370,cuttingboard,Take out cutting board and knife from cabinet,True,1.23,1.0,1.0,1.0,0.256,0.822,0.322,0.014,0.566
+s89,2370,2477,cuttingboard,Put cutting board and knife in sink,True,3.53,0.84,0.85,0.84,0.822,0.857,0.403,0.065,0.122
+s89,3030,3120,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s89,3540,3870,pot,Take out pot from cabinet,True,6.53,0.49,1.0,0.49,0.269,0.801,0.587,0.117,0.532
+s89,3870,4020,pot,Put pot on gas stove,True,4.97,0.73,0.73,0.73,0.801,0.938,1.164,0.157,0.447
+s9,1110,1230,cuttingboard,Take out cutting board and knife from cabinet,True,1.33,1.0,1.0,1.0,0.248,0.913,0.449,0.233,0.666
+s9,1470,1560,cuttingboard,Put cutting board and knife in sink,False,,,,,,,,,
+s9,1751,1800,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s9,2130,2250,pot,Take out pot from cabinet,True,2.63,0.39,0.39,1.0,0.067,0.874,0.685,0.114,0.807
+s9,2310,2400,pot,Put pot on gas stove,False,,,,,,,,,
+s9,2850,3000,cuttingboard,Put cutting board and knife in sink,True,0.97,0.97,1.0,0.97,1.164,1.172,0.57,0.688,0.081
+s9,3540,3720,pot,Move pot from gas stove to table,True,2.43,1.0,1.0,1.0,0.942,0.961,1.492,0.911,0.322
+s9,3810,4050,kettle,Move kettle from sink to table,True,3.9,0.0,1.0,0.0,0.857,0.876,1.509,0.375,0.333
+s9,4080,4230,cup,Move cup from sink to table,True,2.4,0.0,1.0,0.0,0.859,0.863,1.311,0.439,0.374
+s90,1020,1110,pot,Put ingredients in pot,False,,,,,,,,,
+s90,1710,1960,pot,Move pot from gas stove to table,True,2.9,1.0,1.0,1.0,0.938,0.945,1.312,0.109,0.372
+s91,180,450,kettle,Move kettle from table to desk,True,3.37,0.87,0.87,1.0,0.724,0.743,1.522,0.771,0.25
+s91,630,810,cuttingboard,Take out cutting board and knife from cabinet,True,2.7,1.0,1.0,1.0,0.171,0.931,0.381,0.15,0.76
+s91,810,873,cuttingboard,Put cutting board and knife in sink,True,0.4,1.0,1.0,1.0,0.931,0.949,0.268,0.243,0.033
+s91,1320,1410,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s91,1710,1980,pot,Take out pot from cabinet,True,6.43,0.53,0.53,1.0,0.226,0.866,0.518,0.068,0.64
+s91,1980,2130,pot,Put pot on gas stove,True,4.97,0.77,0.77,0.79,0.866,0.938,1.18,0.246,0.374
+s91,3690,3888,pot,Move pot from gas stove to table,True,2.7,1.0,1.0,1.0,0.938,0.955,1.307,0.434,0.403
+s92,150,472,cup,Move cup from table to desk,True,3.27,0.0,0.0,1.0,0.721,0.74,1.711,0.777,0.371
+s92,472,750,kettle,Move kettle from table to desk,True,7.53,0.0,1.0,0.0,0.723,0.894,1.65,0.317,0.312
+s92,1710,2010,cuttingboard,Take out cutting board and knife from cabinet,True,1.87,0.68,0.68,1.0,0.199,0.722,0.407,0.148,0.523
+s92,2700,2760,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s92,3240,3510,pot,Take out pot from cabinet,False,,,,,,,,,
+s92,3630,3870,pot,Put pot on gas stove,True,5.93,0.33,1.0,0.33,0.982,1.0,1.017,0.914,0.279
+s93,1609,1819,cup,Move cup from desk to sink,True,3.43,0.5,0.5,1.0,0.719,0.736,2.088,1.121,0.412
+s93,1909,2209,kettle,Move kettle from desk to sink,True,6.2,0.42,0.45,0.97,0.718,0.735,2.469,1.087,0.358
+s94,150,390,cup,Move cup from desk to table,True,3.03,0.37,0.37,1.0,0.72,0.738,1.676,0.699,0.48
+s94,1890,2250,laptop,Move laptop from desk to table,True,3.1,1.0,1.0,1.0,0.717,0.737,1.667,0.155,0.413
+s94,3900,4290,cuttingboard,Take out cutting board and knife from cabinet,True,3.83,0.56,0.57,0.98,0.241,0.852,0.15,0.257,0.681
+s94,4560,4600,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s95,300,450,pan,Take out pan from cabinet,True,2.43,0.0,0.0,1.0,0.182,0.864,0.497,0.189,0.7
+s95,570,690,pan,Put pan on gas stove,True,0.43,0.0,0.0,1.0,1.159,1.175,0.614,0.74,0.08
+s95,1980,2250,pan,Move pan from gas stove to table,True,5.23,0.0,0.0,1.0,0.936,0.95,1.329,0.24,0.468
+s96,210,390,kettle,Move kettle from table to desk,True,2.67,1.0,1.0,1.0,0.723,0.74,1.743,1.448,0.312
+s96,1176,1426,laptop,Move laptop from table to desk,True,4.03,0.89,0.89,1.0,0.721,0.738,1.57,0.878,0.422
+s96,3283,3508,kettle,Move kettle from desk to sink,True,4.33,0.35,0.35,1.0,0.717,0.735,2.504,1.815,0.362
+s96,3696,3930,cuttingboard,Take out cutting board and knife from cabinet,True,5.5,0.42,0.6,0.73,0.118,0.852,0.029,0.081,0.791
+s96,4180,4260,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s97,750,972,kettle,Move kettle from table to desk,True,4.23,0.55,0.55,1.0,0.72,0.736,2.124,1.103,0.307
+s97,1470,1620,kettle,Move kettle from desk to sink,True,0.37,0.27,0.27,1.0,1.023,1.042,1.305,1.322,0.052
+s97,2400,2760,laptop,Move laptop from table to desk,True,2.3,1.0,1.0,1.0,0.909,0.924,1.64,1.03,0.159
+s97,3547,3886,cuttingboard,Take out cutting board and knife from cabinet,True,5.1,0.67,0.88,0.67,0.095,0.848,0.09,0.144,0.88
+s97,4500,4650,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s98,660,828,pot,Take out pot from cabinet,True,2.57,0.73,0.96,0.77,0.211,0.925,0.442,0.049,0.714
+s98,900,990,pot,Put pot on gas stove,True,0.53,1.0,1.0,1.0,1.126,1.142,0.475,0.475,0.059
+s98,2763,2825,bowl,Take out bowl from refrigerator,True,0.37,0.0,1.0,0.0,0.436,0.63,0.596,0.05,0.194
+s98,3412,3532,bowl,Move bowl from sink to table,True,1.77,0.75,1.0,0.75,0.864,0.873,1.247,0.312,0.157
+s98,3904,4068,cup,Move cup from table to sink,True,0.53,0.0,1.0,0.0,1.087,1.105,2.193,1.771,0.03
+s99,270,450,cup,Move cup from table to desk,True,3.17,0.0,1.0,0.0,0.72,0.737,2.21,1.365,0.38
+s99,477,600,kettle,Move kettle from table to desk,True,1.7,0.0,0.0,1.0,0.722,0.74,1.792,0.417,0.366
+s99,938,1200,cuttingboard,Take out cutting board and knife from cabinet,True,7.1,0.11,0.78,0.2,0.07,0.852,0.066,0.26,0.958
+s99,1474,1547,cuttingboard,Put ingredients on cutting board,False,,,,,,,,,
+s99,2010,2209,pan,Take out pan from cabinet,True,1.37,0.0,1.0,0.0,0.122,0.726,0.571,0.111,0.604
+s99,2250,2400,pan,Put pan on gas stove,True,3.07,0.18,0.8,0.38,0.951,0.968,0.881,0.919,0.269
+s99,2584,2730,pan,Put ingredients in pan,False,,,,,,,,,
+s99,4194,4266,pan,Put ingredients in pan,False,,,,,,,,,

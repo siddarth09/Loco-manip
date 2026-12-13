@@ -1,0 +1,40 @@
+{
+  "body": {
+    "min": [
+      -0.6007,
+      -0.5373,
+      0.0038
+    ],
+    "max": [
+      0.0715,
+      0.0203,
+      1.1271
+    ]
+  },
+  "lower_door": {
+    "min": [
+      -0.0959,
+      -0.5118,
+      0.0228
+    ],
+    "max": [
+      0.0617,
+      0.0157,
+      0.7609
+    ]
+  },
+  "upper_door": {
+    "min": [
+      -0.095,
+      -0.5095,
+      0.7471
+    ],
+    "max": [
+      0.069,
+      0.0239,
+      1.1104
+    ]
+  },
+  "frame": "F: origin on floor below hinge, z up (hinge), x outward normal of closed door, y = z x x",
+  "source": "ParaHome s1 frame 1390 (lower door angle 0.10 deg)"
+}

@@ -1,0 +1,154 @@
+# Fridge skill — experiment log
+
+## 2026-12-11 — M0a data audit
+
+ParaHome downloaded (seq 6.8 GB, scan 393 MB, smplx_seq 534 MB unzipped). 162 "Open refrigerator"
+segments; 59 usable (28 right-hand, 31 left-hand, all lower door). Gate passed. Retargeting (M0b)
+and fridge model (M0c) started in parallel.
+
+## 2026-12-11 — M0c fridge model done; M0b first pass
+
+M0c: all checks pass (rerun independently): breakaway 40.7 N at the handle, hook test opens the
+door to 80.7°. Handle hookable only at z 0.535–0.685 m (bar below the door top), below the human
+grasp height (0.72 m); retarget targets the handle instead. Straight-out pulls slide off at ~22°;
+the hand must follow the door's arc.
+
+M0b first pass: 59/59 clips pass hand / joint-limit / foot-skate gates, but robot–door
+penetration > 1 cm in 56/59 clips (median worst 6.5 cm): the scaled robot stands in the door's
+swing. Human releases the door before 60° in 32/59 clips; 6 clips had the door already open at
+labelled contact start.
+
+Decisions (coordinator): per-clip base placement search + stepping + collision avoidance, with a
+new gate of ≤ 1 cm robot–door penetration; keep early-release clips as recorded and accept the
+door reaching 60° after release in M0d if the robot's contact broke the seal; find the true door
+start backward from the label and drop clips already open > 5°; soft-limit cost; wrist
+orientation task during contact.
+
+## 2026-12-12 — M0b v2 (after overlap fix)
+
+58 clips (s46_1830 dropped: door already 5.3° open at true onset). Gates: hand 58/58, joint
+limits 58/58, foot skate 57/58, robot–door penetration ≤ 1 cm 35/58 (median worst 0.51 cm, max
+2.82 cm; v1 median 6.46 cm), all gates 34/58 (eval 7/11). Overlap failures are brief (1–13
+frames), 21/23 after release while the free door keeps swinging; 19/23 are left-hand clips.
+Soft-limit frames median 5.5 (v1 121). Critic review (M0a–M0c) and replay test (M0d) started.
+
+## 2026-12-12 — Critic review M0a–M0c
+
+Confirmed bugs in M0b: (1) release index ends too early in 26/58 clips (reference door keeps
+opening with no hand on it, e.g. s36_690 "released" at 2.6° then opens to 73°); (2) door-start
+search latches onto small tugs before the main swing. Risks: feet dragged along the floor pass the
+skate gate (s110_5601, s18_3450); closed door angle not zeroed (±1°, ≈ 5 mm at the bar). Checked
+correct: door sign convention, fridge.xml = builder, hand capsule placement, motion format and
+quaternions, velocities, split (no overlap, held-out participants complete), seal model.
+Retarget agent regenerating with fixes; replay test waits for the new data.
+
+## 2026-12-12 — M0b v3 and v4 (final)
+
+v3 (critic fixes): release now physically consistent (coast overshoot ≤ 5.5°, was > 15° in 26
+clips); door at release median 80.1°; zeroed closed angle; drag gate added. Longer hold made
+post-release overlap worse (29/59).
+v4: post-release hand path replanned in the door frame (slide sideways out of the gap, back out,
+then blend to the human); look-ahead door collision. Overlap 46/59, all gates 42/59 (train 34/48,
+eval 8/11). Train excludes 4 drag/skate clips → 44 train, 11 eval (p11, p21, p29 held out).
+
+## 2026-12-12 — M0d replay test v1: FAIL (on v4 data)
+
+18/59 clips pass at nominal physics; 302/944 perturbed runs (32.0%, gate ≥ 90%). The hook and
+seal mechanics work (seal broken by the active hand in 56/59, door ≥ 60° in 59/59; 921/944
+perturbed runs would pass without the 2 cm penetration rule). Failures are robot–door penetration,
+37 of the 41 worst in frames where the reference arm jumps. Confirmed: every clip has a joint step
+> 0.4 rad per 50 Hz frame (median max 1.33, max 2.0 rad/frame): IK fallback solves drop the
+velocity limit and the arm flips configuration between frames. Sent back to M0b: keep the velocity
+cap (0.15 rad/frame) in every solve, solve at 50 Hz, add joint-step and inter-frame overlap gates.
+No training until M0d passes.
+
+## 2026-12-12 — M0b v5 + replay v2: still FAIL (73.2% vs 90%)
+
+Root cause of joint jumps: VelocityLimit capped per IK iteration (0.2 rad × 25 iterations), not
+per output frame. Fixed with a per-frame 0.15 rad step box in every QP; hand routed around the
+free edge after release; approach staging moved out to 0.13 m. Joint-step gate 59/59; replay
+nominal 47/59, perturbed 691/944 (73.2%). Remaining failures: 195/265 worst penetration
+post-release (forced robot follows a retreat planned against the reference door; sim door swings
+differently), 42 approach, 16 tail, 12 contact; 13 seal broken by a non-active body part.
+Counting penetration only through contact would give ~94%, but the gate is NOT being redefined.
+Decision: fix clip scope instead — the human's post-release motion reaches into the fridge, which
+is outside this skill; v6 ends clips at release + 0.4 s and appends a 1.5 s synthesized retreat to
+a neutral stance clear of the door's plausible angle band.
+
+## 2026-12-12 — M0b v6 + replay v3: worse (58.4%)
+
+Clips cut at release + 0.4 s with a 1.5 s synthesized retreat to neutral, checked against the door
+band [release − 10°, 110°]. Replay 551/944 (58.4%, v5 73.2%). All 24 nominal failures are
+penetration, 23 post-release: active wrist/elbow vs the handle bar during the retreat. Clips that
+pass all M0b gates (21/59) replay at 328/336 (97.6%): the gates predict replay; the weak part is
+the arm's retreat from the handle. Paused for Sid's decision on how to proceed (6 retarget passes so
+far).
+
+## 2026-12-12 — M0b v7 + replay v4: M0d GATE PASSED
+
+Sid chose "let the policy learn the retreat": clips end at release + 0.1 s; replay disables robot
+contacts after the clip so the door coasts (the gate covers approach/hook/pull, not the retreat).
+M0b v7: 51/59 pass all gates; train 44 (4 drag exclusions), eval 11. Replay: nominal 57/59,
+perturbed 873/944 = 92.5% (≥ 90%). Eval 173/176. Next: M1 env.
+
+## 2026-12-12 — M1 training environment built (not benchmarked, no smoke run)
+
+Tasks `Fridge-G1-Teacher` / `Fridge-G1-Teacher-Eval` (docs/walkthrough.md M1).
+- Obs: actor 181, critic 355, action 29.
+- Seal per physics step via a zero-dim action term.
+- 30% mid-task starts; 2 s free phase after each clip; success = door ≥ 60° + upright + retreat at the end.
+- `check_env.py` (512 envs) passed everything except the seal value check (a check bug, fixed, not rerun).
+- Thermal trips: the check run was killed twice at CPU package 102 °C (512 envs) and 105 °C (64 envs).
+  Per the thermal rules, nothing further was run: no VRAM benchmark, no smoke training.
+- Open issue: train clip s20_3000's reference door coasts to 25.7° after the clip, so it can never
+  succeed while tracking.
+No training run.
+
+## 2026-12-12 — M1 env built; checks halted by laptop overheating
+
+The laptop powered down at 14:13 (heat). After restart, every env check (512 and then 64 envs,
+low priority, 4 cores, power profile 'balanced') drove the CPU package to 100–105 °C within
+seconds; runs killed by a temperature kill switch (CPU ≥ 92–95 °C / GPU ≥ 83 °C). All compute
+for the fridge build is stopped pending a cooling fix or turbo cap. One earlier 512-env check
+completed: mid-task starts correct (door error 0.00°, hand in the handle gap in 100% of envs),
+`_pg` metrics zero on mid-task envs, no NaNs; seal check had a bug in the check itself (fixed, not
+rerun). Not run: VRAM benchmark, smoke training, play/eval. Critic reviewing M1 statically (no
+code execution).
+
+## 2026-12-12 — M1 critic fixes (file edits only, no code run)
+
+1. **Bug:** `motion_end` (time_out) was bootstrapped by PPO as a truncation. Fixed with
+   `cfg.is_finite_horizon = True`; the episode still ends at clip + free phase.
+2. **s20_3000 excluded** from train (reference door coasts below 60°); 43 train clips. The exclusion
+   is kept in `check_retarget.py` `MANUAL_EXCLUDE`. Eval clips s108_573 and s110_3720 are kept, with
+   `eval_notes`. M0d criterion (peak angle) ≠ M1 criterion (angle at episode end).
+3. **vram_benchmark:** process-group SIGTERM → SIGKILL fallback, `finally` cleanup, parent-death signal.
+4. **Free-phase positives** (hand_out_of_gap, free_posture, free_upright) are now gated on episode max
+   door angle ≥ 60°. Penalties ungated.
+5. **Critic obs +1:** `door_constraint_torque` (qfrc_constraint on the door dof / 20 N·m). Critic 356
+   (counted, not run).
+6. train.sh / play.sh print the interpreter.
+Syntax-checked only (py_compile, bash -n). Untested at runtime: check_env, smoke training, VRAM
+benchmark.
+
+## 2026-12-12 — M1 runtime checks passed
+
+After Sid's NVIDIA driver fix: `check_env --num-envs 64` all PASS (seal sign/value, sensors, `_pg`
+metrics zero on mid-task envs, mid-task door/seal/hand placement, eval task, no NaN).
+VRAM benchmark: 1024 envs 0.80 GB 1.34 s/iter; 2048 1.32 GB 2.00 s/iter; 4096 2.33 GB 3.61 s/iter
+(15 iters each; GPU ≤ 66 °C). Smoke run via train.sh (4096 envs, 3 iters) OK; logs deleted.
+Ready for M2 training.
+
+## 2026-12-13 — M2-train-001 snapshot at iter 9414/10000 (run not finished)
+
+From Sid's terminal log, training metrics with DR on (not an eval):
+- success_pg 0.1421 / precontact_start 0.7027 = 0.202 of pre-contact episodes succeed. Gate (>= 0.05 by 10k) met.
+- touched_pg 0.70, hooked_pg 0.70, seal_broken_pg 0.69, door_max_open_pg 0.68 (of 0.70): almost every pre-contact episode opens the door to >= 60 deg.
+- fail_fell_after_open_pg 0.54: the dominant failure. This label counts ANY early termination after the door reached 60 deg,
+  and ee_body_pos (clip-gated tracking deviation) is the top termination (21.1 per window vs fall_height 1.3, fall_orientation 0.9).
+  So most of these are likely tracking-deviation cut-offs late in the clip, not real falls. Unverified; check in play/eval.
+- Next lever to consider (not applied): relax or gate ee_body_pos once the door is open. Would be a logged config change.
+
+## 2026-12-13 — M2-train-001 finished
+
+Ended 02:07, last checkpoint model_9999.pt. Final log block not yet read; eval (M3) and playback pending.

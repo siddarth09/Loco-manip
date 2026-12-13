@@ -1,0 +1,10 @@
+data/parahome/
+__pycache__/
+*.pyc
+logs/
+wandb/
+*.pt
+*.onnx
+.venv*/
+CLAUDE.md
+fridge/data/motions/

@@ -1,0 +1,22 @@
+<mujoco model="fridge">
+  <compiler angle="radian"/>
+
+  <worldbody>
+    <body name="fridge">
+      <geom name="cabinet" size="0.2504 0.2788 0.56165" pos="-0.3503 -0.2585 0.56545" type="box" friction="0.8" mass="60" rgba="0.75 0.76 0.78 1"/>
+      <geom name="upper_door" size="0.082 0.2667 0.17275" pos="-0.013 -0.2428 0.93765" type="box" friction="0.8" mass="5" rgba="0.92 0.92 0.9 1"/>
+      <body name="door">
+        <joint name="door_hinge" pos="0 0 0" axis="0 0 1" solreflimit="0.01" limited="true" range="0 1.91986" armature="0.01" damping="1" frictionloss="0.5"/>
+        <geom name="door_panel" size="0.0788 0.26375 0.36905" pos="-0.0171 -0.24805 0.39185" type="box" friction="0.8" mass="4" rgba="0.92 0.92 0.9 1"/>
+        <geom name="handle_bar" size="0.015 0.135" pos="0.1567 -0.47 0.6" quat="0 1 0 0" type="capsule" friction="0.8" mass="0.2" rgba="0.35 0.35 0.38 1"/>
+        <geom name="handle_standoff_bottom" size="0.0475 0.01 0.01" pos="0.1092 -0.47 0.47" type="box" friction="0.8" mass="0.05" rgba="0.35 0.35 0.38 1"/>
+        <geom name="handle_standoff_top" size="0.0475 0.01 0.01" pos="0.1092 -0.47 0.73" type="box" friction="0.8" mass="0.05" rgba="0.35 0.35 0.38 1"/>
+        <site name="handle_grasp" pos="0.1567 -0.47 0.67" size="0.01" rgba="1 0 0 1"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="fridge" body2="door"/>
+  </contact>
+</mujoco>

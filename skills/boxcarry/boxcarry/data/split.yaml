@@ -1,0 +1,492 @@
+generated_by: boxcarry/data/build_dataset.py
+date: '2026-12-06'
+motions_dir: boxcarry/data/motions
+heldout_subject: sub7
+box_half_extents:
+- 0.168
+- 0.168
+- 0.17
+train:
+- sub10_largebox_033_original
+- sub10_largebox_033_original__mirror
+- sub10_largebox_033_original__rot180
+- sub10_largebox_033_original__rot180_mirror
+- sub10_largebox_033_original__rot270
+- sub10_largebox_033_original__rot270_mirror
+- sub10_largebox_033_original__rot90
+- sub10_largebox_033_original__rot90_mirror
+- sub10_largebox_034_original
+- sub10_largebox_034_original__mirror
+- sub10_largebox_034_original__rot180
+- sub10_largebox_034_original__rot180_mirror
+- sub10_largebox_034_original__rot270
+- sub10_largebox_034_original__rot270_mirror
+- sub10_largebox_034_original__rot90
+- sub10_largebox_034_original__rot90_mirror
+- sub10_largebox_036_original
+- sub10_largebox_036_original__mirror
+- sub10_largebox_036_original__rot180
+- sub10_largebox_036_original__rot180_mirror
+- sub10_largebox_036_original__rot270
+- sub10_largebox_036_original__rot270_mirror
+- sub10_largebox_036_original__rot90
+- sub10_largebox_036_original__rot90_mirror
+- sub10_largebox_038_original
+- sub10_largebox_038_original__mirror
+- sub10_largebox_038_original__rot180
+- sub10_largebox_038_original__rot180_mirror
+- sub10_largebox_038_original__rot270
+- sub10_largebox_038_original__rot270_mirror
+- sub10_largebox_038_original__rot90
+- sub10_largebox_038_original__rot90_mirror
+- sub10_largebox_082_original
+- sub10_largebox_082_original__mirror
+- sub10_largebox_082_original__rot180
+- sub10_largebox_082_original__rot180_mirror
+- sub10_largebox_082_original__rot270
+- sub10_largebox_082_original__rot270_mirror
+- sub10_largebox_082_original__rot90
+- sub10_largebox_082_original__rot90_mirror
+- sub10_largebox_083_original
+- sub10_largebox_083_original__mirror
+- sub10_largebox_083_original__rot180
+- sub10_largebox_083_original__rot180_mirror
+- sub10_largebox_083_original__rot270
+- sub10_largebox_083_original__rot270_mirror
+- sub10_largebox_083_original__rot90
+- sub10_largebox_083_original__rot90_mirror
+- sub10_largebox_084_original
+- sub10_largebox_084_original__mirror
+- sub10_largebox_084_original__rot180
+- sub10_largebox_084_original__rot180_mirror
+- sub10_largebox_084_original__rot270
+- sub10_largebox_084_original__rot270_mirror
+- sub10_largebox_084_original__rot90
+- sub10_largebox_084_original__rot90_mirror
+- sub10_largebox_085_original
+- sub10_largebox_085_original__mirror
+- sub10_largebox_085_original__rot180
+- sub10_largebox_085_original__rot180_mirror
+- sub10_largebox_085_original__rot270
+- sub10_largebox_085_original__rot270_mirror
+- sub10_largebox_085_original__rot90
+- sub10_largebox_085_original__rot90_mirror
+- sub10_largebox_088_original
+- sub10_largebox_088_original__mirror
+- sub10_largebox_088_original__rot180
+- sub10_largebox_088_original__rot180_mirror
+- sub10_largebox_088_original__rot270
+- sub10_largebox_088_original__rot270_mirror
+- sub10_largebox_088_original__rot90
+- sub10_largebox_088_original__rot90_mirror
+- sub10_largebox_089_original
+- sub10_largebox_089_original__mirror
+- sub10_largebox_089_original__rot180
+- sub10_largebox_089_original__rot180_mirror
+- sub10_largebox_089_original__rot270
+- sub10_largebox_089_original__rot270_mirror
+- sub10_largebox_089_original__rot90
+- sub10_largebox_089_original__rot90_mirror
+- sub12_largebox_077_original
+- sub12_largebox_077_original__mirror
+- sub12_largebox_077_original__rot180
+- sub12_largebox_077_original__rot180_mirror
+- sub12_largebox_077_original__rot270
+- sub12_largebox_077_original__rot270_mirror
+- sub12_largebox_077_original__rot90
+- sub12_largebox_077_original__rot90_mirror
+- sub3_largebox_003_original
+- sub3_largebox_003_original__mirror
+- sub3_largebox_003_original__rot180
+- sub3_largebox_003_original__rot180_mirror
+- sub3_largebox_003_original__rot270
+- sub3_largebox_003_original__rot270_mirror
+- sub3_largebox_003_original__rot90
+- sub3_largebox_003_original__rot90_mirror
+- sub3_largebox_005_original
+- sub3_largebox_005_original__mirror
+- sub3_largebox_005_original__rot180
+- sub3_largebox_005_original__rot180_mirror
+- sub3_largebox_005_original__rot270
+- sub3_largebox_005_original__rot270_mirror
+- sub3_largebox_005_original__rot90
+- sub3_largebox_005_original__rot90_mirror
+- sub3_largebox_016_original
+- sub3_largebox_016_original__mirror
+- sub3_largebox_016_original__rot180
+- sub3_largebox_016_original__rot180_mirror
+- sub3_largebox_016_original__rot270
+- sub3_largebox_016_original__rot270_mirror
+- sub3_largebox_016_original__rot90
+- sub3_largebox_016_original__rot90_mirror
+eval:
+- sub7_largebox_045_original
+- sub7_largebox_045_original__mirror
+- sub7_largebox_045_original__rot180
+- sub7_largebox_045_original__rot180_mirror
+- sub7_largebox_045_original__rot270
+- sub7_largebox_045_original__rot270_mirror
+- sub7_largebox_045_original__rot90
+- sub7_largebox_045_original__rot90_mirror
+- sub7_largebox_046_original
+- sub7_largebox_046_original__mirror
+- sub7_largebox_046_original__rot180
+- sub7_largebox_046_original__rot180_mirror
+- sub7_largebox_046_original__rot270
+- sub7_largebox_046_original__rot270_mirror
+- sub7_largebox_046_original__rot90
+- sub7_largebox_046_original__rot90_mirror
+sbto_index:
+  sub10_largebox_033_original: 13
+  sub10_largebox_033_original__mirror: 14
+  sub10_largebox_033_original__rot180: 1
+  sub10_largebox_033_original__rot180_mirror: 33
+  sub10_largebox_033_original__rot270: 25
+  sub10_largebox_033_original__rot270_mirror: 11
+  sub10_largebox_033_original__rot90: 6
+  sub10_largebox_033_original__rot90_mirror: 33
+  sub10_largebox_034_original: 12
+  sub10_largebox_034_original__mirror: 10
+  sub10_largebox_034_original__rot180: 6
+  sub10_largebox_034_original__rot180_mirror: 5
+  sub10_largebox_034_original__rot270: 0
+  sub10_largebox_034_original__rot270_mirror: 7
+  sub10_largebox_034_original__rot90: 17
+  sub10_largebox_034_original__rot90_mirror: 10
+  sub10_largebox_036_original: 16
+  sub10_largebox_036_original__mirror: 4
+  sub10_largebox_036_original__rot180: 31
+  sub10_largebox_036_original__rot180_mirror: 8
+  sub10_largebox_036_original__rot270: 35
+  sub10_largebox_036_original__rot270_mirror: 18
+  sub10_largebox_036_original__rot90: 4
+  sub10_largebox_036_original__rot90_mirror: 8
+  sub10_largebox_038_original: 16
+  sub10_largebox_038_original__mirror: 22
+  sub10_largebox_038_original__rot180: 11
+  sub10_largebox_038_original__rot180_mirror: 2
+  sub10_largebox_038_original__rot270: 12
+  sub10_largebox_038_original__rot270_mirror: 28
+  sub10_largebox_038_original__rot90: 31
+  sub10_largebox_038_original__rot90_mirror: 11
+  sub10_largebox_082_original: 24
+  sub10_largebox_082_original__mirror: 4
+  sub10_largebox_082_original__rot180: 29
+  sub10_largebox_082_original__rot180_mirror: 27
+  sub10_largebox_082_original__rot270: 9
+  sub10_largebox_082_original__rot270_mirror: 10
+  sub10_largebox_082_original__rot90: 24
+  sub10_largebox_082_original__rot90_mirror: 34
+  sub10_largebox_083_original: 22
+  sub10_largebox_083_original__mirror: 0
+  sub10_largebox_083_original__rot180: 27
+  sub10_largebox_083_original__rot180_mirror: 6
+  sub10_largebox_083_original__rot270: 8
+  sub10_largebox_083_original__rot270_mirror: 15
+  sub10_largebox_083_original__rot90: 27
+  sub10_largebox_083_original__rot90_mirror: 20
+  sub10_largebox_084_original: 37
+  sub10_largebox_084_original__mirror: 37
+  sub10_largebox_084_original__rot180: 25
+  sub10_largebox_084_original__rot180_mirror: 5
+  sub10_largebox_084_original__rot270: 7
+  sub10_largebox_084_original__rot270_mirror: 37
+  sub10_largebox_084_original__rot90: 0
+  sub10_largebox_084_original__rot90_mirror: 8
+  sub10_largebox_085_original: 0
+  sub10_largebox_085_original__mirror: 17
+  sub10_largebox_085_original__rot180: 0
+  sub10_largebox_085_original__rot180_mirror: 19
+  sub10_largebox_085_original__rot270: 13
+  sub10_largebox_085_original__rot270_mirror: 9
+  sub10_largebox_085_original__rot90: 2
+  sub10_largebox_085_original__rot90_mirror: 20
+  sub10_largebox_088_original: 6
+  sub10_largebox_088_original__mirror: 7
+  sub10_largebox_088_original__rot180: 3
+  sub10_largebox_088_original__rot180_mirror: 4
+  sub10_largebox_088_original__rot270: 4
+  sub10_largebox_088_original__rot270_mirror: 10
+  sub10_largebox_088_original__rot90: 9
+  sub10_largebox_088_original__rot90_mirror: 9
+  sub10_largebox_089_original: 7
+  sub10_largebox_089_original__mirror: 35
+  sub10_largebox_089_original__rot180: 4
+  sub10_largebox_089_original__rot180_mirror: 1
+  sub10_largebox_089_original__rot270: 14
+  sub10_largebox_089_original__rot270_mirror: 21
+  sub10_largebox_089_original__rot90: 10
+  sub10_largebox_089_original__rot90_mirror: 0
+  sub12_largebox_077_original: 25
+  sub12_largebox_077_original__mirror: 3
+  sub12_largebox_077_original__rot180: 25
+  sub12_largebox_077_original__rot180_mirror: 23
+  sub12_largebox_077_original__rot270: 19
+  sub12_largebox_077_original__rot270_mirror: 9
+  sub12_largebox_077_original__rot90: 25
+  sub12_largebox_077_original__rot90_mirror: 24
+  sub3_largebox_003_original: 5
+  sub3_largebox_003_original__mirror: 0
+  sub3_largebox_003_original__rot180: 2
+  sub3_largebox_003_original__rot180_mirror: 28
+  sub3_largebox_003_original__rot270: 27
+  sub3_largebox_003_original__rot270_mirror: 1
+  sub3_largebox_003_original__rot90: 21
+  sub3_largebox_003_original__rot90_mirror: 9
+  sub3_largebox_005_original: 14
+  sub3_largebox_005_original__mirror: 10
+  sub3_largebox_005_original__rot180: 5
+  sub3_largebox_005_original__rot180_mirror: 2
+  sub3_largebox_005_original__rot270: 0
+  sub3_largebox_005_original__rot270_mirror: 4
+  sub3_largebox_005_original__rot90: 23
+  sub3_largebox_005_original__rot90_mirror: 25
+  sub3_largebox_016_original: 15
+  sub3_largebox_016_original__mirror: 12
+  sub3_largebox_016_original__rot180: 21
+  sub3_largebox_016_original__rot180_mirror: 1
+  sub3_largebox_016_original__rot270: 26
+  sub3_largebox_016_original__rot270_mirror: 3
+  sub3_largebox_016_original__rot90: 34
+  sub3_largebox_016_original__rot90_mirror: 9
+  sub7_largebox_045_original: 30
+  sub7_largebox_045_original__mirror: 26
+  sub7_largebox_045_original__rot180: 6
+  sub7_largebox_045_original__rot180_mirror: 26
+  sub7_largebox_045_original__rot270: 14
+  sub7_largebox_045_original__rot270_mirror: 34
+  sub7_largebox_045_original__rot90: 8
+  sub7_largebox_045_original__rot90_mirror: 10
+  sub7_largebox_046_original: 7
+  sub7_largebox_046_original__mirror: 21
+  sub7_largebox_046_original__rot180: 1
+  sub7_largebox_046_original__rot180_mirror: 15
+  sub7_largebox_046_original__rot270: 14
+  sub7_largebox_046_original__rot270_mirror: 21
+  sub7_largebox_046_original__rot90: 3
+  sub7_largebox_046_original__rot90_mirror: 35
+dropped:
+  sub10_largebox_039_original:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__mirror:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot180:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot180_mirror:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot270:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot270_mirror:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot90:
+  - joint limit violation 0.078 rad
+  sub10_largebox_039_original__rot90_mirror:
+  - joint limit violation 0.078 rad
+  sub10_largebox_040_original:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__mirror:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot180:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot180_mirror:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot270:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot270_mirror:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot90:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_040_original__rot90_mirror:
+  - non-hand box penetration 0.056 m
+  - joint limit violation 0.052 rad
+  sub10_largebox_086_original:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__mirror:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot180:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot180_mirror:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot270:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot270_mirror:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot90:
+  - robot floor penetration 0.020 m
+  sub10_largebox_086_original__rot90_mirror:
+  - robot floor penetration 0.020 m
+  sub16_largebox_013_original:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__mirror:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot180:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot180_mirror:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot270:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot270_mirror:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot90:
+  - robot floor penetration 0.022 m
+  sub16_largebox_013_original__rot90_mirror:
+  - robot floor penetration 0.022 m
+  sub16_largebox_046_original:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__mirror:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot180:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot180_mirror:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot270:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot270_mirror:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot90:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub16_largebox_046_original__rot90_mirror:
+  - robot floor penetration 0.020 m
+  - box floor penetration 0.041 m
+  sub3_largebox_004_original:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__mirror:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot180:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot180_mirror:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot270:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot270_mirror:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot90:
+  - robot floor penetration 0.022 m
+  sub3_largebox_004_original__rot90_mirror:
+  - robot floor penetration 0.022 m
+  sub3_largebox_017_original:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__mirror:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot180:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot180_mirror:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot270:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot270_mirror:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot90:
+  - box floor penetration 0.022 m
+  sub3_largebox_017_original__rot90_mirror:
+  - box floor penetration 0.022 m
+  sub3_largebox_028_original:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__mirror:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot180:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot180_mirror:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot270:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot270_mirror:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot90:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_028_original__rot90_mirror:
+  - non-hand box penetration 0.053 m
+  sub3_largebox_029_original:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__mirror:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot180:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot180_mirror:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot270:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot270_mirror:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot90:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_029_original__rot90_mirror:
+  - non-hand box penetration 0.056 m
+  sub3_largebox_030_original:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__mirror:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot180:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot180_mirror:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot270:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot270_mirror:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot90:
+  - non-hand box penetration 0.054 m
+  sub3_largebox_030_original__rot90_mirror:
+  - non-hand box penetration 0.054 m
+  sub7_largebox_013_original:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__mirror:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot180:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot180_mirror:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot270:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot270_mirror:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot90:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_013_original__rot90_mirror:
+  - non-hand box penetration 0.063 m
+  sub7_largebox_044_original:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__mirror:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot180:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot180_mirror:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot270:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot270_mirror:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot90:
+  - robot floor penetration 0.024 m
+  sub7_largebox_044_original__rot90_mirror:
+  - robot floor penetration 0.024 m
+  sub7_largebox_047_original:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__mirror:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot180:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot180_mirror:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot270:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot270_mirror:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot90:
+  - non-hand box penetration 0.055 m
+  sub7_largebox_047_original__rot90_mirror:
+  - non-hand box penetration 0.055 m
