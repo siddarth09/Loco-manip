@@ -1,0 +1,87 @@
+[workspace]
+name = "fridge"
+channels = ["conda-forge"]
+platforms = [{ name = "linux-64-cuda", platform = "linux-64", cuda = "13.0" }]
+
+# Same pinned training stack as skills/boxcarry/pixi.toml.
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "<82"
+git = "*"
+ffmpeg = "*"
+
+# mjlab is installed by `pixi run setup` with --no-deps: its own uv sources point mujoco at a
+# nightly-only index. Its runtime dependencies are pinned here instead.
+[pypi-dependencies]
+torch = { version = "==2.11.0", index = "https://download.pytorch.org/whl/cu130" }
+mujoco = "==3.8.0"
+mujoco-warp = "==3.8.0.1"
+warp-lang = "==1.13.0"
+rsl-rl-lib = "==5.2.0"
+mjviser = { git = "https://github.com/mujocolab/mjviser.git", rev = "1bdfd6fe79066b847a5f430000fcfbb53ec31a6f" }
+viser = "==1.0.27"
+tyro = "==1.0.13"
+trimesh = "==4.12.2"
+tensordict = "==0.12.2"
+torchrunx = "==0.3.4"
+onnxscript = "==0.7.0"
+prettytable = "*"
+tqdm = "*"
+mediapy = "*"
+imageio-ffmpeg = "*"
+numpy = ">=2.2,<2.3"
+scipy = "*"
+pyyaml = "*"
+psutil = "*"
+tensorboard = "*"
+wandb = "*"
+matplotlib = "*"
+pandas = "*"
+huggingface-hub = { version = "*", extras = ["cli"] }
+onnx = "*"
+onnxruntime = "*"
+
+[activation.env]
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = ""
+
+[tasks]
+setup = { cmd = "bash fridge/scripts/setup_external.sh", description = "Fetch mjlab (pinned) and PLUTO into external/" }
+check = { cmd = "PYTHONPATH=.:external MUJOCO_GL=egl python -m fridge.scripts.check_env --num-envs 64 --steps 300", description = "Env wiring checks (needs retargeted motions)", depends-on = ["setup"] }
+train = { cmd = "fridge/scripts/train.sh", description = "pixi run train --run-id <id> [options]", depends-on = ["setup"] }
+play = { cmd = "fridge/scripts/play.sh", description = "pixi run play <model_N.pt> [options]", depends-on = ["setup"] }
+eval = { cmd = "../../evals/run.sh fridge", description = "pixi run eval --ckpt <model_N.pt> [--condition C] [--task T]", depends-on = ["setup"] }
+sweep = { cmd = "../../evals/sweep.sh fridge", description = "pixi run sweep <model_N.pt>: nominal, noise, delay, ablations, held-out physics", depends-on = ["setup"] }
+export = { cmd = "PYTHONPATH=.:external python -m fridge.scripts.export_policy", description = "pixi run export <model_N.pt> <out_dir>", depends-on = ["setup"] }
+tensorboard = { cmd = "tensorboard --logdir logs/rsl_rl/fridge_g1_teacher", description = "TensorBoard" }
+
+# CPU data tools: ParaHome -> G1 retargeting (mink IK), fridge asset checks, replay test.
+[feature.retarget.dependencies]
+python = "3.12.*"
+ffmpeg = "*"
+
+[feature.retarget.pypi-dependencies]
+mujoco = "==3.8.0"
+mink = "==1.1.0"
+daqp = "==0.12.0"
+numpy = "*"
+scipy = "*"
+trimesh = "*"
+pyyaml = "*"
+imageio = "*"
+imageio-ffmpeg = "*"
+
+[feature.retarget.activation.env]
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = "."
+
+[feature.retarget.tasks]
+check-fridge = { cmd = "MUJOCO_GL=egl python -m fridge.scripts.check_fridge", description = "Fridge asset + seal checks" }
+audit = { cmd = "python -m fridge.data.audit_parahome", description = "Count fridge-opening segments in data/parahome/raw" }
+retarget = { cmd = "python -m fridge.data.retarget --workers 8 && MUJOCO_GL=egl python -m fridge.data.check_retarget", description = "Retarget all clips, then run the retargeting gates (rewrites fridge/data/split.yaml)" }
+replay = { cmd = "python -m fridge.scripts.replay_test", description = "M0d replay test: forced reference vs dynamic door" }
+
+[environments]
+default = { solve-group = "default" }
+retarget = { features = ["retarget"], no-default-feature = true }

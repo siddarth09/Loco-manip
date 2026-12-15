@@ -152,3 +152,58 @@ From Sid's terminal log, training metrics with DR on (not an eval):
 ## 2026-12-13 — M2-train-001 finished
 
 Ended 02:07, last checkpoint model_9999.pt. Final log block not yet read; eval (M3) and playback pending.
+
+## 2026-12-14 — First real eval (evals/, model_9999, 500 episodes, nominal, single seed)
+
+- Held-out participants: 88/500 = 0.176 [0.145, 0.212]; only 2 of 11 clips succeed (each clip is 0% or 100%: nominal starts are deterministic).
+  after_open failures 198: falls 46, ee_body_pos cut-offs 152 (none still upright at cut-off; tilt > 30 deg, door ~110 deg, 97–100% of clip).
+- With training start noise: 75/500 = 0.150 [0.121, 0.184].
+- Training clips: 124/500 = 0.248 [0.212, 0.288]; pull failures 16, after_open 360 (falls 12, ee_body_pos cut-offs 348).
+- Conclusion: opening works; the post-open phase is the failure. ee_body_pos termination fires as the robot leans after opening,
+  which also means the policy rarely experiences the free/retreat phase it is supposed to learn.
+Results: evals/results/fridge/.
+
+## 2026-12-14 — M2-train-002 config (Sid approved)
+
+Change from M2-train-001: `terminations.ee_body_pos_off_after_open_deg: 60.0`. The ee_body_pos tracking-deviation
+termination stops once the episode's max door angle reaches 60 deg; fall_height / fall_orientation unchanged.
+Reason: eval showed post-open failures were mostly ee_body_pos cut-offs (348/500 on train clips), so the policy rarely
+experienced the release/retreat phase. Code: `fridge/tasks/mdp.py` clip_bad_body_pos_z, `tasks/cfg/terminations.py`.
+Resume from M2-train-001/model_9999.pt, 19000 iters (~20 h). Smoke resume (512 envs, 2 iters) ran clean.
+
+## 2026-12-14 — M2-train-003 config (Sid approved "push it towards robust success"; launch after M2-train-002 ends)
+
+Resume from M2-train-002's final checkpoint. Run-2 config saved by Claude at scratchpad fridge_run2.yaml; diff vs run 2:
+
+- Rewards: free_upright 0.5 -> 2.0, free_posture 0.5 -> 1.0, fall -10 -> -50, hook_progress 4.0 -> 2.0,
+  base_stability -0.05 -> -0.15. Tracking, door terms, success_bonus unchanged.
+- Placement (pre-contact robot offset vs fridge+reference): offset_xy_m 0.02 -> 0.05, offset_yaw_deg 3 -> 6.
+  Terminations are z-only, so the xy offset does not terminate.
+- Actor obs noise (train only; cleared in nominal/play/eval): handle pos sigma 2 cm, rot6 sigma 0.035/element
+  (~2 deg), door angle sigma 0.044 rad (~2.5 deg). Critic clean.
+- DR: seal 0.7-1.3 -> 0.6-1.35, damping 0.5-2.0 -> 0.5-2.4, door mass 0.75-1.5 -> 0.75-1.75.
+  Kept below held-out eval ranges (seal 1.4-1.6, damping 2.5-3.5).
+- Obs/action dims unchanged (checkpoint-compatible).
+- Note: eval `--start-dist train` now uses the wider offsets, so that condition is not comparable to run 2's.
+
+Expect an initial success drop (harder task). Compare via eval (held-out nominal, train clips, noise sweep), not training curves.
+
+## 2026-12-15 — Evals: M2-train-002 final (model_28998) and M2-train-003 final (model_47997)
+
+500 eps, nominal unless noted, seed 20261213, single training seed. Full tables: s2/evals/results/fridge/report.md.
+
+| ckpt | held-out (11 clips) | train clips |
+|---|---|---|
+| M2-train-001 model_9999 | 88/500 = 0.176 [0.145, 0.212] | 124/500 = 0.248 |
+| M2-train-002 model_28998 | 274/500 = 0.548 [0.504, 0.591] | 410/500 = 0.820 |
+| M2-train-003 model_47997 | 366/500 = 0.732 [0.692, 0.769] | 500/500 = 1.000 [0.992, 1.000] |
+
+Run 3 held-out is all-or-nothing per clip (nominal eval is deterministic): 8/11 clips 100%, 3 clips 0%. Effective n = 11 clips; episode CIs overstate certainty.
+Failing clips (all end by ee_body_pos, the reference-tracking termination, before the door opens):
+- s110_5601: approach, terminated at 0.34 s every episode (failed in runs 1-3: likely a reference problem, not the policy).
+- s108_573, s110_3720: hooked, seal never broken, terminated at ~3.8-4.0 s (failed in runs 2-3).
+Two of three failing clips are subject s110.
+
+Run 3 held-out sweep: noise 1/2/5/10 cm -> 0.730/0.720/0.662/0.552; delay 20/60/100/200 ms -> 0.672/0.656/0.484/0.272;
+freeze 0/500, zero 0/500 (policy depends on the object observations; not replaying);
+seal 1.4-1.6 -> 0.630, damping 2.5-3.5 -> 0.722, both -> 0.644.

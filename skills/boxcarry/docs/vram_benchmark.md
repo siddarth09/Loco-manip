@@ -13,9 +13,8 @@ num_envs** so a peak cannot leak from one size into the next.
 Command:
 
 ```bash
-cd ~/projects25/src/boxcarry
-env -u PYTHONPATH PYTHONPATH=$PWD:$HOME/projects25/src \
-  /home/sid/bheema_rl_env/bin/python -m boxcarry.scripts.bench.vram_benchmark --iters 50
+cd skills/boxcarry
+pixi run env PYTHONPATH=.:external python -m boxcarry.scripts.bench.vram_benchmark --iters 50
 ```
 
 CLI overrides passed to the task, none of which change the env or the policy:
@@ -74,9 +73,8 @@ box contact sensor, DR, delay, 112 training clips loaded on the GPU), sizes
 1024 / 2048 / 4096. Command:
 
 ```bash
-cd ~/projects25/src/boxcarry
-env -u PYTHONPATH PYTHONPATH=$PWD:$HOME/projects25/src \
-  /home/sid/bheema_rl_env/bin/python -m boxcarry.scripts.bench.vram_benchmark \
+cd skills/boxcarry
+pixi run env PYTHONPATH=.:external python -m boxcarry.scripts.bench.vram_benchmark \
   --task Boxcarry-G1-Teacher --sizes 1024 2048 4096 --iters 50 --section M3
 ```
 

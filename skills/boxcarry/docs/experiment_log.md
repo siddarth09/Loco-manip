@@ -517,3 +517,11 @@ Next: the M4 eval (500 episodes, Wilson CIs, failure taxonomy, box-obs ablation,
 
 All run directories and log files except M3-train-004 were deleted from `logs/` at Sid's request: M3-train-001/002/003, M3-train-003-init, smoke runs, check logs and reference videos. Paths to them earlier in this file no longer exist; the numbers recorded here are what remains.
 M3-train-004's starting checkpoint (M3-train-003/model_26500.pt) is kept as `M3-train-004/init/model_26500.pt`.
+
+## 2026-12-14 — First real eval (evals/, model_43499, 500 episodes, nominal, single seed)
+
+- Held-out subject sub7: 0/500 = 0.000 [0.000, 0.008]. Failures: lift 251, hold 249. Every one of 16 clips at 0%.
+- Training clips: 311/500 = 0.622 [0.579, 0.663]. Failures: all lift (189).
+- Conclusion: the policy works on training subjects and does not generalise to the held-out subject.
+  The training-time "GO" metrics (pre-grasp lift 0.37, success 0.52) were training-clip numbers.
+Results: evals/results/boxcarry/.

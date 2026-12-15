@@ -1,8 +1,8 @@
-"""M1 env checks: dims, wiring, seal sign, _pg masking, mid-task starts, rollouts.
+"""Env checks: dims, wiring, seal sign, _pg masking, mid-task starts, rollouts.
 
   PYTHONPATH=.:<dir containing pluto> python -m fridge.scripts.check_env [--num-envs 64] [--steps 300]
 
-Prints PASS/FAIL per check and the measured numbers quoted in docs/walkthrough.md (M1).
+Prints PASS/FAIL and the measured value per check.
 """
 
 from __future__ import annotations

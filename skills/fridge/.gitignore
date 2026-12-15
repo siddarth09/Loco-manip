@@ -8,3 +8,15 @@ wandb/
 .venv*/
 CLAUDE.md
 fridge/data/motions/
+
+# release staging
+hf_release/
+# pixi
+.pixi/
+external/
+# videos
+*.mp4
+!fridge/assets/renders/*.mp4
+videos/
+fridge/data/renders/
+fridge/scripts/renders/

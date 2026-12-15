@@ -6,8 +6,8 @@ Goal: find which ParaHome objects are moved with **both hands**, since the rubbe
 
 Run:
 ```bash
-cd ~/projects25/src/s2/skills/pickplace
-../fridge/.venv-retarget/bin/python -m pickplace.data.audit_parahome --root ../fridge/data/parahome/raw
+cd skills/pickplace
+pixi run --manifest-path ../fridge/pixi.toml -e retarget python -m pickplace.data.audit_parahome --root ../fridge/data/parahome/raw
 ```
 
 How it works: for every annotated "move/put/take/bring <object> ..." segment of a tracked object it transforms the

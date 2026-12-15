@@ -25,12 +25,13 @@ from scipy.ndimage import binary_closing, binary_opening, uniform_filter1d
 from scipy.spatial.transform import Rotation as Rot
 from scipy.spatial.transform import Slerp
 
+from fridge.assets.g1_model import g1_xml
 from fridge.assets.fridge import FridgeParams, hookable_z_range
 from fridge.assets.seal import seal_torque
 from fridge.data import parahome_io as io
 
 HERE = Path(__file__).resolve().parent
-G1_XML = Path.home() / "mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml"
+G1_XML = g1_xml()
 DIPLO_PY = HERE.parents[2] / "boxcarry" / "boxcarry" / "data" / "diplo.py"
 OUT_DIR = HERE / "motions"
 SPLIT = HERE / "split.yaml"
@@ -558,7 +559,7 @@ def cut_targets(tg: dict, i_end: int) -> dict:
 
 @cache
 def ik_model() -> mujoco.MjModel:
-    """g1_model sites + M0c fridge (prefix fr_), door hinge frozen during IK."""
+    """g1_model sites + fridge (prefix fr_), door hinge frozen during IK."""
     from fridge.assets.fridge import FRIDGE_BODY, fridge_spec
     spec = mujoco.MjSpec.from_file(str(G1_XML))
     for s in SIDES:
@@ -727,15 +728,13 @@ def _align(a, b):
 
 
 def solve(tg: dict, active: str) -> tuple[np.ndarray, np.ndarray, int, np.ndarray]:
-    """Per-frame mink IK at the 50 Hz output rate with robot-fridge collision avoidance, warm-started.
+    """Per-frame mink IK at 50 Hz with robot-fridge collision avoidance, warm-started.
 
-    Joint limits, the per-iteration step limit and the per-frame step box (FRAME_STEP_RAD from the previous
-    output frame) are in every QP, including fallbacks; also returns the per-frame mask where the box binds.
-
-    Stance feet are equality constraints; swing feet and everything else are costs.
-    Returns qpos (T, 36), per-frame max joint-limit violation before clamp, and the number of
-    QP failures: collision limits are dropped first; if stance constraints are still infeasible all tasks
-    go soft. Returns the count of failed attempts.
+    Stance feet are equality constraints, everything else is a cost. Joint limits, the per-iteration step
+    limit and the per-frame step box (FRAME_STEP_RAD) are in every QP. On QP failure, collision limits are
+    dropped first, then all tasks go soft.
+    Returns qpos (T, 36), per-frame max joint-limit violation before clamp, QP failure count, and the
+    per-frame mask where the step box binds.
     """
     m = ik_model()
     cfg = mink.Configuration(m)

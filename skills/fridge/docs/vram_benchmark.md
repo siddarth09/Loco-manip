@@ -6,7 +6,7 @@ is cool, one size at a time:
 
 ```
 cd skills/fridge
-PYTHONPATH=.:/home/sid/projects25/src /home/sid/bheema_rl_env/bin/python \
+pixi run env PYTHONPATH=.:external python \
   -m fridge.scripts.bench.vram_benchmark --sizes 1024 2048 --iters 10
 ```
 

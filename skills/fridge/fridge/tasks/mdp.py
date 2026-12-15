@@ -197,6 +197,11 @@ def clip_bad_anchor_ori(env: ManagerBasedRlEnv, asset_cfg, command_name: str, th
 
 
 def clip_bad_body_pos_z(env: ManagerBasedRlEnv, command_name: str, threshold: float,
-                        body_names: tuple[str, ...] | None = None) -> torch.Tensor:
-    return (tmdp.bad_motion_body_pos_z_only(env, command_name, threshold, body_names)
-            & cmd(env, command_name).in_clip)
+                        body_names: tuple[str, ...] | None = None,
+                        off_after_open_deg: float | None = None) -> torch.Tensor:
+    c = cmd(env, command_name)
+    active = c.in_clip
+    if off_after_open_deg is not None:
+        c.track()
+        active = active & (c.door_max < math.radians(off_after_open_deg))
+    return tmdp.bad_motion_body_pos_z_only(env, command_name, threshold, body_names) & active

@@ -28,5 +28,6 @@ def set_terminations(cfg: ManagerBasedRlEnvCfg, y: dict) -> None:
             params={**old["anchor_ori"].params, "threshold": float(tm["anchor_ori"])}),
         "ee_body_pos": TerminationTermCfg(
             func=M.clip_bad_body_pos_z,
-            params={**old["ee_body_pos"].params, "threshold": float(tm["ee_body_pos_z"])}),
+            params={**old["ee_body_pos"].params, "threshold": float(tm["ee_body_pos_z"]),
+                    "off_after_open_deg": tm.get("ee_body_pos_off_after_open_deg")}),
     }

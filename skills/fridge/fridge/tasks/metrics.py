@@ -3,9 +3,9 @@
 reduce="last" terms are evaluated on the episode's final step (before reset), so episode facts
 (success, start type, taxonomy) are read from that step. *_pg = value x pre-contact start; the
 pre-contact rate = mean(x_pg) / mean(precontact_start) (box-carry convention).
-Failure taxonomy (fridge CLAUDE.md section 3), pre-contact episodes that did not succeed, one per episode:
+Failure taxonomy of pre-contact episodes that did not succeed, one per episode:
   early termination (fall or tracking deviation): a = never touched the handle,
-    f = touched, door max < target, fell_after_open = door max >= target (extra, not in section 3);
+    f = touched, door max < target, fell_after_open = door max >= target;
   reached the time limit: g = door max >= target but an end condition failed,
     b = never touched, c = touched, never hooked, d = hooked, door max <= seal q1,
     e = hooked, q1 < door max < target.

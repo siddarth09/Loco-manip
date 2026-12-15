@@ -1,8 +1,0 @@
-{
- "rule": "first (sorted by clip id) nominal-passing right / left clip; worst fail = lowest nominal max door angle (ties: larger penetration)",
- "picks": {
-  "pass_right": "s108_573",
-  "pass_left": "s101_1290",
-  "worst_fail": "s135_270"
- }
-}

@@ -1,4 +1,4 @@
-"""Check retargeted fridge motions against the M0b gates; render a few clips.
+"""Check retargeted fridge motions against the retarget gates; render a few clips.
 
   MUJOCO_GL=egl .venv-retarget/bin/python -m fridge.data.check_retarget [--render 0|1] [--motions DIR --report CSV]
 
@@ -51,7 +51,7 @@ RENDER_CLIPS = ("s108_573", "s101_1290", "s28_2250")
 
 
 
-# Train clips excluded for reasons outside the gates (M1 success = door >= 60 deg at episode end).
+# Train clips excluded for reasons outside the gates (task success needs door >= 60 deg at episode end).
 MANUAL_EXCLUDE = {
     "s20_3000": "reference door closing at clip end (49.8 deg), free coast ends below 60 deg",
 }
@@ -62,7 +62,7 @@ EVAL_NOTES = {
 }
 
 def scene_model() -> mujoco.MjModel:
-    """G1 (hand sites) + floor + M0c fridge (fridge/assets/fridge.py, prefix fr_) + target marker."""
+    """G1 (hand sites) + floor + fridge (fridge/assets/fridge.py, prefix fr_) + target marker."""
     spec = mujoco.MjSpec.from_file(str(rt.G1_XML))
     for s in rt.SIDES:
         spec.body(f"{s}_wrist_yaw_link").add_site(name=f"{s}_hand_centre", pos=rt.HAND_SITE_POS[s], size=[0.01] * 3)

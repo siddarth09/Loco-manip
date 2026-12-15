@@ -38,6 +38,8 @@ def fridge_env_cfg(subset: str | None = None, nominal: bool = False, play: bool 
     if nominal:
         cfg.events = {}
         cfg.observations["actor"].enable_corruption = False
+        for t in ("handle_pose_b", "door_angle"):
+            cfg.observations["actor"].terms[t].noise = None
     else:
         add_events(cfg, y)
 

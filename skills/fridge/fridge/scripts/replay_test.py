@@ -1,4 +1,4 @@
-"""M0d replay test: kinematically forced G1 reference vs dynamic fridge door (CPU MuJoCo).
+"""Replay test: kinematically forced G1 reference vs dynamic fridge door (CPU MuJoCo).
 
 Robot: qpos/qvel overwritten from the reference before every physics step, bodies ×1e3 mass +
 gravcomp (contact impulses cannot slow it), no self/floor collision. Door: hinge + seal torque.
@@ -19,11 +19,12 @@ import mujoco
 import numpy as np
 import yaml
 
+from fridge.assets.g1_model import g1_xml
 from fridge.assets.fridge import DOOR_BODY, DOOR_JOINT, FRIDGE_BODY, FridgeParams, fridge_spec
 from fridge.assets.seal import Q0, Q1, TAU_MAX, seal_torque
 
 ROOT = Path(__file__).resolve().parents[2]
-G1_XML = Path.home() / "mjlab/src/mjlab/asset_zoo/robots/unitree_g1/xmls/g1.xml"
+G1_XML = g1_xml()
 DIPLO_PY = ROOT.parent / "boxcarry" / "boxcarry" / "data" / "diplo.py"
 MOTIONS = ROOT / "fridge" / "data" / "motions"
 SPLIT = ROOT / "fridge" / "data" / "split.yaml"
