@@ -1,72 +1,92 @@
-"""Rewards: tracking weights/stds from YAML, then the box-interaction terms."""
+"""Rewards: tracking weights and stds from the task YAML, then box terms."""
 
 from __future__ import annotations
 
-from mjlab.envs import ManagerBasedRlEnvCfg
+from mjlab.envs import ManagerBasedRlEnvCfg, mdp
 from mjlab.managers.reward_manager import RewardTermCfg
 
-from boxcarry.rewards import box_rewards as R
+from boxcarry.rewards import box_rewards
 from boxcarry.tasks.cfg.common import BOX_CONTACT_SENSOR
 
-TRACKING_TERMS = ("motion_global_root_pos", "motion_global_root_ori", "motion_body_pos",
-                  "motion_body_ori", "motion_body_lin_vel", "motion_body_ang_vel")
+TRACKING_TERMS = (
+    "motion_global_root_pos", "motion_global_root_ori", "motion_body_pos",
+    "motion_body_ori", "motion_body_lin_vel", "motion_body_ang_vel",
+)
 
 
 def set_tracking_rewards(cfg: ManagerBasedRlEnvCfg, y: dict) -> None:
+    """Sets the tracking and regularization terms' weights from the YAML."""
     rw = y["rewards"]
     for k in TRACKING_TERMS:
         cfg.rewards[k].weight = float(rw[k]["weight"])
         cfg.rewards[k].params["std"] = float(rw[k]["std"])
     cfg.rewards["action_rate_l2"].weight = float(rw["action_rate_l2"]["weight"])
+    cfg.rewards["joint_acc_l2"] = RewardTermCfg(
+        func=mdp.joint_acc_l2, weight=float(rw["joint_acc_l2"]["weight"]))
     cfg.rewards["joint_limit"].weight = float(rw["joint_limit"]["weight"])
-    cfg.rewards["self_collisions"].weight = float(rw["self_collisions"]["weight"])
-    cfg.rewards["self_collisions"].params["force_threshold"] = float(
+    self_coll = cfg.rewards["self_collisions"]
+    self_coll.weight = float(rw["self_collisions"]["weight"])
+    self_coll.params["force_threshold"] = float(
         rw["self_collisions"]["force_threshold"])
 
 
 def add_box_rewards(cfg: ManagerBasedRlEnvCfg, y: dict) -> None:
+    """Adds the box-interaction reward terms."""
     rw = y["rewards"]
     lifted = float(y["box"]["lifted_m"])
-    sensor = {"sensor_name": BOX_CONTACT_SENSOR, "force_n": float(y["box"]["contact_force_n"])}
+    force_n = float(y["box"]["contact_force_n"])
+
+    def weight(term: str) -> float:
+        return float(rw[term]["weight"])
+
     cfg.rewards["box_height_progress"] = RewardTermCfg(
-        func=R.box_height_progress, weight=float(rw["box_height_progress"]["weight"]),
+        func=box_rewards.BoxHeightProgress,
+        weight=weight("box_height_progress"),
         params={"max_rate": float(rw["box_height_progress"]["max_rate"])})
     cfg.rewards["box_target_distance"] = RewardTermCfg(
-        func=R.box_target_distance, weight=float(rw["box_target_distance"]["weight"]),
+        func=box_rewards.box_target_distance,
+        weight=weight("box_target_distance"),
         params={"std": float(rw["box_target_distance"]["std"])})
     cfg.rewards["multi_link_contact"] = RewardTermCfg(
-        func=R.multi_link_contact, weight=float(rw["multi_link_contact"]["weight"]),
-        params={**sensor, "lifted_m": lifted,
+        func=box_rewards.multi_link_contact,
+        weight=weight("multi_link_contact"),
+        params={"sensor_name": BOX_CONTACT_SENSOR, "force_n": force_n,
+                "lifted_m": lifted,
                 "min_links": int(rw["multi_link_contact"]["min_links"])})
     cfg.rewards["grip"] = RewardTermCfg(
-        func=R.grip, weight=float(rw["grip"]["weight"]),
+        func=box_rewards.grip, weight=weight("grip"),
         params={"sensor_name": BOX_CONTACT_SENSOR, "lifted_m": lifted,
                 "force_scale_n": float(rw["grip"]["force_scale_n"])})
     sq = rw["squeeze"]
     cfg.rewards["squeeze"] = RewardTermCfg(
-        func=R.squeeze, weight=float(sq["weight"]),
+        func=box_rewards.squeeze, weight=weight("squeeze"),
         params={"sensor_name": BOX_CONTACT_SENSOR, "lifted_m": lifted,
-                "force_scale_n": float(sq["force_scale_n"]), "xy_std_m": float(sq["xy_std_m"]),
+                "force_scale_n": float(sq["force_scale_n"]),
+                "xy_std_m": float(sq["xy_std_m"]),
                 "tilt_std_rad": float(sq["tilt_std_rad"])})
     cfg.rewards["box_height"] = RewardTermCfg(
-        func=R.box_height, weight=float(rw["box_height"]["weight"]),
-        params={"full_m": float(rw["box_height"]["full_m"]), "lifted_m": lifted})
+        func=box_rewards.box_height, weight=weight("box_height"),
+        params={"full_m": float(rw["box_height"]["full_m"]),
+                "lifted_m": lifted})
     cfg.rewards["box_not_lifted"] = RewardTermCfg(
-        func=R.box_not_lifted, weight=float(rw["box_not_lifted"]["weight"]),
+        func=box_rewards.box_not_lifted, weight=weight("box_not_lifted"),
         params={"lifted_m": lifted})
     cfg.rewards["base_stability"] = RewardTermCfg(
-        func=R.base_stability, weight=float(rw["base_stability"]["weight"]))
-    cfg.rewards["energy"] = RewardTermCfg(func=R.energy, weight=float(rw["energy"]["weight"]))
+        func=box_rewards.base_stability, weight=weight("base_stability"))
+    cfg.rewards["energy"] = RewardTermCfg(
+        func=box_rewards.energy, weight=weight("energy"))
+    sb = rw["success_bonus"]
     cfg.rewards["success_bonus"] = RewardTermCfg(
-        func=R.success_bonus, weight=float(rw["success_bonus"]["weight"]),
-        params={"hold_s": float(rw["success_bonus"]["hold_s"]),
-                "tol_m": float(rw["success_bonus"]["tol_m"]), "lifted_m": lifted})
-    # Reads termination terms: requires fall_height / fall_orientation in cfg.terminations.
+        func=box_rewards.SuccessBonus, weight=weight("success_bonus"),
+        params={"hold_s": float(sb["hold_s"]), "tol_m": float(sb["tol_m"]),
+                "lifted_m": lifted})
+    # Reads termination terms, so fall_height and fall_orientation must exist.
     cfg.rewards["fall"] = RewardTermCfg(
-        func=R.fall, weight=float(rw["fall"]["weight"]),
+        func=box_rewards.fall, weight=weight("fall"),
         params={"term_names": ("fall_height", "fall_orientation")})
 
 
 def set_rewards(cfg: ManagerBasedRlEnvCfg, y: dict) -> None:
+    """Sets the tracking weights and adds the box reward terms."""
     set_tracking_rewards(cfg, y)
     add_box_rewards(cfg, y)

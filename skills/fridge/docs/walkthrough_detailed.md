@@ -746,3 +746,149 @@ contact. Hinge frictionloss is not randomised (the spec allows "damping/friction
 cd skills/fridge
 PYTHONPATH=.:/home/sid/projects25/src /home/sid/bheema_rl_env/bin/python -m fridge.scripts.check_env --num-envs 64
 ```
+
+## S1 — depth student (DAgger), pipeline built 2026-12-16, not trained
+
+Distils the run-3 teacher (`M2-train-003/model_47997.pt`, held-out nominal 366/500) into a policy
+that reads no privileged fridge state. Nothing has been trained; no student result exists yet.
+
+### Files
+
+| File | What |
+|---|---|
+| `fridge/tasks/config/student.yaml` | teacher ckpt, reference mode, depth (backend, 64×36, 0.05–3 m, 2 frames, train-time noise/dropout), network, DAgger schedule |
+| `fridge/tasks/student_obs.py` | `motion_anchor_ori_odom`, `motion_handle_pose_nominal`, `HeadDepth` (frame-stack term), `MountedPinholePatternCfg`, `head_depth_sensor_cfg` |
+| `fridge/tasks/cfg/student.py` | `fridge_student_env_cfg`: teacher env cfg + depth sensor + `student` / `depth` groups; `PRIVILEGED_TERMS` list |
+| `fridge/tasks/__init__.py` | registers `Fridge-G1-Student` (train cfg, same DR/pushes/mid-task starts/placement DR as the teacher) and `Fridge-G1-Student-Eval` (eval clips, nominal) |
+| `fridge/tasks/student_policy.py` | `build_teacher` (rsl_rl `MLPModel`, frozen, deterministic mean), `build_student` (rsl_rl `CNNModel`), `load_student` |
+| `fridge/scripts/train_student.py`, `train_student.sh` | DAgger loop, logging, checkpoints, resume |
+| `fridge/scripts/check_student.py` | obs check + placement-invariance check + depth PNG dump |
+| `fridge/scripts/bench/student_depth_benchmark.py` | camera vs raycast steps/s → `docs/student_benchmark.md` |
+| `s2/evals/adapters/fridge_student.py` | eval adapter (student policy loader, depth ablation) |
+| `s2/evals/core/runner.py`, `core/obs_check.py`, `adapters/__init__.py`, `run.sh`, `sweep.sh`, `report.py` | small hooks: adapter `load_policy`, skip absent obs groups + check the `student` group, `fridge_student` skill name |
+
+### Observation groups in the student env
+
+- `actor`: the teacher's 181-dim obs, **corruption off** (labels come from the clean teacher; the
+  teacher was trained with obs noise, zero noise is inside that distribution).
+- `student` (171): `command` 58 (reference joint pos/vel), `motion_anchor_ori_odom` 6,
+  `base_ang_vel` 3, `joint_pos` 29, `joint_vel` 29, `actions` 29, `projected_gravity` 3,
+  `motion_door_angle` 1, `active_hand` 2, `phase` 2, `motion_handle_pose_nominal` 9. Train task:
+  same per-term noise as the teacher's actor (mjlab tracking Unoise on IMU/joints).
+- `depth` [2, 36, 64]: `HeadDepth`, newest frame first.
+- `critic`: dropped.
+
+Excluded (asserted at cfg build, and listed by `check_student.py`): `handle_pose_b`, `door_angle`,
+`door_vel`, `door_constraint_torque`, `hand_bar_forces`, `door_contact_forces`, `fridge_dr_params`,
+`free_progress`, `motion_anchor_pos_b`, `motion_anchor_ori_b`, `motion_handle_pose_b`,
+`base_lin_vel`, `body_pos`, `body_ori`.
+
+### Reference terms: what leaks the fridge pose and what doesn't
+
+`motion.py` places every reference quantity with the per-episode fridge transform E (yaw about the
+hinge + xy offset, ±6°, ±5 cm). Pre-contact starts put the robot at `ref(0) + env origin`, **not**
+at E; mid-task starts put it at `E * ref(t0)`.
+
+- Teacher `motion_anchor_ori_b` = E-placed reference torso orientation in the robot torso frame. At
+  a pre-contact start it is exactly the fridge yaw offset. **Leaks**; not given to the student.
+- Student `motion_anchor_ori_odom`: same quantity with the reference placed by S instead of E, where
+  S = E for mid-task starts and S = env origin for pre-contact starts. In both cases S is "the
+  transform that put the robot where it started", so the term equals
+  `robot(t)^-1 * robot(t0) * ref_clip(t0)^-1 * ref_clip(t)`: the reference's motion since the start,
+  re-anchored to the robot's start pose. It depends only on the clip and the robot's own odometry.
+  On hardware this needs torso yaw odometry over a ≤ 7 s episode (IMU yaw drift), and the
+  robot has to start roughly at the clip's start pose relative to the fridge (the precondition that
+  a `walk_to` skill would have to meet).
+- `motion_handle_pose_b` (reference handle in the reference torso frame) is E-invariant (both sides
+  are E-placed) but includes the ±1 cm handle-height DR. The student gets
+  `motion_handle_pose_nominal`, the same with the handle at its nominal height.
+- `command`, `motion_door_angle`, `phase`, `active_hand`: from the clip only.
+
+Placement-invariance check (`check_student.py`, 64 envs, raycast backend; the camera-backend run also passed, eval clips, placement DR on at train
+ranges, no velocity noise; all 11 clips had ≥ 2 envs; offsets up to 6.6 cm / 6.0°). Max spread
+between envs on the same clip at step 0:
+
+| vector | spread |
+|---|---|
+| student, all 171 dims | 5.4e-07 (float noise in `motion_handle_pose_nominal`; every other term 0.0) |
+| teacher `motion_anchor_ori_b` | 0.180 |
+| teacher `handle_pose_b` | 0.199 |
+| depth | 0.778 |
+
+So the student's non-image input carries no placement information at a pre-contact start; the
+depth image does.
+
+### Depth
+
+- Mount: the D435 pose from `cfg/camera.py` on `torso_link`, fovy 58°, 64×36 → 89.2° horizontal.
+- Value: z-depth clipped to [0.05, 3] m, divided by 3; no return / beyond 3 m → 1.0. Train task
+  only: N(0, 1 cm) additive noise and 2% per-pixel dropout (→ 0.0, like sensor holes). Eval/play:
+  no augmentation.
+- Frame stack: 2 consecutive frames (20 ms apart). Reset envs fill the stack with their first
+  frame. Updated once per env step (`common_step_counter` stamp), so repeated obs calls in a step
+  don't shift the stack.
+- Backend: camera (mujoco_warp depth render, `use_textures=False`). The raycast backend
+  (`RayCastSensor` on `torso_link`, mount pose folded into the ray pattern, ray distance × cos →
+  z-depth, rows flipped to top-first) gives the same image; it is kept as an option. Numbers:
+  `docs/student_benchmark.md`.
+- What it sees (frames at steps 0/40/80/120/180 of one teacher episode, 160×90 RGB, and the 64×36
+  depth frames from `check_student.py`): floor, own hands/forearms and legs, the fridge side/door on
+  the right; the handle is near the image edge until the hand is close, and the opened door fills
+  the upper right later.
+
+### Network
+
+rsl_rl `CNNModel`: CNN on `depth` (conv 16-5×5/2, 32-3×3/2, 32-3×3/2, ELU, flatten → 576)
+concatenated with the normalised 171-dim `student` vector → MLP 512-256-128 → 29 actions,
+deterministic. 565,645 parameters. Teacher: 1024-512-256-128 MLP, 181 inputs.
+
+### DAgger loop (`train_student.py`)
+
+- Per iteration: 24 env steps × N envs. Every step: teacher mean action from `actor` (label);
+  student action; executed action = teacher with probability beta (independent per env per step),
+  else student. Student obs normaliser updated from rollout obs.
+- beta: linear 1.0 → 0.0 over iterations 0–500, then 0.
+- Update: MSE(student, teacher mean) on the iteration's rollout (online DAgger, no aggregation
+  across iterations), 2 epochs × 4 minibatches, Adam 5e-4, grad-norm clip 1.0. Depth stored fp16.
+- Env, DR, pushes, mid-task starts (0.3), placement DR, start velocity noise: the teacher's train
+  task unchanged. Mid-task-start episodes are trained on too; only `_pg` metrics count.
+- Logs (tensorboard, `--wandb` syncs it): `Loss/mse`, `Loss/rollout_action_mse` (student vs
+  teacher on visited states, before the update), `DAgger/beta`, `DAgger/teacher_action_frac`,
+  `Perf/*`, and every `Episode_Metrics/*`, `Episode_Termination/*`, `Episode_Reward/*` key the env
+  logs, averaged the same way as rsl_rl's logger (so `success_pg`, `precontact_start`, door metrics
+  and the `fail_*_pg` taxonomy are directly comparable with the teacher's curves). Note:
+  `success_pg` etc. mix teacher and student actions while beta > 0.
+- Checkpoints: `model_<it>.pt` every 250 iterations, the first iteration and the last; contains the
+  student state, optimiser, iteration, the student cfg, obs shapes and the teacher ckpt path.
+  `--resume` continues the counter in a new run dir. `params/` holds student.yaml, fridge.yaml,
+  robot.yaml, split.yaml, env.yaml (resolved env cfg), run.yaml.
+
+### Eval
+
+`evals/run.sh fridge_student --ckpt <model_N.pt> [--start-dist train] [--condition C]`: same env
+protocol, recorder, success, phases, Wilson CIs and summary as `fridge`; default task
+`Fridge-G1-Student-Eval`. Conditions: `nominal`, physics ranges, and `zero` / `freeze` applied to
+the **depth** input (all zeros / first frame held), which replaces the object-observation ablation.
+`noise:` / `delay:` are rejected (they corrupt object-pose obs the student doesn't have).
+
+Important: the nominal held-out eval has **no fridge placement offset**, so a student that ignores
+depth and just follows the reference could score well there. The perception test is
+`--start-dist train` (placement ±5 cm / ±6° + start velocity noise), with and without `zero`.
+
+### Checks run (2026-12-16, GPU shared with the box-carry job)
+
+| Check | Result |
+|---|---|
+| student obs contain no privileged term | PASS (list above) |
+| placement invariance at step 0 | PASS (table above) |
+| camera vs raycast give the same image | PASS by eye + step-0 depth mean 0.4238 / 0.4237 |
+| `build_teacher` = rsl_rl runner inference policy | PASS, max abs action difference 0.0 over 20 steps × 16 envs |
+| DAgger smoke: 3 iterations, 64 envs, then `--resume` for 2 more | PASS: checkpoints written, iteration counter continued (3, 4), 83 scalar tags incl. all `Episode_Metrics/*_pg`. Run dirs deleted afterwards |
+| eval smoke: `fridge_student`, 32 envs, nominal and `zero`, `--start-dist train`, `--check-obs 2` | PASS: all harness checks true, `depth_ablation` recorded in `options`, student obs = clean recompute (0.0). Success numbers from a 3-iteration student are meaningless and not reported |
+
+How to check:
+```
+cd skills/fridge
+PYTHONPATH=.:/home/sid/projects25/src MUJOCO_GL=egl /home/sid/bheema_rl_env/bin/python \
+  -m fridge.scripts.check_student --num-envs 64 [--backend camera|raycast]
+```

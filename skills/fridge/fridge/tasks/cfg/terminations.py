@@ -1,33 +1,39 @@
-"""Terminations: clip-gated tracking deviation, falls, episode end after clip + free phase."""
+"""Terminations: clip-gated tracking deviation, falls, clip + free-phase end."""
 
 from __future__ import annotations
 
 from mjlab.envs import ManagerBasedRlEnvCfg
 from mjlab.managers.termination_manager import TerminationTermCfg
 
-from fridge.tasks import mdp as M
+from fridge.tasks import mdp
 
 
-def set_terminations(cfg: ManagerBasedRlEnvCfg, y: dict) -> None:
-    tm = y["terminations"]
-    old = cfg.terminations
+def set_terminations(cfg: ManagerBasedRlEnvCfg, task_cfg: dict) -> None:
+    """Replaces cfg.terminations; keeps the tracking task's time_out."""
+    terms = task_cfg["terminations"]
+    tracking = cfg.terminations
     cfg.terminations = {
-        "time_out": old["time_out"],
-        "motion_end": TerminationTermCfg(func=M.motion_end, time_out=True),
+        "time_out": tracking["time_out"],
+        "motion_end": TerminationTermCfg(func=mdp.motion_end, time_out=True),
         "fall_height": TerminationTermCfg(
-            func=M.fall_height, params={"minimum_height": float(tm["fall_height_m"])}),
+            func=mdp.fall_height,
+            params={"minimum_height": float(terms["fall_height_m"])}),
         "fall_orientation": TerminationTermCfg(
-            func=M.fall_orientation,
-            params={"max_rel_tilt_rad": float(tm["fall_rel_tilt_rad"]),
-                    "abs_proj_grav_z": float(tm["fall_abs_proj_grav_z"])}),
+            func=mdp.fall_orientation,
+            params={"max_rel_tilt_rad": float(terms["fall_rel_tilt_rad"]),
+                    "abs_proj_grav_z": float(terms["fall_abs_proj_grav_z"])}),
         "anchor_pos": TerminationTermCfg(
-            func=M.clip_bad_anchor_pos_z,
-            params={"command_name": "motion", "threshold": float(tm["anchor_pos_z"])}),
+            func=mdp.clip_bad_anchor_pos_z,
+            params={"command_name": "motion",
+                    "threshold": float(terms["anchor_pos_z"])}),
         "anchor_ori": TerminationTermCfg(
-            func=M.clip_bad_anchor_ori,
-            params={**old["anchor_ori"].params, "threshold": float(tm["anchor_ori"])}),
+            func=mdp.clip_bad_anchor_ori,
+            params={**tracking["anchor_ori"].params,
+                    "threshold": float(terms["anchor_ori"])}),
         "ee_body_pos": TerminationTermCfg(
-            func=M.clip_bad_body_pos_z,
-            params={**old["ee_body_pos"].params, "threshold": float(tm["ee_body_pos_z"]),
-                    "off_after_open_deg": tm.get("ee_body_pos_off_after_open_deg")}),
+            func=mdp.clip_bad_body_pos_z,
+            params={**tracking["ee_body_pos"].params,
+                    "threshold": float(terms["ee_body_pos_z"]),
+                    "off_after_open_deg":
+                        terms.get("ee_body_pos_off_after_open_deg")}),
     }

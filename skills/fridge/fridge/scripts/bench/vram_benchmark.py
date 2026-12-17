@@ -3,8 +3,8 @@
 Peak = max over nvidia-smi polls of used_memory for the training process tree (warp + torch +
 CUDA context); fallback device memory.used minus the pre-launch baseline (peak_source says which).
 Throughput: rsl_rl's "Computation: N steps/s" and "Iteration time" lines, mean over iterations
-after the first. Thermal guard: before each size, wait until GPU < cool_gpu and CPU package
-< cool_cpu; during a run, kill it if GPU >= max_gpu or CPU package >= max_cpu.
+after the first. Optional thermal guard (off by default; this laptop's CPU idles near its
+limit): --cool-gpu/--cool-cpu wait before each size, --max-gpu/--max-cpu stop a run.
 
     python -m fridge.scripts.bench.vram_benchmark --sizes 1024 2048 --iters 10
 """
@@ -122,7 +122,8 @@ def run_one(task: str, n: int, iters: int, out_dir: Path, poll_s: float, max_gpu
                     last_t = time.time()
                     g, c = temps()
                     max_g, max_c = max(max_g, g), max(max_c, c)
-                    if g >= max_gpu or c >= max_cpu:
+                    if (max_gpu is not None and g >= max_gpu) or (
+                            max_cpu is not None and c >= max_cpu):
                         killed = f"thermal stop: GPU {g:.0f} C, CPU {c:.0f} C"
                         stop_group(proc)
                         break
@@ -181,10 +182,10 @@ def main() -> None:
     p.add_argument("--sizes", type=int, nargs="+", default=[1024, 2048])
     p.add_argument("--iters", type=int, default=10)
     p.add_argument("--poll-s", type=float, default=0.2)
-    p.add_argument("--max-gpu", type=float, default=80.0)
-    p.add_argument("--max-cpu", type=float, default=90.0)
-    p.add_argument("--cool-gpu", type=float, default=65.0)
-    p.add_argument("--cool-cpu", type=float, default=70.0)
+    p.add_argument("--max-gpu", type=float, default=None)
+    p.add_argument("--max-cpu", type=float, default=None)
+    p.add_argument("--cool-gpu", type=float, default=None)
+    p.add_argument("--cool-cpu", type=float, default=None)
     p.add_argument("--no-doc", action="store_true")
     a = p.parse_args()
 
@@ -194,7 +195,9 @@ def main() -> None:
     gpu = ", ".join(smi("name,memory.total,driver_version", "gpu")[0])
     results = []
     for n in a.sizes:
-        wait_cool(a.cool_gpu, a.cool_cpu)
+        if a.cool_gpu is not None or a.cool_cpu is not None:
+            wait_cool(a.cool_gpu if a.cool_gpu is not None else float("inf"),
+                      a.cool_cpu if a.cool_cpu is not None else float("inf"))
         print(f"[vram] num_envs={n} ...", flush=True)
         r = run_one(a.task, n, a.iters, out_dir, a.poll_s, a.max_gpu, a.max_cpu)
         print(f"[vram] {json.dumps(r)}", flush=True)

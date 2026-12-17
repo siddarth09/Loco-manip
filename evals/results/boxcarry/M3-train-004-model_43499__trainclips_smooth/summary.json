@@ -1,0 +1,693 @@
+{
+  "skill": "boxcarry",
+  "task": "Boxcarry-G1-Teacher",
+  "ckpt": "skills/boxcarry/logs/rsl_rl/boxcarry_g1_teacher/2026-12-08_14-43-02_M3-train-004/model_43499.pt",
+  "ckpt_id": "M3-train-004-model_43499",
+  "condition": "nominal",
+  "corruption": null,
+  "physics": {},
+  "options": {
+    "start_dist": "nominal",
+    "actuator_delay": "zero"
+  },
+  "num_envs": 500,
+  "seed": 20261213,
+  "step_dt": 0.02,
+  "step_cap": 432,
+  "steps_run": 421,
+  "wall_s": 10.59291672706604,
+  "git_rev": "8d4c0db",
+  "events": {},
+  "checks": {
+    "n_records": 500,
+    "one_record_per_env": true,
+    "all_start_precontact": true,
+    "one_label_per_failure": true,
+    "episodes_hit_step_cap": 0,
+    "episodes_ended_total": 500
+  },
+  "success": {
+    "k": 311,
+    "n": 500,
+    "rate": 0.622,
+    "ci95": [
+      0.5787204544668169,
+      0.6634192064605645
+    ]
+  },
+  "fail_phase": {
+    "approach": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "lift": {
+      "k": 189,
+      "n": 500,
+      "rate": 0.378,
+      "ci95": [
+        0.3365807935394356,
+        0.42127954553318325
+      ]
+    },
+    "hold": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "carry_place": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    }
+  },
+  "term": {
+    "motion_end": 500
+  },
+  "per_clip": {
+    "sub10_largebox_033_original": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__mirror": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__rot180": {
+      "k": 13,
+      "n": 13,
+      "rate": 1.0,
+      "ci95": [
+        0.7719046276458016,
+        0.9999999999999999
+      ]
+    },
+    "sub10_largebox_033_original__rot180_mirror": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__rot270": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__rot270_mirror": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "ci95": [
+        0.7575059933447592,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__rot90": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "sub10_largebox_033_original__rot90_mirror": {
+      "k": 14,
+      "n": 14,
+      "rate": 1.0,
+      "ci95": [
+        0.7846891972623643,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original": {
+      "k": 11,
+      "n": 11,
+      "rate": 1.0,
+      "ci95": [
+        0.7411670330319684,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__mirror": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot180": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot180_mirror": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot270": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot270_mirror": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot90": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "sub10_largebox_034_original__rot90_mirror": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "sub10_largebox_082_original": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "sub10_largebox_082_original__mirror": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "sub10_largebox_082_original__rot180": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2991450484195441
+      ]
+    },
+    "sub10_largebox_082_original__rot180_mirror": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "sub10_largebox_082_original__rot270": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.4898908364545973
+      ]
+    },
+    "sub10_largebox_082_original__rot270_mirror": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "sub10_largebox_082_original__rot90": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.43448246478317476
+      ]
+    },
+    "sub10_largebox_082_original__rot90_mirror": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "sub10_largebox_083_original": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "sub10_largebox_083_original__mirror": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.43448246478317476
+      ]
+    },
+    "sub10_largebox_083_original__rot180": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "sub10_largebox_083_original__rot180_mirror": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    "sub10_largebox_083_original__rot270": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "sub10_largebox_083_original__rot270_mirror": {
+      "k": 0,
+      "n": 4,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.4898908364545973
+      ]
+    },
+    "sub10_largebox_083_original__rot90": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ]
+    },
+    "sub10_largebox_083_original__rot90_mirror": {
+      "k": 0,
+      "n": 9,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2991450484195441
+      ]
+    },
+    "sub10_largebox_084_original": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "sub10_largebox_084_original__mirror": {
+      "k": 0,
+      "n": 8,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.32440756488388023
+      ]
+    },
+    "sub10_largebox_084_original__rot180": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    "sub10_largebox_084_original__rot180_mirror": {
+      "k": 0,
+      "n": 11,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2588329669680317
+      ]
+    },
+    "sub10_largebox_084_original__rot270": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "sub10_largebox_084_original__rot270_mirror": {
+      "k": 0,
+      "n": 10,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "sub10_largebox_084_original__rot90": {
+      "k": 0,
+      "n": 7,
+      "rate": 0.0,
+      "ci95": [
+        5.551115123125783e-17,
+        0.35433043506668743
+      ]
+    },
+    "sub10_largebox_084_original__rot90_mirror": {
+      "k": 0,
+      "n": 6,
+      "rate": 0.0,
+      "ci95": [
+        2.7755575615628914e-17,
+        0.3903342879021653
+      ]
+    },
+    "sub10_largebox_088_original": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    "sub10_largebox_088_original__mirror": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "sub10_largebox_088_original__rot180": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "sub10_largebox_088_original__rot180_mirror": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub10_largebox_088_original__rot270": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    },
+    "sub10_largebox_088_original__rot270_mirror": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub10_largebox_088_original__rot90": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    "sub10_largebox_088_original__rot90_mirror": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__mirror": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__rot180": {
+      "k": 10,
+      "n": 10,
+      "rate": 1.0,
+      "ci95": [
+        0.7224672001371107,
+        0.9999999999999999
+      ]
+    },
+    "sub12_largebox_077_original__rot180_mirror": {
+      "k": 12,
+      "n": 12,
+      "rate": 1.0,
+      "ci95": [
+        0.7575059933447592,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__rot270": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__rot270_mirror": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__rot90": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub12_largebox_077_original__rot90_mirror": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original": {
+      "k": 4,
+      "n": 4,
+      "rate": 1.0,
+      "ci95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__mirror": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+        0.6755924351161198,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot180": {
+      "k": 7,
+      "n": 7,
+      "rate": 1.0,
+      "ci95": [
+        0.6456695649333126,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot180_mirror": {
+      "k": 6,
+      "n": 6,
+      "rate": 1.0,
+      "ci95": [
+        0.6096657120978346,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot270": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot270_mirror": {
+      "k": 11,
+      "n": 11,
+      "rate": 1.0,
+      "ci95": [
+        0.7411670330319684,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot90": {
+      "k": 5,
+      "n": 5,
+      "rate": 1.0,
+      "ci95": [
+        0.5655175352168251,
+        1.0
+      ]
+    },
+    "sub3_largebox_003_original__rot90_mirror": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+        0.7008549515804559,
+        1.0
+      ]
+    }
+  },
+  "success_hold": {
+    "k": 311,
+    "n": 500,
+    "rate": 0.622,
+    "ci95": [
+      0.5787204544668169,
+      0.6634192064605645
+    ]
+  },
+  "arms_only_successes": {
+    "k": 0,
+    "n": 311,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.01220124832060914
+    ]
+  },
+  "carry_place_by_term": {},
+  "train_mass_range_kg": [
+    1.5,
+    4.5
+  ],
+  "box_mass_kg": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "metrics_mean": {
+    "max_box_low_z_m": 0.30136022639274596,
+    "max_box_center_lift_m": 0.3633477510809898,
+    "time_to_success_s": 2.167524044536701,
+    "nonhand_links_mean_lifted": 2.4710417165633567,
+    "episode_s": 5.818640000000001,
+    "action_rate_mean": 0.5781198059320449,
+    "joint_acc_rms": 67.14162689208985
+  }
+}

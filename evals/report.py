@@ -1,4 +1,4 @@
-"""Collect results/<skill>/*/summary.json into report.md + success-vs-noise/delay plots.
+"""Collects results/<skill>/*/summary.json into report.md and sweep plots.
 
   python evals/report.py <skill>     (plain python; no skill imports)
 """
@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path
+import re
 
 import matplotlib
 
@@ -20,48 +20,67 @@ SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac")
 INK, GRID = "#333333", "#e3e3e3"
 
 
-def fmt(e: dict) -> str:
-    lo, hi = e["ci95"]
-    return f"{e['k']}/{e['n']} = {e['rate']:.3f} [{lo:.3f}, {hi:.3f}]"
+def fmt(entry: dict) -> str:
+    """'k/n = rate [lo, hi]' for a rate_entry."""
+    lo, hi = entry["ci95"]
+    return (f"{entry['k']}/{entry['n']} = {entry['rate']:.3f} "
+            f"[{lo:.3f}, {hi:.3f}]")
 
 
 def load(skill: str) -> list[dict]:
+    """All summaries of skill, sorted by result dir."""
     out = []
-    for p in sorted((RESULTS / skill).glob("*/summary.json")):
-        s = json.loads(p.read_text())
-        s["_dir"] = p.parent.name
-        out.append(s)
+    for path in sorted((RESULTS / skill).glob("*/summary.json")):
+        summary = json.loads(path.read_text())
+        summary["_dir"] = path.parent.name
+        out.append(summary)
     return out
 
 
-def series_key(s: dict) -> str:
-    o = s.get("options", {})
-    extra = [f"start-{o['start_dist']}"] if o.get("start_dist", "nominal") != "nominal" else []
-    extra += [f"actdelay-{o['actuator_delay']}"] if o.get("actuator_delay", "zero") != "zero" else []
-    return " ".join([s["ckpt_id"], s["task"], *extra, f"seed{s['seed']}"])
+def series_key(summary: dict) -> str:
+    """Groups summaries that differ only in condition."""
+    opts = summary.get("options", {})
+    extra = []
+    if opts.get("start_dist", "nominal") != "nominal":
+        extra.append(f"start-{opts['start_dist']}")
+    if opts.get("actuator_delay", "zero") != "zero":
+        extra.append(f"actdelay-{opts['actuator_delay']}")
+    return " ".join([summary["ckpt_id"], summary["task"], *extra,
+                     f"seed{summary['seed']}"])
 
 
 def sweep_value(cond: str, kind: str) -> float | None:
+    """Sweep x value of a 'nominal' or '<kind>:<x>' condition, else None."""
     if cond == "nominal":
         return 0.0
-    m = re.fullmatch(rf"{kind}:([0-9.]+)", cond)
-    return float(m.group(1)) if m else None
+    match = re.fullmatch(rf"{kind}:([0-9.]+)", cond)
+    return float(match.group(1)) if match else None
 
 
-def plot(groups: dict[str, list[dict]], kind: str, xlabel: str, scale: float, path: Path) -> bool:
+def plot(
+    groups: dict[str, list[dict]],
+    kind: str,
+    xlabel: str,
+    scale: float,
+    path: Path,
+) -> bool:
+    """Plots success vs the kind sweep; returns False if nothing to plot."""
     fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=150)
     drawn = 0
-    for i, (key, ss) in enumerate(groups.items()):
-        pts = sorted((v * scale, s["success"]) for s in ss
-                     if (v := sweep_value(s["condition"], kind)) is not None)
+    for i, (key, summaries) in enumerate(groups.items()):
+        pts = sorted(
+            (v * scale, s["success"]) for s in summaries
+            if (v := sweep_value(s["condition"], kind)) is not None)
         if len(pts) < 2:
             continue
         x = [p[0] for p in pts]
         y = [p[1]["rate"] for p in pts]
-        lo = [p[1]["rate"] - p[1]["ci95"][0] for p in pts]
-        hi = [p[1]["ci95"][1] - p[1]["rate"] for p in pts]
-        ax.errorbar(x, y, yerr=[lo, hi], color=SERIES[i % len(SERIES)], lw=2, marker="o", ms=6,
-                    capsize=3, elinewidth=1.2, label=key)
+        # Clamped: for k = 0 the Wilson lower bound can exceed 0 by ~1e-19.
+        lo = [max(0.0, p[1]["rate"] - p[1]["ci95"][0]) for p in pts]
+        hi = [max(0.0, p[1]["ci95"][1] - p[1]["rate"]) for p in pts]
+        ax.errorbar(x, y, yerr=[lo, hi], color=SERIES[i % len(SERIES)],
+                    lw=2, marker="o", ms=6, capsize=3, elinewidth=1.2,
+                    label=key)
         drawn += 1
     if not drawn:
         plt.close(fig)
@@ -82,46 +101,56 @@ def plot(groups: dict[str, list[dict]], kind: str, xlabel: str, scale: float, pa
     return True
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("skill")
-    a = ap.parse_args()
-    ss = load(a.skill)
-    if not ss:
-        raise SystemExit(f"no summaries under {RESULTS / a.skill}")
-    phases = list(ss[0]["fail_phase"])
-    groups: dict[str, list[dict]] = {}
-    for s in ss:
-        groups.setdefault(series_key(s), []).append(s)
+def _checks_ok(checks: dict) -> bool:
+    return (checks["one_record_per_env"] and checks["all_start_precontact"]
+            and checks["one_label_per_failure"]
+            and checks["episodes_hit_step_cap"] == 0)
 
-    lines = [f"# {a.skill} eval report", "",
-             "Generated by evals/report.py from results/*/summary.json. Simulation only; "
-             "privileged object state; see evals/README.md.", ""]
-    for key, g in groups.items():
-        lines += [f"## {key}", "", f"ckpt: `{g[0]['ckpt']}`", ""]
-        hdr = ["condition", "n", "success", *[f"fail: {p}" for p in phases], "checks"]
-        if a.skill == "boxcarry":
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("skill")
+    skill = parser.parse_args().skill
+    summaries = load(skill)
+    if not summaries:
+        raise SystemExit(f"no summaries under {RESULTS / skill}")
+    phases = list(summaries[0]["fail_phase"])
+    groups: dict[str, list[dict]] = {}
+    for summary in summaries:
+        groups.setdefault(series_key(summary), []).append(summary)
+
+    fridge = skill in ("fridge", "fridge_student")
+    after_open = ("fall", "tracking", "end_condition")
+    lines = [f"# {skill} eval report", "",
+             "Generated by evals/report.py from results/*/summary.json. "
+             "Simulation only; privileged object state; see evals/README.md.",
+             ""]
+    for key, group in groups.items():
+        lines += [f"## {key}", "", f"ckpt: `{group[0]['ckpt']}`", ""]
+        hdr = ["condition", "n", "success",
+               *[f"fail: {p}" for p in phases], "checks"]
+        if skill == "boxcarry":
             hdr.insert(3, "hold latch (training success)")
-        if a.skill == "fridge":
-            hdr += ["after_open: fall", "after_open: tracking", "after_open: end_condition"]
+        if fridge:
+            hdr += [f"after_open: {k}" for k in after_open]
         lines += ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
-        for s in sorted(g, key=lambda s: s["condition"]):
-            c = s["checks"]
-            ok = c["one_record_per_env"] and c["all_start_precontact"] and c["one_label_per_failure"] \
-                and c["episodes_hit_step_cap"] == 0
+        for s in sorted(group, key=lambda s: s["condition"]):
+            checks = s["checks"]
             row = [s["condition"], str(s["num_envs"]), fmt(s["success"]),
-                   *[fmt(s["fail_phase"][p]) for p in phases], "ok" if ok else f"FAIL {c}"]
-            if a.skill == "boxcarry":
+                   *[fmt(s["fail_phase"][p]) for p in phases],
+                   "ok" if _checks_ok(checks) else f"FAIL {checks}"]
+            if skill == "boxcarry":
                 row.insert(3, fmt(s["success_hold"]))
-            if a.skill == "fridge":
-                row += [fmt(s["after_open_cause"][k]) for k in ("fall", "tracking", "end_condition")]
+            if fridge:
+                row += [fmt(s["after_open_cause"][k]) for k in after_open]
             lines.append("| " + " | ".join(row) + " |")
         lines.append("")
-    out = RESULTS / a.skill
-    for kind, xl, sc in (("noise", "object position noise sigma (cm)", 100.0),
-                         ("delay", "object pose delay (ms)", 1.0)):
+    out = RESULTS / skill
+    sweeps = (("noise", "object position noise sigma (cm)", 100.0),
+              ("delay", "object pose delay (ms)", 1.0))
+    for kind, xlabel, scale in sweeps:
         png = out / f"report_{kind}.png"
-        if plot(groups, kind, xl, sc, png):
+        if plot(groups, kind, xlabel, scale, png):
             lines += [f"![success vs {kind}]({png.name})", ""]
     (out / "report.md").write_text("\n".join(lines))
     print(f"wrote {out / 'report.md'}")

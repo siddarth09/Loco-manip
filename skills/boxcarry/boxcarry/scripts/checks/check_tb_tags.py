@@ -1,20 +1,23 @@
-"""Parse a run's TensorBoard event files: print every scalar tag, assert the required ones
-exist and that no scalar is NaN/Inf. Exit 1 on failure.
+"""Checks a run's TensorBoard scalars: required tags present, none NaN/Inf.
+
+Prints every scalar tag. Exits 1 on failure.
 
     python -m boxcarry.scripts.checks.check_tb_tags <run_dir>
 
-Required: Episode_Reward/<term> for every reward term in the run's params/env.yaml, and the
-contact-link metric Episode_Metrics/nonhand_links_in_contact.
+Required: Episode_Reward/<term> for every reward term in the run's
+params/env.yaml, plus REQUIRED_METRICS.
 """
 
 from __future__ import annotations
 
 import math
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
 
-from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
+from tensorboard.backend.event_processing.event_accumulator import (
+    EventAccumulator,
+)
 
 REQUIRED_METRICS = (
     "Episode_Metrics/nonhand_links_in_contact",
@@ -29,7 +32,10 @@ REQUIRED_METRICS = (
 
 
 def reward_terms(run: Path) -> list[str]:
-    """Top-level keys of the `rewards:` block in params/env.yaml (text parse; yaml has python tags)."""
+    """Top-level keys of the `rewards:` block in params/env.yaml.
+
+    Parsed as text because the file contains python-object YAML tags.
+    """
     lines = (run / "params" / "env.yaml").read_text().splitlines()
     i = lines.index("rewards:")
     out = []
@@ -43,6 +49,7 @@ def reward_terms(run: Path) -> list[str]:
 
 
 def main() -> int:
+    """Returns the process exit code."""
     run = Path(sys.argv[1])
     files = sorted(run.glob("events.out.tfevents.*"))
     assert files, f"no event files in {run}"

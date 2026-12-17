@@ -54,7 +54,11 @@ play = { cmd = "fridge/scripts/play.sh", description = "pixi run play <model_N.p
 eval = { cmd = "../../evals/run.sh fridge", description = "pixi run eval --ckpt <model_N.pt> [--condition C] [--task T]", depends-on = ["setup"] }
 sweep = { cmd = "../../evals/sweep.sh fridge", description = "pixi run sweep <model_N.pt>: nominal, noise, delay, ablations, held-out physics", depends-on = ["setup"] }
 export = { cmd = "PYTHONPATH=.:external python -m fridge.scripts.export_policy", description = "pixi run export <model_N.pt> <out_dir>", depends-on = ["setup"] }
-tensorboard = { cmd = "tensorboard --logdir logs/rsl_rl/fridge_g1_teacher", description = "TensorBoard" }
+train-student = { cmd = "../../student/scripts/train.sh", description = "pixi run train-student --run-id <id> [--num-envs 2048] [--max-iters 3000] [--resume model_N.pt]: DAgger depth student", depends-on = ["setup"] }
+check-student = { cmd = "../../student/scripts/check.sh", description = "Student obs checks: no privileged terms, placement invariance", depends-on = ["setup"] }
+eval-student = { cmd = "../../evals/run.sh fridge_student", description = "pixi run eval-student --ckpt <student model_N.pt> [--condition C]", depends-on = ["setup"] }
+tensorboard = { cmd = "tensorboard --logdir logs/rsl_rl", description = "TensorBoard (teacher runs)" }
+tensorboard-student = { cmd = "tensorboard --logdir ../../student/logs/rsl_rl", description = "TensorBoard (student runs)" }
 
 # CPU data tools: ParaHome -> G1 retargeting (mink IK), fridge asset checks, replay test.
 [feature.retarget.dependencies]

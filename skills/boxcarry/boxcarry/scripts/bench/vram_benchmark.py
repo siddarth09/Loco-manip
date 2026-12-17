@@ -1,14 +1,15 @@
-"""Peak GPU memory of PLUTO's tracking task vs num_envs, one process per size.
+"""Peak GPU memory of a training task vs num_envs, one process per size.
 
 Peak = max over nvidia-smi polls of used_memory for the training process tree
-(includes warp + torch + CUDA context). If that is never readable (0 / [N/A]),
-fall back to device memory.used minus the pre-launch baseline; peak_source says
+(warp + torch + CUDA context). If that is never readable (0 / [N/A]), the
+fallback is device memory.used minus the pre-launch baseline; peak_source says
 which. A size with peak 0 never passes. torch.cuda.max_memory_* is recorded
 alongside; it excludes warp allocations.
 
-    python -m boxcarry.scripts.bench.vram_benchmark [--sizes 256 512 1024 2048] [--iters 20]
-    python -m boxcarry.scripts.bench.vram_benchmark --task Boxcarry-G1-Teacher --sizes 1024 2048 4096 \
-        --iters 50 --section M3
+    python -m boxcarry.scripts.bench.vram_benchmark [--sizes 256 512 1024 2048]
+        [--iters 20]
+    python -m boxcarry.scripts.bench.vram_benchmark --task Boxcarry-G1-Teacher
+        --sizes 1024 2048 4096 --iters 50 --section M3
 """
 
 from __future__ import annotations
@@ -17,43 +18,64 @@ import argparse
 import datetime as dt
 import json
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import time
-from pathlib import Path
 
 import psutil
 
 REPO = Path(__file__).resolve().parents[3]
-SRC = Path(os.environ["PLUTO_PARENT"]) if "PLUTO_PARENT" in os.environ else (
-    REPO / "external" if (REPO / "external" / "pluto").is_dir() else REPO.parent)
+if "PLUTO_PARENT" in os.environ:
+    SRC = Path(os.environ["PLUTO_PARENT"])
+elif (REPO / "external" / "pluto").is_dir():
+    SRC = REPO / "external"
+else:
+    SRC = REPO.parent
 PY = sys.executable
 DOC = REPO / "docs" / "vram_benchmark.md"
-def markers(section: str) -> tuple[str, str]:
-    sfx = f" {section}" if section else ""
-    return f"<!-- BEGIN GENERATED{sfx} -->", f"<!-- END GENERATED{sfx} -->"
-OOM_RE = re.compile(r"out of memory|CUDA_ERROR_OUT_OF_MEMORY|cudaErrorMemoryAllocation", re.I)
+OOM_RE = re.compile(
+    r"out of memory|CUDA_ERROR_OUT_OF_MEMORY|cudaErrorMemoryAllocation", re.I)
 LIMIT_MIB = 7 * 1024
+TABLE_HEADER = (
+    "| num_envs | exit | OOM | last iter logged | peak MiB (decision) "
+    "| peak source | peak proc (nvidia-smi) MiB | peak GPU total MiB "
+    "| torch max alloc MiB | torch max reserved MiB | wall s | < 7 GiB |"
+)
+
+
+def markers(section: str) -> tuple[str, str]:
+    """BEGIN/END markers of the generated block in the doc."""
+    suffix = f" {section}" if section else ""
+    return (f"<!-- BEGIN GENERATED{suffix} -->",
+            f"<!-- END GENERATED{suffix} -->")
 
 
 def smi(query: str, kind: str) -> list[list[str]]:
-    r = subprocess.run(
-        ["nvidia-smi", f"--query-{kind}={query}", "--format=csv,noheader,nounits"],
+    """Runs an nvidia-smi CSV query and returns its rows."""
+    result = subprocess.run(
+        ["nvidia-smi", f"--query-{kind}={query}",
+         "--format=csv,noheader,nounits"],
         capture_output=True, text=True, check=True,
     )
-    return [[c.strip() for c in ln.split(",")] for ln in r.stdout.strip().splitlines() if ln.strip()]
+    lines = result.stdout.strip().splitlines()
+    return [[c.strip() for c in ln.split(",")] for ln in lines if ln.strip()]
 
 
 def tree_pids(pid: int) -> set[int]:
+    """pid and all its descendants (empty if it has exited)."""
     try:
-        p = psutil.Process(pid)
-        return {pid} | {c.pid for c in p.children(recursive=True)}
+        proc = psutil.Process(pid)
+        return {pid} | {c.pid for c in proc.children(recursive=True)}
     except psutil.NoSuchProcess:
         return set()
 
 
-def run_one(task: str, n: int, iters: int, out_dir: Path, poll_s: float) -> dict:
+def run_one(
+    task: str, n: int, iters: int, out_dir: Path, poll_s: float
+) -> dict:
+    """Trains task with n envs for iters iterations and records peak memory."""
     run_dir = out_dir / f"n{n}"
     run_dir.mkdir(parents=True, exist_ok=True)
     torch_json = run_dir / "torch_peak.json"
@@ -66,16 +88,19 @@ def run_one(task: str, n: int, iters: int, out_dir: Path, poll_s: float) -> dict
         "--log-root", str(out_dir / "rsl_rl"),
     ]
     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
-    env.update(PYTHONPATH=f"{REPO}:{SRC}", MUJOCO_GL="egl", BOXCARRY_TORCH_PEAK_OUT=str(torch_json))
+    env.update(PYTHONPATH=f"{REPO}:{SRC}", MUJOCO_GL="egl",
+               BOXCARRY_TORCH_PEAK_OUT=str(torch_json))
     base_total = int(smi("memory.used", "gpu")[0][0])
     t0 = time.time()
     with open(run_dir / "stdout.log", "w") as log:
-        proc = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=log,
+                                stderr=subprocess.STDOUT)
         peak_proc, peak_total = 0, 0
         while proc.poll() is None:
             pids = tree_pids(proc.pid)
             for row in smi("pid,used_memory", "compute-apps"):
-                if row[0].isdigit() and int(row[0]) in pids and row[1].isdigit():
+                if (row[0].isdigit() and int(row[0]) in pids
+                        and row[1].isdigit()):
                     peak_proc = max(peak_proc, int(row[1]))
             peak_total = max(peak_total, int(smi("memory.used", "gpu")[0][0]))
             time.sleep(poll_s)
@@ -85,7 +110,8 @@ def run_one(task: str, n: int, iters: int, out_dir: Path, poll_s: float) -> dict
     if peak_proc > 0:
         peak, source = peak_proc, "proc"
     else:
-        peak, source = max(peak_total - base_total, 0), "device_total_minus_baseline"
+        peak = max(peak_total - base_total, 0)
+        source = "device_total_minus_baseline"
     res = dict(
         num_envs=n,
         returncode=proc.returncode,
@@ -106,45 +132,58 @@ def run_one(task: str, n: int, iters: int, out_dir: Path, poll_s: float) -> dict
 
 
 def passes(r: dict) -> bool:
-    return r["returncode"] == 0 and not r["oom"] and 0 < r["peak_mib"] < LIMIT_MIB
+    """Completed without OOM and with a measured peak under LIMIT_MIB."""
+    return (r["returncode"] == 0 and not r["oom"]
+            and 0 < r["peak_mib"] < LIMIT_MIB)
 
 
 def table(results: list[dict], meta: dict) -> str:
+    """Markdown results table for the doc."""
     rows = [
-        f"Generated by `boxcarry/scripts/bench/vram_benchmark.py` on {meta['date']}. "
-        f"Task `{meta['task']}`, {meta['iters']} iterations per size, nvidia-smi poll {meta['poll_s']} s. "
-        f"GPU: {meta['gpu']}. Raw: `{meta['json']}`.",
+        f"Generated by `boxcarry/scripts/bench/vram_benchmark.py` on "
+        f"{meta['date']}. Task `{meta['task']}`, {meta['iters']} iterations "
+        f"per size, nvidia-smi poll {meta['poll_s']} s. GPU: {meta['gpu']}. "
+        f"Raw: `{meta['json']}`.",
         "",
-        "| num_envs | exit | OOM | last iter logged | peak MiB (decision) | peak source | peak proc (nvidia-smi) MiB | peak GPU total MiB | torch max alloc MiB | torch max reserved MiB | wall s | < 7 GiB |",
+        TABLE_HEADER,
         "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in results:
-        ta = f"{r['max_allocated_mib']:.0f}" if "max_allocated_mib" in r else "n/a"
-        tr = f"{r['max_reserved_mib']:.0f}" if "max_reserved_mib" in r else "n/a"
-        ok = passes(r)
+        alloc = (f"{r['max_allocated_mib']:.0f}"
+                 if "max_allocated_mib" in r else "n/a")
+        reserved = (f"{r['max_reserved_mib']:.0f}"
+                    if "max_reserved_mib" in r else "n/a")
         rows.append(
-            f"| {r['num_envs']} | {r['returncode']} | {r['oom']} | {r['last_iteration_logged']} | "
-            f"{r['peak_mib']} | {r['peak_source']} | {r['peak_proc_mib']} | {r['peak_gpu_total_mib']} | {ta} | {tr} | {r['wall_s']} | {'yes' if ok else 'no'} |"
+            f"| {r['num_envs']} | {r['returncode']} | {r['oom']} "
+            f"| {r['last_iteration_logged']} | {r['peak_mib']} "
+            f"| {r['peak_source']} | {r['peak_proc_mib']} "
+            f"| {r['peak_gpu_total_mib']} | {alloc} | {reserved} "
+            f"| {r['wall_s']} | {'yes' if passes(r) else 'no'} |"
         )
     passing = [r["num_envs"] for r in results if passes(r)]
-    rows += ["", f"Highest num_envs under 7 GiB ({LIMIT_MIB} MiB) peak and completed: "
-             f"**{max(passing) if passing else 'none'}**"]
+    rows += ["", f"Highest num_envs under 7 GiB ({LIMIT_MIB} MiB) peak and "
+             f"completed: **{max(passing) if passing else 'none'}**"]
     return "\n".join(rows)
 
 
 def write_doc(md: str, section: str) -> None:
-    BEGIN, END = markers(section)
-    text = DOC.read_text() if DOC.is_file() else f"# VRAM benchmark\n\n{BEGIN}\n{END}\n"
-    assert BEGIN in text and END in text, f"markers missing in {DOC}"
-    head, rest = text.split(BEGIN, 1)
-    _, tail = rest.split(END, 1)
-    DOC.write_text(f"{head}{BEGIN}\n{md}\n{END}{tail}")
+    """Replaces the generated block of DOC (created if missing) with md."""
+    begin, end = markers(section)
+    if DOC.is_file():
+        text = DOC.read_text()
+    else:
+        text = f"# VRAM benchmark\n\n{begin}\n{end}\n"
+    assert begin in text and end in text, f"markers missing in {DOC}"
+    head, rest = text.split(begin, 1)
+    _, tail = rest.split(end, 1)
+    DOC.write_text(f"{head}{begin}\n{md}\n{end}{tail}")
 
 
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--task", default="Pluto-Mimic-Dance17-G1-DR")
-    p.add_argument("--sizes", type=int, nargs="+", default=[256, 512, 1024, 2048])
+    p.add_argument("--sizes", type=int, nargs="+",
+                   default=[256, 512, 1024, 2048])
     p.add_argument("--iters", type=int, default=20)
     p.add_argument("--poll-s", type=float, default=0.1)
     p.add_argument("--no-doc", action="store_true")
@@ -161,9 +200,12 @@ def main() -> None:
         r = run_one(args.task, n, args.iters, out_dir, args.poll_s)
         print(f"[vram] {json.dumps(r)}", flush=True)
         results.append(r)
-    meta = dict(date=stamp, task=args.task, iters=args.iters, poll_s=args.poll_s, gpu=gpu,
-                json=str((out_dir / "results.json").relative_to(REPO)), argv=sys.argv)
-    (out_dir / "results.json").write_text(json.dumps(dict(meta=meta, results=results), indent=2))
+    results_json = out_dir / "results.json"
+    meta = dict(date=stamp, task=args.task, iters=args.iters,
+                poll_s=args.poll_s, gpu=gpu,
+                json=str(results_json.relative_to(REPO)), argv=sys.argv)
+    results_json.write_text(
+        json.dumps(dict(meta=meta, results=results), indent=2))
     md = table(results, meta)
     print(md)
     if not args.no_doc:

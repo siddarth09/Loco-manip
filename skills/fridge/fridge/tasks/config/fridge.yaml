@@ -7,7 +7,7 @@ clips:
   subset: train                   # train | eval (split.yaml keys)
 
 episode_length_s: 7.0             # > longest clip (226 frames) + free phase; motion_end ends episodes
-num_envs: 1024                    # NOT benchmarked yet (docs/vram_benchmark.md); conservative default
+num_envs: 1024                    # docs/vram_benchmark.md: up to 4096 fits in 7 GiB
 
 motion:
   anchor_body: torso_link

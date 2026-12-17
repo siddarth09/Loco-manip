@@ -13,4 +13,5 @@ BOX_CONTACT_SENSOR = "box_contact"
 
 @cache
 def task_yaml() -> dict:
+    """Returns the parsed boxcarry.yaml, cached per process."""
     return yaml.safe_load(TASK_YAML.read_text())

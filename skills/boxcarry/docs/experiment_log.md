@@ -525,3 +525,149 @@ M3-train-004's starting checkpoint (M3-train-003/model_26500.pt) is kept as `M3-
 - Conclusion: the policy works on training subjects and does not generalise to the held-out subject.
   The training-time "GO" metrics (pre-grasp lift 0.37, success 0.52) were training-clip numbers.
 Results: evals/results/boxcarry/.
+
+## M3-train-005 — robustness level: playback rate, wider resets, box-pose noise, wider physics (built 2026-12-15, not launched)
+
+Why: model_43499 gets 311/500 on training clips and 0/500 on held-out sub7. sub7 starts the lift later
+(1.66 s vs 0.85 s median), lifts higher (0.89 m vs 0.79 m) and walks further; its box placement is inside
+the training range. Sid chose the fridge run-3 physics-robustness recipe plus per-episode playback-speed
+randomisation, all brought in by a success-gated robustness level L.
+
+Config diff vs M3-train-004 (rewards, obs dims, action space, terminations and success definition unchanged):
+| Item | M3-train-004 | M3-train-005 |
+|---|---|---|
+| motion playback rate r | 1 | U(1 − 0.2L, 1 + 0.25L): 0.8–1.25 at L=1; reference velocities × r |
+| box_offset_x/y | ±0.10 m | lerp to ±0.15 m at L=1 |
+| box_offset_yaw | ±15° | lerp to ±25° at L=1 |
+| box_offset_away | 0–0.15 m | lerp to 0–0.25 m at L=1 |
+| actor box_pose_b noise | none | N(0, (0.02 L)²) position, N(0, (0.035 L)²) per rot6 element; critic clean; play none |
+| box friction (startup) | 0.4–1.0 | 0.4–1.0 (widening dropped, see amendment) |
+| actuator delay (train) | 0–4 physics steps | 0–6 (full range from it 0); play cfg stays 0–4 (`dr.play_delay_steps`) |
+| box mass final range | 1.5–4.5 kg | 1.3–5.3 kg |
+| mass curriculum levels | [0.4,0.6], [0.75,1.5], [1.0,3.0], [1.5,4.5] | [1.5,4.5], [1.3,5.3] (warm start; all inside the held-out gap 1.25–5.5) |
+| robustness curriculum (new) | — | L 0→0.25→0.5→0.75→1; advance when EMA(success, pre-grasp starts) ≥ 0.40 after ≥ 300 it, or after 2000 it; held at 0 until mass is at its last level |
+| episode_length_s | 12 | 12 (longest pre-grasp start → clip end at r = 0.8 is 10.54 s) |
+
+Pushes: the mjlab tracking `push_robot` event was already on in training; it is unchanged.
+Warm start from M3-train-004/model_43499.pt; the obs layout is identical, so the checkpoint loads strictly.
+
+Checks (2026-12-15, GPU free):
+- `check_robustness` (256 envs): passed, all items listed in walkthrough.md. `check_mass_curriculum` and `check_reset` (L=0) passed.
+- Replay at fixed rates on training clips, play cfg (no DR, pre-grasp window starts, 3 kg), 512 envs, 1 episode each
+  (`boxcarry/scripts/checks/replay_rate.py`; logs `logs/replay_rate_teleport.log`, `logs/replay_rate_policy_43499*.log`):
+
+  Robot written onto the reference every step, box offsets 0:
+  | r | box_lost | box_dropped | motion_end | box off floor | 1 s hold |
+  |---|---|---|---|---|---|
+  | 0.8 | 311 | 77 | 124 | 0.150 | 0.000 |
+  | 1.0 | 311 | 77 | 124 | 0.150 | 0.000 |
+  | 1.25 | 297 | 91 | 124 | 0.150 | 0.000 |
+  The kinematic reference doesn't hold the box at any rate, the same as the M3 B3 teleport result at r = 1
+  (box_lost 301 / dropped 84 / motion_end 127). 0.8 and 1.25 are no worse than 1.0, so this test gives no
+  reason to narrow the range. It also can't show that the extremes are feasible, because 1.0 already fails.
+
+  model_43499 driving the robot (play cfg box offsets on, as evals nominal):
+  | r | hold 1 s and clip end | off floor | non-motion_end terminations |
+  |---|---|---|---|
+  | 0.5 | 0.238 | 0.631 | box_lost 252, other 14 |
+  | 0.65 | 0.555 | 0.646 | 22 |
+  | 0.8 | 0.633 | 0.646 | 3 |
+  | 1.0 | 0.637 | 0.641 | 2 |
+  | 1.1 | 0.619 | 0.641 | 3 |
+  | 1.25 | 0.438 | 0.641 | 8 |
+  Reading: on training clips the current policy is already insensitive to slowing down to 0.8×; it drops
+  at 1.25× (and at 0.5×). The hold at r = 1.25 is limited partly by clip 034 (58 lifted frames < 50 steps × 1.25).
+  Uniform slowing to 0.8× doesn't reproduce the sub7 failure, and sub7's lift onset is ~2× later
+  (equivalent r ≈ 0.5 for that phase only). So rate randomisation in 0.8–1.25 may not by itself close the sub7 gap.
+  Flagged for Sid before launch.
+- Smoke: `train.sh --num-envs 64 --max-iters 2 --resume model_43499` ran with exit 0 and loaded the checkpoint, but rsl_rl
+  wrote no episode tags. Its logger takes the keys from the first step's `extras["log"]`, which is empty when no
+  env resets on that step, as is likely with 64 envs. A 1024-env, 3-iteration smoke logged every
+  `Curriculum/robustness/*`, `Curriculum/box_mass/*` and `Metrics/motion/rate` tag. A 4096-env, 12-iteration
+  run measured 4.45–4.52 s/iter. All three smoke run dirs were deleted.
+- Eval harness: `evals/run.sh boxcarry --ckpt model_43499 --num-envs 64 --tag smoke-robustness --check-obs 5`
+  ran with exit 0. Obs-vs-clean diff was 0 on every term, and the result was 0/64 with lift 37 / hold 27, the same kind
+  as the 500-episode nominal (0/500, lift 251 / hold 249). The result dir was deleted.
+
+Launch (Sid; cwd `skills/boxcarry`), ~20 h at 4.5 s/iter, iterations 43499 → 59498:
+```bash
+nohup setsid env PYTHON=/home/sid/bheema_rl_env/bin/python boxcarry/scripts/train.sh --run-id M3-train-005 \
+  --max-iters 16000 --wandb --video --video-every-iters 2500 \
+  --resume logs/rsl_rl/boxcarry_g1_teacher/2026-12-08_14-43-02_M3-train-004/model_43499.pt \
+  > logs/M3-train-005.log 2>&1 < /dev/null &
+```
+Watch: `Curriculum/box_mass/level` should reach 1 at ~200 it. Then `Curriculum/robustness/level` and
+`success_ema`, and `success_pg / pregrasp_start` at each level. Fallback advances alone would mean the
+policy isn't keeping up.
+Outcome: not launched.
+
+### M3-train-005 amendment (2026-12-15, before launch)
+- `robustness.rate_dev` [0.2, 0.25] -> [0.5, 0.25]: L=1 playback rate 0.5-1.25x. Reason: replay with model_43499
+  gave success 0.633 at r=0.8 vs 0.637 at 1.0 (0.8 already covered); held-out sub7 lifts ~2x later (~0.5x for
+  that phase), where model_43499 gets 0.238. Sid chose 0.5-1.25.
+- `episode_length_s` 12 -> 18: longest pre-grasp start to clip end at r=0.5 is 16.84 s.
+- check_robustness re-run with the new range: passed.
+- Critic review (2026-12-15): no blocking bugs. Applied:
+  - Box friction widening 0.3-1.1 dropped (back to 0.4-1.0). MuJoCo combines geom friction by max; terrain is
+    1.0 (not randomised) and arm geoms 0.4-1.0, so box mu below 0.4 never takes effect and box-floor mu is
+    always >= 1.0. Same effect makes foot_friction below 1.0 inert (pre-existing, not changed here).
+  - evals/adapters/boxcarry.py: summary `train_mass_range_kg` now read from the checkpoint's params/boxcarry.yaml
+    (was the live yaml, which would mislabel M3-train-004 results as 1.3-5.3 kg).
+  - Known, not changed: curriculum level/EMA are not saved in checkpoints; resuming M3-train-005 restarts mass at
+    [1.5,4.5] and L at 0. Late carry starts cannot latch the 1 s hold at r=1.25; read success_pg, not success.
+
+## M3-train-005b (2026-12-16): smoothness + live reward editing, resumed from M3-train-005/model_53000
+
+Sid saw jerky motion in run 5 and asked to change rewards mid-run. Run 5 cannot pick up changes
+(weights are loaded at launch), so it was stopped at iteration 53227 (last checkpoint model_53000) and resumed with:
+- `action_rate_l2`: -0.1 -> -0.3
+- new `joint_acc_l2` (mjlab mdp.joint_acc_l2, all joints): -1.0e-6. Smoke run (128 envs, from
+  model_53000): Episode_Reward/joint_acc_l2 about -0.13 to -0.30 vs action_rate_l2 about -0.5 to -0.9
+  (at -2.5e-7 it was about -0.05, too small to matter).
+- `--live-rewards` (tasks/live_rewards.py): weights editable in logs/live_rewards/M3-train-005b.yaml;
+  smoke run: an edit at iteration 53010 applied at 53018 (poll_s 10), logged to the .log file and
+  Curriculum/live_rewards/*.
+- Curricula `start_level`: box_mass 1, robustness 4 (both at top, as run 5 reached), so the resume
+  does not re-climb (~2.3k iterations in run 5).
+- Everything else as M3-train-005. Watch success_pg / pregrasp_start; if it drops more than a few
+  points, lower action_rate_l2 live (e.g. -0.2).
+
+### M3-train-005b result (eval 2026-12-17, final ckpt model_59499)
+
+| Checkpoint | Held-out person (500 eps) | Training clips (500 eps) | action_rate (held-out / train) | joint_acc_rms (held-out / train) |
+|---|---|---|---|---|
+| M3-train-004/model_43499 | 0/500 = 0.0% [0.0, 0.8] | 311/500 = 62.2% [57.9, 66.3] | 0.883 / 0.578 | 88.4 / 67.1 |
+| M3-train-005b/model_59499 | 40/500 = 8.0% [5.9, 10.7] | 499/500 = 99.8% [98.9, 100.0] | 0.571 / 0.433 | 69.1 / 60.3 |
+
+Nominal physics, zero actuator delay, seed 20261213. Robustness sweep (noise/delay/freeze/zero) not yet run.
+
+#### M3-train-005b sweep (model_59499, 500 eps each; box-pose corruption only)
+
+| Condition | Held-out person | Training clips |
+|---|---|---|
+| nominal | 40/500 = 8.0% [5.9, 10.7] | 500/500 = 100.0% [99.2, 100.0] |
+| noise 1 / 2 / 5 / 10 cm | 7.8 / 7.2 / 10.0 / 10.6% | 99.8 / 98.4 / 98.0 / 95.6% |
+| delay 20 / 60 / 100 / 200 ms | 8.8 / 13.0 / 16.6 / 21.2% | 97.8 / 97.2 / 69.0 / 33.0% |
+| freeze box obs | 0/500 = 0.0% | 27/500 = 5.4% |
+| zero box obs | 0/500 = 0.0% | 0/500 = 0.0% |
+| box mass 0.75-1.25 kg (below train 1.3) | 5.6% | 71.4% |
+| box mass 5.5-6.5 kg (above train 5.3) | 4.4% | 99.6% |
+
+Notes: training-clip nominal is 500/500 here vs 499/500 in the earlier trainclips eval (same seed; GPU nondeterminism).
+Held-out success RISES with box-pose delay (8.0 -> 21.2%). Unexplained; hypothesis: stale box pose makes the
+policy lift later, closer to the held-out subject's late lift. Not investigated.
+Freeze/zero collapse => the policy uses the box observation. Light boxes are the physics weak spot.
+
+## M3-train-006 (planned 2026-12-17): box-pose latency robustness
+
+Motivation (M3-train-005b sweep): noise is cheap (95.6% at 10 cm) but box-pose delay is not
+(69.0% at 100 ms, 33.0% at 200 ms on training clips).
+
+- New actor term `BoxPoseDelayed` (train only): noisy box pose from d steps ago, d ~ U{0..floor(L*5)}
+  per episode (0-100 ms at 50 Hz). `robustness.box_pose_delay_max_s: 0.1`. Obs layout unchanged
+  (same `box_pose_b` key, 9 dims), so it resumes from M3-train-005b/model_59499.
+- 200 ms delay stays outside training as a held-out condition; mass range unchanged (0.75-1.25 and
+  5.5-6.5 kg stay held-out).
+- Everything else as M3-train-005b (action_rate -0.3, joint_acc -1e-6, curricula at top, live rewards).
+- Does not target the held-out-subject gap (motion style); expect training-clip delay robustness, not
+  held-out gains.

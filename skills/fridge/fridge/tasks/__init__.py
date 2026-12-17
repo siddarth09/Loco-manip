@@ -1,7 +1,10 @@
 """Importing this module registers the fridge tasks.
 
-  Fridge-G1-Teacher        train split, DR, pushes, mid-task starts, privileged door/handle obs.
-  Fridge-G1-Teacher-Eval   eval split, nominal physics: no DR, no pushes, no mid-task starts.
+Fridge-G1-Teacher: train split, DR, pushes, mid-task starts, privileged
+  door/handle obs.
+Fridge-G1-Teacher-Eval: eval split, nominal physics (no DR, pushes or
+  mid-task starts).
+The depth student tasks are registered by the top-level `student` package.
 """
 
 from mjlab.rl import MjlabOnPolicyRunner

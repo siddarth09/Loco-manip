@@ -42,7 +42,6 @@ PELVIS_Z_MAX = 0.76
 HAND_RADIUS = 0.035
 HAND_SITE_POS = {"left": (0.11, -0.01, 0.0), "right": (0.11, 0.01, 0.0)}  # capsule centre in wrist_yaw_link
 HAND_TIP_POS = {"left": (0.15, -0.02, 0.0), "right": (0.15, 0.02, 0.0)}     # capsule distal end
-HAND_HALF_AXIS = float(np.hypot(0.04, 0.01))
 PRE_HOOK_M = 0.12
 PRE_OUT_M = 0.13
 APPROACH_PHASES = (0.3, 0.15, 0.2)  # s: palm -> beside+outside bar, -> beside bar in gap plane, -> hook

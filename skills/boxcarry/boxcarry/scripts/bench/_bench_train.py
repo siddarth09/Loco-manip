@@ -1,19 +1,18 @@
-"""mjlab train (Pluto-Mimic-* and Boxcarry-* registered) + torch peak-memory dump at exit.
+"""mjlab train with Pluto-Mimic-* and Boxcarry-* registered; logs peak memory.
 
-Used by vram_benchmark.py.
-
-Env var BOXCARRY_TORCH_PEAK_OUT: json path for torch.cuda.max_memory_{allocated,reserved}.
+Used by vram_benchmark.py. The env var BOXCARRY_TORCH_PEAK_OUT names the JSON
+file for torch.cuda.max_memory_{allocated,reserved}, written at exit.
 """
 
 import atexit
 import json
 import os
 
+from mjlab.scripts.train import main
+import pluto.mimic  # noqa: F401  Registers Pluto-Mimic-*.
 import torch
 
-import pluto.mimic  # noqa: F401  registers Pluto-Mimic-*
-import boxcarry.tasks  # noqa: F401  registers Boxcarry-*
-from mjlab.scripts.train import main
+import boxcarry.tasks  # noqa: F401  Registers Boxcarry-*.
 
 
 def _dump() -> None:

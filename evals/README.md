@@ -190,3 +190,12 @@ Sampled values are in the CSV (`box_mass_kg`, `seal_tau_scale`, `hinge_damping_s
 | `core/obs_check.py` | obs-vs-clean diff used by `--check-obs` |
 | `core/stats.py` | Wilson interval |
 | `adapters/boxcarry.py`, `adapters/fridge.py` | per-skill cfg changes, recorder latches, labels, summary |
+
+## fridge_student (depth student, skills/fridge S1)
+
+`evals/run.sh fridge_student --ckpt <student model_N.pt> [--start-dist train] [--condition C]`.
+Same protocol and outputs as `fridge`; task `Fridge-G1-Student-Eval`; policy loaded by the adapter's
+`load_policy` (train_student.py checkpoint). `freeze` / `zero` act on the depth input (depth
+ablation); `noise:` / `delay:` are rejected (no object-pose obs). The nominal eval has no fridge
+placement offset, so use `--start-dist train` to test whether the student uses depth.
+`evals/sweep.sh fridge_student <ckpt> --start-dist train` runs nominal, freeze, zero and the physics ranges.

@@ -1,4 +1,4 @@
-"""Compare concatenated obs slices against clean term values recomputed on the same state."""
+"""Compares observation slices against clean term values on the same state."""
 
 from __future__ import annotations
 
@@ -8,36 +8,50 @@ from evals.core.corruption import CorruptedObs
 
 
 def _slices(env, group: str) -> dict[str, slice]:
-    om = env.observation_manager
-    out, o = {}, 0
-    for name, dim in zip(om._group_obs_term_names[group], om._group_obs_term_dim[group], strict=True):
-        k = int(torch.tensor(dim).prod())
-        out[name] = slice(o, o + k)
-        o += k
+    manager = env.observation_manager
+    names = manager._group_obs_term_names[group]
+    dims = manager._group_obs_term_dim[group]
+    out, offset = {}, 0
+    for name, dim in zip(names, dims, strict=True):
+        size = int(torch.tensor(dim).prod())
+        out[name] = slice(offset, offset + size)
+        offset += size
     return out
 
 
 def _clean(env, group: str, name: str) -> torch.Tensor | None:
-    om = env.observation_manager
-    cfg = om._group_obs_term_cfgs[group][om._group_obs_term_names[group].index(name)]
-    f = cfg.func
-    if isinstance(f, CorruptedObs):
-        return f.inner(env, **f.inner_params)
-    if hasattr(f, "reset"):
+    manager = env.observation_manager
+    names = manager._group_obs_term_names[group]
+    cfg = manager._group_obs_term_cfgs[group][names.index(name)]
+    func = cfg.func
+    if isinstance(func, CorruptedObs):
+        return func.inner(env, **func.inner_params)
+    if hasattr(func, "reset"):
         return None
-    return f(env, **cfg.params)
+    return func(env, **cfg.params)
 
 
-def diff(env, obs, groups=("actor", "critic"), terms: tuple[str, ...] | None = None) -> dict[str, float]:
-    """'<group>/<term>' -> max |obs slice - clean value| over envs (stateful non-corrupted terms skipped)."""
+def diff(
+    env,
+    obs,
+    groups: tuple[str, ...] = ("actor", "critic", "student"),
+    terms: tuple[str, ...] | None = None,
+) -> dict[str, float]:
+    """Max |obs slice - clean value| over envs, keyed '<group>/<term>'.
+
+    Stateful terms that are not CorruptedObs are skipped.
+    """
     out = {}
-    for g in groups:
-        x = obs[g]
-        for name, sl in _slices(env, g).items():
+    for group in groups:
+        if group not in obs.keys():
+            continue
+        x = obs[group]
+        for name, sl in _slices(env, group).items():
             if terms is not None and name not in terms:
                 continue
-            c = _clean(env, g, name)
-            if c is None:
+            clean = _clean(env, group, name)
+            if clean is None:
                 continue
-            out[f"{g}/{name}"] = float((x[:, sl] - c.reshape(c.shape[0], -1)).abs().max())
+            err = x[:, sl] - clean.reshape(clean.shape[0], -1)
+            out[f"{group}/{name}"] = float(err.abs().max())
     return out

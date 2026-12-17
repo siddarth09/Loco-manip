@@ -1,7 +1,7 @@
-"""Importing this module registers the boxcarry tasks.
+"""Registers the boxcarry tasks on import.
 
-  Boxcarry-G1-Teacher        train split, DR, delay, privileged box + contact obs.
-  Boxcarry-G1-Teacher-Eval   same cfg on the held-out split (split.yaml eval).
+Boxcarry-G1-Teacher: train split, DR, delay, privileged box and contact obs.
+Boxcarry-G1-Teacher-Eval: same cfg on the held-out split (split.yaml eval).
 """
 
 from mjlab.rl import MjlabOnPolicyRunner

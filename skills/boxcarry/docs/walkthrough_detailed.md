@@ -37,7 +37,7 @@ boxcarry/
     motion.py          MultiClipMotionCommand (box-anchored multi-clip reference, resets)
     mdp.py             box state helpers, observation and termination terms
     metrics.py         metric terms (m_*)
-    curriculum.py      box_mass_curriculum term class
+    curriculum.py      BoxMassCurriculum and RobustnessCurriculum term classes
     dr.py              per_joint_pd_gains event
     links.py           link groups for contact
     rl_cfg.py          PPO runner cfg
@@ -253,7 +253,7 @@ Installed values (from the JSON):
 - **Check:** compare the doc table against `results.json` and the per-size
   `stdout.log` (`Learning iteration 49/50` should be present for a completed size).
 
-## `boxcarry/__init__.py`, `rewards/__init__.py`, `analysis/__init__.py`, `scripts/__init__.py`, `scripts/checks/__init__.py`, `scripts/bench/__init__.py`, `tasks/cfg/__init__.py`, `data/__init__.py`, `data/.gitkeep`
+## `boxcarry/__init__.py`, `rewards/__init__.py`, `scripts/__init__.py`, `scripts/checks/__init__.py`, `scripts/bench/__init__.py`, `tasks/cfg/__init__.py`, `data/__init__.py`, `data/.gitkeep`
 
 - Empty package markers / placeholder for the M2–M4 layout in CLAUDE.md §10.
   (`tasks/__init__.py` is no longer empty: see the M3 section.)
@@ -783,7 +783,7 @@ logged term / YAML block, plus the G1 squeeze/grip fix (below).
 - `box_height_progress` (potential difference, could go negative, mean −0.055 at the end of
   M3-train-001) set to weight 0; raw value stays logged as a metric.
 
-## `boxcarry/tasks/curriculum.py` — `box_mass_curriculum` (change 2)
+## `boxcarry/tasks/curriculum.py` — `BoxMassCurriculum` (change 2)
 
 - **What:** mjlab `CurriculumTermCfg` term. mjlab calls it first in `_reset_idx` with the
   envs being reset, before the reset events. It writes the `alpha_range` of the `box_mass`
@@ -793,7 +793,7 @@ logged term / YAML block, plus the G1 squeeze/grip fix (below).
   the last must equal `mass_range_kg` (asserted). Nominal model mass stays 3.0 kg
   (alpha = ½ ln(m / 3.0)); inertia scales with mass.
 - **Advance (never retreats):** performance: EMA over ended episodes of
-  `m_box_off_floor.ever` (box genuinely off the floor at some step of that episode; not the
+  `BoxOffFloor.ever` (box genuinely off the floor at some step of that episode; not the
   tippable centre test) ≥ 0.25 and ≥ 200 iterations at the level. Fallback:
   level ≥ iters // 1000, so the full range is reached by iteration 3000 of the run at the
   latest and the last ≥ 2000 iterations before the GO/NO-GO read are on the full range. One

@@ -131,3 +131,104 @@ pixi run eval --ckpt $CK
 | **Domain randomisation (DR)** | Changing physics every run so the policy can't overfit to one setup |
 | **Held-out** | A person never used in training, our test set |
 | **Curriculum** | Making the task harder over time (here: heavier boxes once it lifts the light ones) |
+
+---
+
+## M3-train-005 additions: the robustness level (2026-12-15)
+
+Why: the M3-train-004 policy succeeds on 311/500 training-clip episodes and **0/500** on the
+held-out subject (sub7). The owner chose to make training harder in the ways sub7 and later
+evals differ: different motion speed, wider box placement, noisy box pose, wider physics.
+All of it is introduced gradually by one number, the **robustness level L** (0 → 0.25 → 0.5 →
+0.75 → 1). L = 0 is exactly the M3-train-004 motion/observation behaviour. Ranges live in the
+`robustness:` block of `boxcarry/tasks/config/boxcarry.yaml`.
+
+| What L drives | L = 0 | L = 1 | Where |
+|---|---|---|---|
+| Motion playback rate r per episode | 1 | U(0.8, 1.25) | `motion.py` |
+| Box offset x / y | ±0.10 m | ±0.15 m | `motion.py` |
+| Box offset yaw | ±15° | ±25° | `motion.py` |
+| Box "away" shift | 0–0.15 m | 0–0.25 m | `motion.py` |
+| Gaussian noise on the actor's `box_pose_b` | none | σ 0.02 m (position), 0.035 per rot6 element | `mdp.py` `box_pose_b_noisy` |
+
+Physics widening is **not** level-driven; it is the full range from iteration 0: box friction
+0.4–1.0 (unchanged; see amendment), actuator delay 0–6 physics steps (0–30 ms), box mass up to 1.3–5.3 kg via the mass
+curriculum. The play cfg keeps delay 0–4 (`dr.play_delay_steps`).
+
+### Playback rate — `boxcarry/tasks/motion.py`
+- **What:** each episode plays its clip at a random speed r. r = 0.8 is a slower person, 1.25 a faster one.
+- **How:** the command keeps a float `phase` that advances by r every step; the frame used is
+  `round(phase)` (`floor(phase + 0.5)`), clamped to the last frame. Every reference velocity the
+  rewards and observations read (joint velocities, body and anchor linear/angular velocity, box
+  velocity) is multiplied by r, because a clip played 1.25× faster moves 1.25× faster. Reset
+  velocities are scaled the same way. Everything else (start windows, carry windows, clip end,
+  `min_remaining_frames`) is in frames, so it stays consistent automatically. The success hold
+  (1 s) is in real time and is unchanged.
+- **Why rounding, not interpolation:** at r = 1 it reproduces the integer clock exactly; the
+  position error of using the nearest frame is under half a frame (≈1 cm at walking speed),
+  small against the tracking std of 0.3 m.
+- **Play/eval:** `rate_dev = (0, 0)` in the play cfg, so r = 1 whatever L is. The non-play
+  `Boxcarry-G1-Teacher-Eval` task has no curriculum, so L stays 0 and r = 1.
+- **Logged:** `Metrics/motion/rate` (mean r of the episodes that ended), `Curriculum/robustness/rate_{lo,hi,mean}`.
+- **Known limit:** one training clip (`sub10_largebox_034`, 8 of 64 sampled dirs) holds the box up for
+  only 58 frames. At r > 1.16 that is less than the 50-step (1 s) hold, so those episodes can't
+  reach `success` there.
+
+### Wider reset offsets — `motion.py` `_lerp_range`
+- Ranges lerp from `motion.box_offset_*` (L = 0) to `robustness.box_offset_*` (L = 1). The clearance
+  scaling that stops the box spawning inside the robot is unchanged; a bigger sample is simply
+  scaled down more when there is no room.
+
+### Box-pose noise — `boxcarry/tasks/mdp.py` `box_pose_b_noisy`
+- **What:** the actor's measured box pose gets Gaussian noise, like a camera estimate. The
+  critic's copy stays clean. `motion_box_pose_b` is the reference, not a measurement, so it is not noised.
+- **How:** mjlab caches the noise std as a tensor on first use (`NoiseCfg._get_cached_tensor`), so
+  a curriculum can't change `noise.std` live. Instead the noise is added inside the observation
+  function with std × L, read from the motion command. At L = 0 it returns the clean value and
+  draws no random numbers, so the RNG stream is unchanged.
+- **Play/eval:** the play cfg uses plain `box_pose_b` with `noise=None`, which `evals/core/corruption.py` asserts.
+
+### Robustness curriculum — `boxcarry/tasks/curriculum.py` `RobustnessCurriculum`
+- **What:** decides when L goes up. Same pattern as `BoxMassCurriculum`.
+- **How:** an EMA (α 1e-4 per episode) of the `success_bonus` latch over ended **pre-grasp-start**
+  episodes only (carry starts excluded). The level advances when EMA ≥ 0.40 after ≥ 300 iterations at
+  the level, or after 2000 iterations at the level regardless. It never goes down. The EMA resets to 0 at each advance.
+- **No fighting with the mass curriculum:** robustness stays at L = 0, and its iteration counters don't
+  start, until `box_mass` is at its last level. The mass curriculum now has two levels,
+  [1.5, 4.5] (where M3-train-004 ended) then [1.3, 5.3]. Every level is inside the gap between the
+  held-out eval masses (0.75–1.25 and 5.5–6.5 kg); `cfg/curriculum.py` and `cfg/events.py` assert this.
+  M3-train-004's light-box levels are recorded in the yaml comment, for a run that starts from scratch.
+- **Logged:** `Curriculum/robustness/{level, level_idx, active, success_ema, rate_lo, rate_hi, rate_mean, iters, advances_perf, advances_fallback}`.
+
+### Checks
+- `python -m boxcarry.scripts.checks.check_robustness [num_envs]` covers the play cfg (r = 1, clean
+  `box_pose_b`, original ranges and delay), mass bounds, and episode length vs the slowest playback
+  (10.54 s < 12 s). At L = 0 it checks r = 1, no extra RNG draws, identical obs/velocities, and the
+  clock = min(t+1, T−1). It also checks the rate range, frame = round(t0 + k·r) for 120 steps at
+  r = 0.8/1.0/1.25, the 7 velocity terms scaled by r, reset velocities, offset ranges and the noise
+  std at L = 1 and 0.5. For the curriculum it covers the mass gate, dwell, performance and fallback
+  advances, and the logged keys; it ends with a rollout at L = 1.
+- `python -m boxcarry.scripts.checks.replay_rate [--rates ...] [--policy model.pt]`: replays the
+  reference at fixed rates on the training clips. The robot is either written onto the reference
+  every step, or driven by a checkpoint. Numbers are in `experiment_log.md` (M3-train-005).
+
+
+## Live reward editing (`boxcarry/tasks/live_rewards.py`)
+
+**What:** change reward weights while training runs, without restarting.
+
+**How:** launch with `train.sh --live-rewards`. Training writes every reward weight to
+`logs/live_rewards/<run-id>.yaml`. Edit a number and save. Every 10 s training checks the file; if it
+changed and is valid (known term names, finite numbers), the new weights are used from the next step.
+- Applied changes: `<run-id>.yaml.log` (iteration, time, old -> new) and wandb `Curriculum/live_rewards/w_<term>`.
+- Rejected edits (typo in a name, not a number): `<run-id>.yaml.error`; weights stay unchanged.
+
+**Why this works:** mjlab's reward manager reads each term's weight every step, so changing the
+number in memory is enough. The module is a curriculum term, the hook mjlab already calls during training.
+
+**Limits:** only terms that exist at launch can be changed (add new ones at weight 0 if you might want
+them). Not saved in checkpoints: on a resume, copy changes into boxcarry.yaml. Big jumps make the
+critic's value estimates stale for a while; change in small steps.
+
+**Also new:** `start_level` for the mass and robustness curricula, so a resume can start at the level
+the previous run reached instead of 0.

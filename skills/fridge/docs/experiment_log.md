@@ -207,3 +207,34 @@ Two of three failing clips are subject s110.
 Run 3 held-out sweep: noise 1/2/5/10 cm -> 0.730/0.720/0.662/0.552; delay 20/60/100/200 ms -> 0.672/0.656/0.484/0.272;
 freeze 0/500, zero 0/500 (policy depends on the object observations; not replaying);
 seal 1.4-1.6 -> 0.630, damping 2.5-3.5 -> 0.722, both -> 0.644.
+
+## 2026-12-16 — S1 student pipeline built, not trained
+
+Depth student distilled from M2-train-003/model_47997.pt with DAgger. Code + checks only; no
+training run, no student result. Details: walkthrough_detailed.md "S1"; speed: student_benchmark.md.
+
+- Student obs: proprio + clip-only reference (171) + head depth 2×36×64 (camera backend, 0.05–3 m).
+  No handle pose, door angle, contact forces, or fridge-placed reference terms; reference anchor
+  orientation is re-anchored to the robot's start pose (`motion_anchor_ori_odom`), handle reference
+  at nominal height.
+- DAgger: beta 1 → 0 over 500 iterations, MSE to the clean teacher's mean action, 24 steps/iter,
+  2 epochs × 4 minibatches, Adam 5e-4. Same env/DR/mid-task starts as the teacher's train task.
+- Checks: no privileged terms; placement-invariance (student spread 5.4e-07 vs teacher anchor 0.180);
+  teacher loader = runner policy (diff 0.0); DAgger smoke 3 iters + resume 2 iters at 64 envs (run dirs
+  deleted); eval smoke 32 envs nominal + depth-zero with `--start-dist train`.
+- Benchmark under a concurrent box-carry job (depressed): 256 envs camera 3609, raycast 3330, no depth
+  4184 env steps/s.
+- Next: Sid launches S1-train-001 (command in walkthrough.md). Evaluate with `--start-dist train`, nominal
+  and `zero`, since the nominal held-out eval has no placement offset.
+
+### S1 critic review and fixes (2026-12-16)
+Critic: nothing blocking (leakage, DAgger alignment, depth, harness default paths traced/run).
+Fixed before any run:
+- DAgger mixing is per episode (teacher drives a whole episode with prob beta, resampled at reset),
+  not per step: avoids 20 ms teacher/student switching. Residual: in teacher-driven episodes the
+  student's last-action input is the teacher's action (E-dependent); fades with beta. Judge the
+  student only after beta = 0 (iteration 500).
+- Resume and eval assert the checkpoint's depth/reference cfg equals the live student.yaml, and resume
+  asserts the same teacher checkpoint.
+Noted, not changed: odometry term is noise-free in sim; fp16 depth storage for learning.
+Re-smoke after fixes: 4 iterations at 32 envs, resume 1, eval adapter 32 envs: all ran.

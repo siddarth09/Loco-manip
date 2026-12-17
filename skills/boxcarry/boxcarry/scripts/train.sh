@@ -3,7 +3,7 @@
 #
 #   boxcarry/scripts/train.sh --run-id <id> [--task Boxcarry-G1-Teacher] [--num-envs N]
 #       [--seed 42] [--max-iters 30000] [--wandb] [--video [--video-every-iters 5000]]
-#       [--resume <run_dir>/model_N.pt]
+#       [--resume <run_dir>/model_N.pt] [--live-rewards]
 #       [-- <extra mjlab train args>]
 #
 # --resume: warm start (weights, optimizer, iteration counter) from a checkpoint under
@@ -15,13 +15,16 @@
 # VideoRecorder.step_count (starts at 0 per process, not restored on resume), so interval =
 # iters * num_steps_per_env, read from the task's agent cfg.
 #
+# --live-rewards: reward weights editable while training in logs/live_rewards/<run-id>.yaml
+# (tasks/live_rewards.py; changes logged to <file>.log, rejected edits to <file>.error).
+#
 # num_envs default: boxcarry/tasks/config/boxcarry.yaml (set from docs/vram_benchmark.md).
 # Logs: logs/rsl_rl/boxcarry_g1_teacher/<stamp>_<run-id>/ (params/*.yaml, model_*.pt, tfevents).
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 SRC="$PLUTO_PARENT"
 
-TASK=Boxcarry-G1-Teacher; ENVS=""; SEED=42; RUN=""; ITERS=""; LOGGER=tensorboard; VIDEO=(); RESUME=""; VIDEO_ON=0; VIDEO_ITERS=5000; VIDEO_ITERS_SET=0
+TASK=Boxcarry-G1-Teacher; ENVS=""; SEED=42; RUN=""; ITERS=""; LOGGER=tensorboard; VIDEO=(); RESUME=""; VIDEO_ON=0; VIDEO_ITERS=5000; VIDEO_ITERS_SET=0; LIVE=0
 EXP_DIR="$REPO/logs/rsl_rl/boxcarry_g1_teacher"
 EXTRA=()
 while [[ $# -gt 0 ]]; do
@@ -35,6 +38,7 @@ while [[ $# -gt 0 ]]; do
     --video) VIDEO_ON=1; shift;;
     --video-every-iters) VIDEO_ITERS=$2; VIDEO_ITERS_SET=1; shift 2;;
     --resume) RESUME=$2; shift 2;;
+    --live-rewards) LIVE=1; shift;;
     --) shift; EXTRA=("$@"); break;;
     *) echo "unknown arg $1"; exit 2;;
   esac
@@ -69,6 +73,11 @@ if [[ -n "$RESUME" ]]; then
 fi
 
 echo "task $TASK | run $RUN | seed $SEED | envs ${ENVS:-yaml default} | iters ${ITERS:-cfg default} | logger $LOGGER | resume ${RESUME:-none}"
+LIVE_ENV=()
+if [[ "$LIVE" == 1 ]]; then
+  LIVE_ENV=(S2_LIVE_REWARDS="$REPO/logs/live_rewards/$RUN.yaml")
+  echo "live rewards: $REPO/logs/live_rewards/$RUN.yaml"
+fi
 cd "$REPO"
-exec env -u PYTHONPATH PYTHONPATH="$REPO:$SRC" MUJOCO_GL=egl \
+exec env -u PYTHONPATH "${LIVE_ENV[@]}" PYTHONPATH="$REPO:$SRC" MUJOCO_GL=egl \
   "$PY" -m boxcarry.scripts.train "${ARGS[@]}" "${VIDEO[@]}" "${EXTRA[@]}"

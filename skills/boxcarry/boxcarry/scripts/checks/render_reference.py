@@ -1,10 +1,12 @@
-"""Kinematic replay of a converted clip (robot + box) to mp4, MuJoCo CPU, offscreen.
+"""Kinematic replay of a converted clip (robot + box) to mp4, offscreen CPU.
 
-No physics: qpos is set from the reference each frame. The box is drawn at the reference box
-pose with this project's box geometry, so hand/box overlap in the video is the hand-model
-mismatch documented in docs/data_report.md, not a rendering error.
+No physics: qpos is set from the reference each frame. The box is drawn at the
+reference box pose with this project's box geometry, so hand/box overlap in the
+video is the hand-model mismatch documented in docs/data_report.md, not a
+rendering error.
 
-    python -m boxcarry.scripts.checks.render_reference [clip ...] [--out logs/videos]
+    python -m boxcarry.scripts.checks.render_reference [clip ...]
+        [--out logs/videos]
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from boxcarry.tasks.robot import REPO
 
 
 def render(clip: str, out_dir: Path, w: int = 640, h: int = 480) -> Path:
+    """Renders clip to out_dir/reference_<clip>.mp4 and returns the path."""
     m = diplo.replay_model()
     d = mujoco.MjData(m)
     z = np.load(diplo.path("motions_out") / f"{clip}.npz")

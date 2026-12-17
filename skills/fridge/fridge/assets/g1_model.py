@@ -1,4 +1,4 @@
-"""Path to mjlab's G1 MJCF: installed mjlab package, else the pinned clone in external/."""
+"""Path to mjlab's G1 MJCF: installed mjlab, else the clone in external/."""
 
 from __future__ import annotations
 
@@ -10,10 +10,18 @@ _REPO = Path(__file__).resolve().parents[2]
 
 
 def g1_xml() -> Path:
+    """Returns the g1.xml path.
+
+    Raises:
+        FileNotFoundError: If neither mjlab location has it.
+    """
     spec = importlib.util.find_spec("mjlab")
-    candidates = [Path(spec.origin).parent / _REL] if spec and spec.origin else []
+    candidates = []
+    if spec and spec.origin:
+        candidates.append(Path(spec.origin).parent / _REL)
     candidates.append(_REPO / "external/mjlab/src/mjlab" / _REL)
     for p in candidates:
         if p.is_file():
             return p
-    raise FileNotFoundError("mjlab G1 xml not found; run `pixi run setup` (clones mjlab into external/)")
+    raise FileNotFoundError("mjlab G1 xml not found; run `pixi run setup` "
+                            "(clones mjlab into external/)")

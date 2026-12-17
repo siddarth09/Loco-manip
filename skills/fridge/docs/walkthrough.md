@@ -155,3 +155,48 @@ adds it.
 |---|---|
 | `fridge/scripts/play.sh <ckpt> --viewer viser --depth-cam` | browser viewer with the live depth feed |
 | `fridge/scripts/play.sh <ckpt> --video --steps 1000 --depth-cam` | `head_depth.mp4` (depth on top, colour below; near = bright, beyond 3 m = black) |
+
+## The student: seeing the fridge instead of being told (S1, built 2026-12-16, not trained)
+
+The teacher policy cheats: every step the simulator tells it exactly where the handle is and how
+far the door is open. A real robot doesn't get that. The **student** is a second policy that has to
+do the same job from what the robot could actually sense: its own joints and IMU, the motion it is
+supposed to copy, and the **head depth camera**.
+
+How it learns (**DAgger**): the student drives the robot, and at every step the teacher (who still
+gets the cheat information) says what it would have done. The student is trained to copy that.
+Early on the teacher drives most of the time (`beta` = how often the teacher's action is used,
+1.0 → 0 over the first 500 iterations), so the student first sees good behaviour, then has to cope
+with its own mistakes, which is where copying alone usually breaks.
+
+What the student gets, and why:
+
+| Input | Student | Why |
+|---|---|---|
+| joints, IMU, gravity, last action | yes | the robot has these |
+| the motion to copy (joint targets, phase, which hand) | yes | it comes from the clip, not from the fridge |
+| "where the motion's torso should be facing" | yes, but **measured from where the robot started** | the teacher's version is placed using the true fridge position, which would leak it |
+| "where the handle is in the motion" | yes, at the standard handle height | from the clip; the randomised ±1 cm handle height is hidden |
+| handle position, door angle, contact forces | **no** | that is the cheat information |
+| head depth, 64×36 pixels, last 2 frames | yes | the only way left to find the fridge |
+
+The fridge is moved by up to ±5 cm and ±6° every training episode, so the depth image is the only
+thing that tells the student where it actually is.
+
+**What the camera sees** (eyeballed on dumped frames): mostly the floor, the robot's own hands and
+legs, and the fridge on one side. The camera is tilted 48° down like the real G1's, so the handle
+sits near the edge of the picture before the hand gets close. That may make the student's job hard.
+
+Checks done: no cheat inputs in the student's list; a test where only the fridge position changes
+shows the student's numbers stay identical while the teacher's and the depth image change; a
+3-iteration training run and a 32-episode eval ran end to end (scores meaningless at 3 iterations,
+not reported). Speed numbers: [student_benchmark.md](student_benchmark.md).
+
+```bash
+cd skills/fridge
+PYTHON=/home/sid/bheema_rl_env/bin/python fridge/scripts/train_student.sh --run-id S1-train-001 \
+  --num-envs 2048 --max-iters 3000 --wandb
+# eval (from the s2 root); --start-dist train turns the fridge offsets on, which is what tests the depth
+PYTHON=/home/sid/bheema_rl_env/bin/python evals/run.sh fridge_student --ckpt <student model_N.pt> --start-dist train
+PYTHON=/home/sid/bheema_rl_env/bin/python evals/run.sh fridge_student --ckpt <student model_N.pt> --start-dist train --condition zero
+```

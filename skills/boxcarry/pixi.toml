@@ -49,8 +49,9 @@ PYTHONPATH = ""
 setup = { cmd = "bash boxcarry/scripts/setup_external.sh", description = "Fetch mjlab (pinned) and PLUTO into external/" }
 data = { cmd = "hf download Atarilab/diplo-dataset --repo-type dataset --local-dir boxcarry/data/diplo && PYTHONPATH=.:external python -m boxcarry.data.build_dataset", description = "Download and convert DiPLO (gated: accept its terms on Hugging Face first)", depends-on = ["setup"] }
 check = { cmd = "PYTHONPATH=.:external python -m boxcarry.scripts.checks.check_robot && PYTHONPATH=.:external python -m boxcarry.scripts.checks.check_dr_scope", description = "Robot and domain-randomization checks", depends-on = ["setup"] }
-train = { cmd = "boxcarry/scripts/train.sh", description = "pixi run train --run-id <id> [options]", depends-on = ["setup"] }
+train = { cmd = "boxcarry/scripts/train.sh", description = "pixi run train --run-id <id> [--resume model_N.pt] [--live-rewards] [options]", depends-on = ["setup"] }
 play = { cmd = "boxcarry/scripts/play.sh", description = "pixi run play <model_N.pt> [options]", depends-on = ["setup"] }
 eval = { cmd = "../../evals/run.sh boxcarry", description = "pixi run eval --ckpt <model_N.pt> [--condition C] [--task T]", depends-on = ["setup"] }
 sweep = { cmd = "../../evals/sweep.sh boxcarry", description = "pixi run sweep <model_N.pt>: nominal, noise, delay, ablations, held-out mass", depends-on = ["setup"] }
+export = { cmd = "PYTHONPATH=.:external python -m boxcarry.scripts.export_policy", description = "pixi run export <model_N.pt> <out_dir>: ONNX + actor weights + io layout", depends-on = ["setup"] }
 tensorboard = { cmd = "tensorboard --logdir logs/rsl_rl/boxcarry_g1_teacher", description = "TensorBoard" }
