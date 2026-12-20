@@ -1,0 +1,315 @@
+{
+  "skill": "fridge_student",
+  "task": "Fridge-G1-Student-Eval",
+  "ckpt": "student/logs/rsl_rl/fridge_g1_student/2026-12-17_03-47-51_S1-train-002/model_2999.pt",
+  "ckpt_id": "S1-train-002-model_2999",
+  "condition": "zero",
+  "corruption": {},
+  "physics": {},
+  "options": {
+    "start_dist": "nominal",
+    "depth_ablation": "zero"
+  },
+  "num_envs": 500,
+  "seed": 20261213,
+  "step_dt": 0.02,
+  "step_cap": 326,
+  "steps_run": 249,
+  "wall_s": 10.8556227684021,
+  "git_rev": "53c64ec",
+  "events": {},
+  "checks": {
+    "n_records": 500,
+    "one_record_per_env": true,
+    "all_start_precontact": true,
+    "one_label_per_failure": true,
+    "episodes_hit_step_cap": 0,
+    "episodes_ended_total": 1676
+  },
+  "success": {
+    "k": 0,
+    "n": 500,
+    "rate": 0.0,
+    "ci95": [
+      4.336808689942018e-19,
+      0.007624340461552241
+    ]
+  },
+  "fail_phase": {
+    "approach": {
+      "k": 455,
+      "n": 500,
+      "rate": 0.91,
+      "ci95": [
+        0.8816905887106666,
+        0.9320574521108606
+      ]
+    },
+    "hook": {
+      "k": 45,
+      "n": 500,
+      "rate": 0.09,
+      "ci95": [
+        0.0679425478891394,
+        0.11830941128933344
+      ]
+    },
+    "pull": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "after_open": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    }
+  },
+  "term": {
+    "ee_body_pos": 400,
+    "fall_orientation": 47,
+    "anchor_pos": 43,
+    "fall_height": 10
+  },
+  "per_clip": {
+    "s104_2970": {
+      "k": 0,
+      "n": 46,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.07707356308558039
+      ]
+    },
+    "s108_573": {
+      "k": 0,
+      "n": 43,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    "s110_3720": {
+      "k": 0,
+      "n": 46,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.07707356308558039
+      ]
+    },
+    "s110_5601": {
+      "k": 0,
+      "n": 45,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.07865159873288836
+      ]
+    },
+    "s158_3240": {
+      "k": 0,
+      "n": 55,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.06528490111708637
+      ]
+    },
+    "s160_3240": {
+      "k": 0,
+      "n": 43,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    "s163_3810": {
+      "k": 0,
+      "n": 43,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    "s55_4230": {
+      "k": 0,
+      "n": 54,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0664135880908964
+      ]
+    },
+    "s57_3030": {
+      "k": 0,
+      "n": 45,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.07865159873288836
+      ]
+    },
+    "s57_690": {
+      "k": 0,
+      "n": 43,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08200980322579117
+      ]
+    },
+    "s59_2970": {
+      "k": 0,
+      "n": 37,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.09405782583720251
+      ]
+    }
+  },
+  "after_open_cause": {
+    "fall": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "tracking": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "end_condition": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "other": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    }
+  },
+  "after_open_cause_within_after_open": {
+    "fall": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "tracking": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "end_condition": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    },
+    "other": {
+      "k": 0,
+      "n": 0,
+      "rate": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ]
+    }
+  },
+  "after_open_tracking_by_term": {},
+  "after_open_end_condition_failed": {
+    "upright": 0,
+    "retreat": 0,
+    "door": 0
+  },
+  "after_open_tracking_upright_at_cutoff": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci95": [
+      NaN,
+      NaN
+    ]
+  },
+  "pull_detail": {
+    "seal_intact": 0,
+    "fell": 0,
+    "tracking": 0,
+    "reached_end": 0
+  },
+  "skill_category": {
+    "a_fell_before_contact": 455,
+    "f_fell_during_pull": 45
+  },
+  "opened": {
+    "k": 0,
+    "n": 500,
+    "rate": 0.0,
+    "ci95": [
+      4.336808689942018e-19,
+      0.007624340461552241
+    ]
+  },
+  "train_seal_tau_scale": [
+    0.6,
+    1.35
+  ],
+  "train_hinge_damping_scale": [
+    0.5,
+    2.4
+  ],
+  "seal_tau_scale": {
+    "min": 1.0,
+    "max": 1.0
+  },
+  "hinge_damping_scale": {
+    "min": 1.0,
+    "max": 1.0
+  },
+  "metrics_mean": {
+    "door_max_deg": 0.0,
+    "door_final_deg": -0.022010159585624932,
+    "time_to_open_s": NaN,
+    "episode_s": 1.40112
+  }
+}

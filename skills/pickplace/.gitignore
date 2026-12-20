@@ -1,9 +1,0 @@
-data/
-pickplace/data/motions/
-logs/
-wandb/
-*.pt
-*.onnx
-.venv*/
-__pycache__/
-CLAUDE.md

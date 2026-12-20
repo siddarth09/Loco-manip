@@ -1,0 +1,669 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\run}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{s2: A Whole-Body Reinforcement-Learning Skill Library for a Simulated Unitree G1 Humanoid, with Teacher--Student Depth Distillation}
+
+\author{\IEEEauthorblockN{Siddarth Dayasagar}
+\IEEEauthorblockA{Northeastern University}}
+
+\maketitle
+
+\begin{abstract}
+We describe s2, a library of whole-body reinforcement-learning (RL) skills for a simulated 29-DoF
+Unitree G1 humanoid with rubber hands (System~1), intended to be chained later by a language-model
+task planner (System~2), which has not been built. Each skill is a PPO policy trained in mjlab
+(MuJoCo Warp) to track human motion capture retargeted to the G1 together with the state of the
+manipulated object. Two skills are trained and evaluated: fridge-door opening (ParaHome references)
+and bear-hug box carry (DiPLO references). Every evaluation uses 500 episodes, pre-contact starts,
+held-out people, Wilson 95\% intervals and a failure breakdown by phase. The released fridge teacher
+succeeds on 366/500 = 0.732 [0.692, 0.769] held-out episodes, which is 8 of 11 held-out clips. The
+box-carry success requires the box to be put down at the clip end. The current box-carry teacher
+(run~7b) succeeds on 433/500 = 0.866 [0.833, 0.893] training-clip episodes but only 18/500 = 0.036
+[0.023, 0.056] on the held-out subject; an earlier teacher (run~6) carried the box in 81/500 = 0.162
+[0.132, 0.197] held-out episodes but never put it down (0/500 placed on training clips). Three of the first four box-carry runs failed; lifting became
+learnable only after 30\% of episodes were started mid-carry. Zeroing or freezing the object
+observation drops both teachers to 0/500 on held-out people (at most 27/500 on training clips), so the
+policies use the object state. We then distilled both
+privileged teachers into one student that sees only head depth and proprioception. At 20k
+iterations it reaches 222/500 = 0.444 [0.401, 0.488] on held-out fridge episodes and 53/500 = 0.106
+[0.082, 0.136] on held-out box carry, and training success then plateaued. All results are from one
+training seed, in simulation, without hardware validation.
+\end{abstract}
+
+\section{Introduction}
+
+A household humanoid has to carry objects with its whole body and work articulated furniture, and
+it has to chain such skills to follow an instruction. s2 splits this into a library of learned
+whole-body skills (System~1) and a planned language-model planner that would call skills as tools
+and replan on failure (System~2). This report documents System~1 as built: the robot model, two
+trained skills, the shared evaluation harness, and a first attempt to distill the skills into a
+policy that does not read privileged simulator state. \textbf{System~2 is not built}, and there are no
+planner results.
+
+Contributions, all in simulation:
+\begin{itemize}
+\item Two whole-body motion-tracking skills on one G1 embodiment: fridge-door opening with a
+hooked rubber hand, and bear-hug box carry using hands, forearms and torso.
+\item A record of what failed. In box carry, a centre-height lift check paid for tipping the box,
+and a squeeze reward paid for squeezing the box without lifting it. A not-lifted penalty became a
+constant cost. Mid-task (reference-state) starts were what made lifting learnable.
+\item A shared evaluation harness: 500 episodes per condition, Wilson 95\% intervals~\cite{wilson1927},
+pre-contact starts verified per episode, held-out people, one phase label per failure,
+object-observation freeze/zero ablations, perception noise and latency sweeps, and held-out
+physics.
+\item A two-teacher, one-student depth distillation (DAgger-style~\cite{ross2011dagger}), with its
+plateau reported.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Motion tracking for humanoids.} Both skills build on BeyondMimic-style
+tracking~\cite{liao2025beyondmimic}, which rewards a policy for following retargeted reference
+motion. Our tracking reward terms and terminations come from mjlab's tracking task~\cite{mjlab}.
+Starting episodes from reference states mid-motion follows DeepMimic~\cite{peng2018deepmimic}.
+We apply it to the contact phase of the task.
+
+\textbf{Human--object reference data.} Box-carry references come from DiPLO~\cite{diplo}: G1
+bear-hug pick-and-place clips that OmniRetarget~\cite{omniretarget} retargeted from human
+demonstrations and that DiPLO re-solved with sampling-based trajectory optimization. Fridge
+references come from ParaHome~\cite{kim2025parahome}, which records full-body motion and object
+articulation. We retarget it ourselves with an IK solver built on mink~\cite{mink}.
+
+\textbf{Learning setup.} We train with PPO~\cite{schulman2017ppo} (RSL-RL~\cite{rslrl}) and an
+asymmetric actor--critic~\cite{pinto2018asymmetric}: contact forces and other privileged terms go
+to the critic only. Domain randomization~\cite{tobin2017domain} covers actuator, contact and object
+parameters. The simulator is MuJoCo~\cite{todorov2012mujoco} through MuJoCo Warp in mjlab.
+
+\textbf{Teacher--student distillation.} Distilling a privileged-state teacher into a student that
+uses onboard sensing is common practice in legged locomotion~\cite{lee2020learning}. Our student
+training uses DAgger~\cite{ross2011dagger}. The recurrent student with an auxiliary
+privileged-state head (S2M-train-003) takes its ideas from Forget-Me-Not~\cite{forgetmenot}.
+
+\section{System Overview}
+
+\subsection{Robot model and simulator}
+All skills use one embodiment: a 29-DoF G1 (\texttt{g1\_29dof\_rev\_1\_0}) with rubber hands
+(no fingers, no gripper). The policy outputs 29 joint-position targets at 50~Hz, which PD actuators
+track at a physics rate of 200~Hz. Actuator parameters come from earlier system identification of
+a real G1 (the PLUTO project). \emph{The actuator model is hardware-identified for the legs only;
+arms use identified gain scales; waist and hands are nominal.} All 14 arm joints were measured
+with chirp tests; 13 pass the credibility gate and use their identified gain (0.86--1.06), and
+\texttt{left\_wrist\_roll} stays nominal with a widened randomization range (0.60--1.05). Training uses mjlab 1.3, RSL-RL 5.2
+and MuJoCo Warp 3.8 on one RTX~5060 laptop GPU (8~GB).
+
+\subsection{System 1 and System 2}
+In the planned architecture, an LLM planner sees a structured description of the scene, calls one
+skill at a time as a tool, and receives a success/failure result with an end-state summary.
+Each skill must satisfy a contract before it can be registered: a parameter schema,
+preconditions, a start distribution, success and failure detectors, a timeout, an end-state
+summary and a 500-episode evaluation. Neither the runtime nor the planner exists yet. The two
+trained skills replay one reference clip per episode. They are not goal-conditioned, they have
+no runtime success/failure signal, and they have not been checked to start and end in the shared
+neutral stance that skill chaining requires. Table~\ref{tab:status} gives the status of each
+component.
+
+\begin{table}[t]
+\centering
+\caption{Status of s2 components (as of this report).}
+\label{tab:status}
+\begin{tabular}{p{0.34\linewidth}p{0.56\linewidth}}
+\toprule
+Component & Status \\
+\midrule
+Box carry (DiPLO) & Trained (6 runs); evaluated \\
+Fridge-door opening (ParaHome) & Trained (3 runs); evaluated \\
+Pick and place & Data audit only \\
+Walk / room door & Not built \\
+Depth students & 4 runs evaluated; S2M-train-003 training, no results \\
+Skill runtime, System~2 planner & Not built \\
+Hardware & None \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method: Bear-Hug Box Carry}
+
+\subsection{Data}
+DiPLO provides 29 \texttt{largebox} clips from 5 subjects at 50~Hz, with 8 D4 symmetry variants
+per clip (232 motion directories). For each motion we use the lowest-cost physically simulated
+(SBTO) solve. A filter dropped 104 of 232 directories: non-hand box penetration 48, robot--floor
+penetration 40, joint-limit violation 16, box--floor penetration 16. The split is by subject.
+Subject sub7 is held out with all of its augmentations (16 directories from 2 original clips).
+Training uses 112 directories, of which the 64 (8 original clips) that have a pre-grasp window
+are sampled. The box is a primitive with half extents
+[0.168, 0.168, 0.17]~m and a nominal mass of 3.0~kg. DiPLO gives no mass.
+
+The forced-reference replay test failed. With the robot written onto the reference at every
+frame, the box was not held at any playback rate tested: at rate 1.0 and 512 environments, 311
+episodes ended by \texttt{box\_lost}, 77 by \texttt{box\_dropped} and 124 at the clip end. The
+docs attribute this most likely to a mismatch between DiPLO's hand collision shapes and this G1
+model's. The policy therefore cannot succeed by replaying the reference; it has to learn to hold
+the box itself.
+
+\subsection{Observations and actions}
+The actor gets 175 inputs: reference joint positions and velocities (58), reference torso
+orientation (6), base angular velocity (3), joint positions (29), joint velocities (29), previous
+action (29), projected gravity (3), reference box pose (9), and the exact simulator box pose in
+the body frame (9, privileged). The critic gets 340 inputs, including contact forces on 9 links.
+Those forces were moved out of the actor in run~3 because the real G1 has no arm or torso force
+sensing. Both networks are ELU MLPs with hidden layers [1024, 512, 256, 128]. PPO settings: 5
+epochs, 4 mini-batches, adaptive learning rate, $\gamma=0.99$, $\lambda=0.95$, entropy
+coefficient 0.005, 4096 environments.
+
+\subsection{Rewards}
+Table~\ref{tab:box_rewards} lists the reward weights in the current task configuration. Each
+tracking term has the form $\exp(-e^2/\sigma^2)$. A box is \emph{off the floor} when its lowest
+corner is more than 0.10~m up. We use the lowest corner because a box tipped onto a corner raises
+its centre by 0.1221~m, more than the 0.10~m centre-height threshold, without leaving the floor.
+\texttt{grip} and \texttt{squeeze} pay only for opposing horizontal compression along the pelvis
+lateral axis. An earlier version summed force magnitudes and paid for pressing down on top of the
+box.
+
+\begin{table}[t]
+\centering
+\caption{Box-carry reward weights (\texttt{boxcarry.yaml}, current).}
+\label{tab:box_rewards}
+\begin{tabular}{lr|lr}
+\toprule
+Term & Weight & Term & Weight \\
+\midrule
+root pos ($\sigma$ 0.3) & 1.0 & box\_not\_lifted & $-3.0$ \\
+root ori ($\sigma$ 0.4) & 0.5 & box\_target\_dist ($\sigma$ 0.3) & 1.0 \\
+body pos ($\sigma$ 0.3) & 1.0 & grip & 1.0 \\
+body ori ($\sigma$ 0.4) & 1.0 & squeeze & 0.3 \\
+body lin vel ($\sigma$ 1.0) & 1.0 & multi\_link\_contact & 0.5 \\
+body ang vel ($\sigma$ 3.14) & 1.0 & success\_bonus (once) & 20.0 \\
+action\_rate\_l2 & $-0.3$ & base\_stability & $-0.05$ \\
+joint\_acc\_l2 & $-1\mathrm{e}{-6}$ & energy & $-2\mathrm{e}{-4}$ \\
+joint\_limit & $-10$ & fall & $-10$ \\
+self\_collisions & $-10$ & box\_height, box\_height\_progress & 0 (logged) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{box\_not\_lifted} applies only while the reference box is lifted. It equals
+$-\mathrm{clip}((z_\text{low,ref}-z_\text{low})/z_\text{low,ref},0,1)$ times its weight.
+\texttt{success\_bonus} fires once per episode, when the box has been lifted and held within
+0.15~m of the reference box for 1~s. Runs~5b and~6 used \texttt{action\_rate\_l2} $-0.3$ and
+\texttt{joint\_acc\_l2}; earlier runs used $-0.1$ and no joint-acceleration term. During run~6, the
+root- and body-position tracking weights were raised from 1.0 to 1.5 while training was running.
+This live edit left body and joint tracking error unchanged (Section~\ref{sec:box_runs}).
+
+\subsection{Episode starts and curricula}
+At pre-grasp resets the box is shifted $\pm0.10$~m in $x$/$y$, rotated $\pm15^\circ$ in yaw, and
+moved 0--0.15~m away from the robot. The whole reference moves with the box, so the policy has to
+look at the box rather than replay a fixed motion. Of all starts, 70\% are \emph{pre-grasp}: a
+frame before the reference first touches the box. The other 30\% (\texttt{carry\_start\_prob}
+0.3, introduced in run~4) are \emph{mid-carry}: robot and box are placed at the reference state
+inside the carry window. Success metrics during training count pre-grasp starts only.
+
+A box-mass curriculum advances when, averaged over pre-grasp episodes, the box leaves the floor in
+at least 25\% of them. Run~4 went through four levels, from 0.4--0.6~kg up to 1.5--4.5~kg. From
+run~5 on, the levels are [1.5, 4.5] and [1.3, 5.3]~kg, both inside the gap between the held-out
+evaluation masses. A robustness level $L\in\{0,0.25,0.5,0.75,1\}$ advances when the success EMA
+reaches 0.40, or after 2000 iterations regardless. At $L=1$ the motion playback rate is
+$r\sim U(0.5,1.25)$, the box offsets widen to $\pm0.15$~m, $\pm25^\circ$ and 0--0.25~m away, and the
+actor's box pose gets Gaussian noise ($\sigma$ 0.02~m position, 0.035 per 6D-rotation element).
+Run~6 adds a per-episode box-pose delay $U\{0..5\}$ control steps (0--100~ms).
+
+\subsection{Domain randomization and terminations}
+Table~\ref{tab:box_dr} lists the randomized parameters. Episodes end on pelvis height below
+0.35~m, pelvis tilt more than 1.0~rad from the reference, mjlab tracking-deviation limits, the box
+more than 0.75~m from the reference box (\texttt{box\_lost}), a dropped box (lifted earlier, then
+more than 0.20~m below the reference), or the end of the clip.
+
+\begin{table}[t]
+\centering
+\caption{Box-carry domain randomization (README and \texttt{boxcarry.yaml}).}
+\label{tab:box_dr}
+\begin{tabular}{ll}
+\toprule
+Parameter & Range \\
+\midrule
+Leg PD gains & $\times$0.95--1.05 \\
+Waist PD gains & $\times$0.75--1.25 \\
+Arm PD gains & per joint, $\times$0.60--1.19 overall \\
+Joint armature & $\times$0.5--3.0 \\
+Joint friction loss & 0.1--2.5 Nm \\
+Hip damping & $\times$0.7--1.3 \\
+Actuator delay & 0--4 physics steps (run 4); 0--6 (run 5 on) \\
+Foot friction & 0.3--1.2 \\
+Arm/torso/hand, box friction & 0.4--1.0 \\
+Box mass & curriculum, final 1.3--5.3 kg \\
+Pushes & every 1--3 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training history}
+\label{sec:box_runs}
+Each run warm-starts from the previous run's checkpoint. Table~\ref{tab:box_runs} summarizes
+them. The numbers for run~4 are training-time metrics, with domain randomization on, on training
+clips. They are not evaluation results.
+
+\begin{table*}[t]
+\centering
+\caption{Box-carry training runs. Runs 1--3 and the first launch of run 2 are negative results.}
+\label{tab:box_runs}
+\begin{tabular}{p{0.07\linewidth}p{0.11\linewidth}p{0.34\linewidth}p{0.40\linewidth}}
+\toprule
+Run & Iterations & Change & Outcome \\
+\midrule
+1 & 0--17,946 & Tracking + box rewards, pre-grasp starts, grip reward & No lift. Rollout of the 17,500 checkpoint: the box was tipped (tilt $>$0.3 rad in 0.9747 of \texttt{box\_lost} events), not lifted \\
+2 & 17,500--22,499 & Squeeze reward, box-height reward, mass curriculum & NO-GO: mean \texttt{box\_off\_floor} over the last 100 iterations $7.1\times10^{-6}$ against a pre-registered $\geq$0.05. The policy squeezed the box on the floor \\
+3 & 22,499--$\sim$26,700 & Not-lifted penalty; contact forces moved to critic & No lift; penalty paid as a constant ($-0.375\rightarrow-0.401$). Run after the NO-GO; the fallback scope was declined \\
+4 & 26,500--43,499 & 30\% mid-carry starts; single not-lifted penalty ($-3$) & GO. Last 100 iterations, pre-grasp: off-floor 0.374, success 0.520, $\geq$2 non-hand links while lifted 0.339 \\
+5 / 5b & 43,499--53,227 / 53,000--59,499 & Robustness level $L$ (rate 0.5--1.25$\times$, wider offsets, box-pose noise); 5b: smoothness penalties & Evaluated (Table~\ref{tab:box_eval}) \\
+6 & 59,499--65,553 & Per-episode box-pose delay 0--100 ms & Evaluated; teacher for the student. Never puts the box down \\
+7 & 43,499--44,297 & From run~4: reference-gated grip and contact rewards, put-down reward, failure-weighted clip sampling & Flat for $\sim$800 iterations; stopped \\
+7b & 43,499--55,413 & Run~7 plus 20\% pre-lift starts, 0.7$\times$ playback on the three hard clips & Evaluated; current teacher (it.\ 55,000) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The first launch of run~2 was aborted at about iteration 17,716 after a critic review found that
+the squeeze reward could be farmed. Nothing from that launch was used. During run~6, a live edit
+raised the tracking weights to 1.5. Body-position error went from 0.056 before the edit to 0.055
+afterwards, and joint error from 1.177 to 1.185, so neither improved. The docs attribute the
+gait-tracking regression that started at run~5 most likely to the whole-clip speed warp.
+
+\section{Method: Fridge-Door Opening}
+
+\subsection{Data and retargeting}
+ParaHome contains 162 ``open refrigerator'' segments. Of these, 59 are usable: lower door,
+one-hand pull, 28 right-hand and 31 left-hand. We retarget ParaHome's joint positions to the G1
+with our own IK, solved in the fridge frame. It includes a per-clip base-placement search, so the
+robot stands clear of the door's swing, and a per-frame joint-step cap of 0.15~rad. It took seven
+retargeting passes to pass the replay gate. Clips end at release plus 0.1~s, and the policy has to
+learn the retreat itself. Three participants (p11, p21, p29; 11 clips), fixed by a rule before
+training, are held out. Training uses 43 clips from 26 participants.
+
+\subsection{Fridge model and replay test}
+The fridge is our own MJCF. The door sits on a revolute hinge with damping. The magnetic seal is
+modelled as a breakaway torque near closed; the measured breakaway is 40.7~N at the handle. The
+pull handle is \textbf{widened}: the gap behind the bar is at least 8~cm so the hand capsule can hook
+in, whereas real handles are about 3--5~cm. This is a simulation design choice, and results will
+not transfer to real handles. In the forced-reference replay test (16 perturbed runs per clip),
+the door opened in 873/944 = 92.5\% of runs, which passed the 90\% gate.
+
+\subsection{Observations, rewards, terminations}
+The actor gets 181 inputs: tracking command, proprioception, reference handle pose and door
+angle, active hand, phase, and the privileged \emph{measured} door angle and handle pose. The
+critic additionally gets hinge velocity and constraint torque, hand--handle and robot--door
+contact forces, and the randomized physics parameters. Each episode plays its reference clip and
+then a 2~s free phase without tracking, in which the robot must let go, stay clear of the door and
+return to standing. Success requires, at the end of the episode, the door at $\geq60^\circ$, the
+robot upright (pelvis $z>0.55$~m, tilt $<30^\circ$), and the active hand out of the handle gap.
+Table~\ref{tab:fridge_rewards} lists the reward weights. \texttt{hook\_progress} pays for
+increases of the episode's maximum door angle while the hand is hooked, so it cannot be farmed.
+The free-phase positive rewards are gated on the door having reached 60$^\circ$. 30\% of episodes
+start mid-task, with the hand already on the handle.
+
+\begin{table}[t]
+\centering
+\caption{Fridge reward weights (\texttt{fridge.yaml}, run 3).}
+\label{tab:fridge_rewards}
+\begin{tabular}{lr|lr}
+\toprule
+Term & Weight & Term & Weight \\
+\midrule
+root pos / ori & 1.0 / 0.5 & hand\_out\_of\_gap (free) & 1.0 \\
+body pos / ori & 1.0 / 1.0 & free\_door\_contact & $-1.0$ \\
+body lin / ang vel & 1.0 / 1.0 & free\_posture & 1.0 \\
+door\_angle\_tracking & 1.0 & free\_upright & 2.0 \\
+hook\_progress & 2.0 & door\_below\_target & $-1.0$ \\
+success\_bonus (once) & 200 & door\_pushed\_closed & $-1.0$ \\
+fall & $-50$ & base\_stability & $-0.15$ \\
+action\_rate\_l2 & $-0.1$ & joint\_limit / self\_coll. & $-10$ / $-10$ \\
+energy & $-2\mathrm{e}{-4}$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Domain randomization in run~3: seal torque $\times$0.6--1.35, hinge damping $\times$0.5--2.4,
+door mass $\times$0.75--1.75, handle height $\pm$1~cm, fridge placement $\pm$5~cm / $\pm6^\circ$,
+actuator delay 0--4 physics steps, leg gains $\times$0.95--1.05, waist gains $\times$0.75--1.25,
+foot friction 0.3--1.2, and pushes. Training also adds noise to the actor's handle and door
+observations: 2~cm position, 0.035 per rotation element, 0.044~rad door angle. The terminations
+are the box-carry ones. From run~2 on, the end-effector tracking termination switches off once the
+door has reached 60$^\circ$.
+
+\subsection{Training history}
+Run~1 (\run{M2-train-001}, 10k iterations) learned to open the door, but most episodes were then
+cut off by the tracking termination while the robot leaned. Run~2 (\run{M2-train-002}, resumed to
+iteration 28,998) disabled that termination after opening. Run~3 (\run{M2-train-003}, to 47,997)
+raised the balance rewards (upright 0.5$\rightarrow$2, posture 0.5$\rightarrow$1, fall
+$-10\rightarrow-50$), lowered hook progress from 4 to 2, added placement offsets and observation
+noise, and widened the seal, damping and door-mass ranges.
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+The harness (\texttt{system1/evals/}) runs each policy in the skill's play/eval environment, one episode
+per environment, with 500 environments and the fixed seed 20261213. It records each environment's
+first episode and assigns every failure exactly one phase label. Each episode is checked at reset
+to have started before contact; \texttt{all\_start\_precontact} is true in every summary. The
+harness reports success $k/n$ with Wilson 95\% intervals. Physics is nominal: for box carry the
+harness removes the play config's residual randomization and sets the actuator delay to 0. Box
+mass is 3.0~kg.
+
+\textbf{Held-out splits.} For box carry, the held-out set is subject sub7: 16 directories, but only
+2 underlying human demonstrations. For fridge, it is 11 clips from 3 participants. Fridge nominal
+starts are deterministic per clip, so the effective sample size is 11 and the Wilson interval
+overstates the precision. Results on training clips are reported separately.
+
+\textbf{Success and phases.} A box-carry success requires the 1~s hold latch, a clean clip end
+\emph{and} the put-down: at the clip end the box's lowest corner is below 0.05~m and within
+0.15~m of the reference end position. The put-down check was added on 2026-12-19, after runs~5--6
+were found to keep holding the box. Results scored before then (runs~5b and~6 held-out, all
+sweeps, all students) are \emph{carried} rates, which do not check the put-down. Box-carry phases: \emph{approach} (no contact $>$1~N), \emph{lift} (contact, but the box
+never off the floor), \emph{hold} (off the floor, but no hold latch), \emph{carry/place} (hold
+latched, then a failure). Fridge phases: \emph{approach}, \emph{hook} (touched the bar),
+\emph{pull} (hooked, door never reached 60$^\circ$), \emph{after-open}. We also count arms-only
+box-carry successes, i.e.\ successes with no non-hand link on the lifted box.
+
+\textbf{Conditions.} Corruptions apply only to the actor's object terms (box pose; handle pose and
+door angle). \emph{Noise}~$s$: i.i.d.\ position noise $\mathcal{N}(0,s^2)$ plus 1$^\circ$ of
+rotation noise per cm of $s$. \emph{Delay}: 20/60/100/200~ms (1/3/5/10 control steps).
+\emph{Freeze}: the first observed value, held for the whole episode. \emph{Zero}: all zeros.
+Corruption conditions use the same initial states as nominal. The held-out physics conditions are
+box mass 0.75--1.25 and 5.5--6.5~kg; fridge seal $\times$1.4--1.6, damping $\times$2.5--3.5, and
+both together. Trajectories are not bitwise reproducible on the GPU: the same box-carry checkpoint
+gave 499/500 and 500/500 carried on training clips in two runs.
+
+\textbf{Deviations from the s2 protocol.} The protocol requires at least 2 training seeds; every
+result here comes from \textbf{one training seed}, so per-seed and pooled results are not
+available. No neutral-stance-start condition was run.
+
+\section{Results}
+
+\subsection{Box carry}
+Table~\ref{tab:box_eval} gives the nominal results per checkpoint. Table~\ref{tab:box_sweep} gives
+the sweep for run~5b. There were no arms-only successes in any box-carry evaluation (e.g.\ 0/81
+for run~6 held-out). The mean number of non-hand links in contact with the lifted box was 2.522 (run~6 held-out) and
+2.926 (run~6 training clips).
+
+\begin{table*}[t]
+\centering
+\caption{Box carry, nominal, 500 episodes per cell, pre-contact starts, one training seed. ``Placed'': carried and put down (Section~\ref{sec:protocol}); ``carried'': put-down not checked. Failure counts by phase: approach / lift / hold / carry-place (for placed success, carried-but-not-placed episodes count as carry-place).}
+\label{tab:box_eval}
+\begin{tabular}{lllll}
+\toprule
+Checkpoint & Held-out sub7 & Failures (held-out) & Training clips & Failures (train) \\
+\midrule
+Run 4, it.\ 43,499, carried & 0/500 = 0.000 [0.000, 0.008] & 0 / 251 / 249 / 0 & 311/500 = 0.622 [0.579, 0.663] & 0 / 189 / 0 / 0 \\
+Run 4, it.\ 43,499, placed & -- & -- & 307/500 = 0.614 [0.571, 0.656] & 0 / 189 / 0 / 4 \\
+Run 4, actuator delay 0--20 ms, carried & 1/500 = 0.002 [0.000, 0.011] & 0 / 244 / 255 / 0 & -- & -- \\
+Run 5b, it.\ 59,499, carried & 40/500 = 0.080 [0.059, 0.107] & 0 / 133 / 324 / 3 & 499/500 = 0.998 [0.989, 1.000] & 0 / 0 / 1 / 0 \\
+Run 6, it.\ 65,500, carried & 81/500 = 0.162 [0.132, 0.197] & 0 / 89 / 330 / 0 & 500/500 = 1.000 [0.992, 1.000] & 0 / 0 / 0 / 0 \\
+Run 6, it.\ 65,500, placed & -- & -- & 0/500 = 0.000 [0.000, 0.008] & 0 / 0 / 0 / 500 \\
+Run 7b, it.\ 55,000, carried & 41/500 = 0.082 [0.061, 0.109] & -- & 498/500 = 0.996 [0.986, 0.999] & -- \\
+\textbf{Run 7b, it.\ 55,000, placed} & \textbf{18/500 = 0.036 [0.023, 0.056]} & 0 / 182 / 276 / 24 & \textbf{433/500 = 0.866 [0.833, 0.893]} & 0 / 0 / 2 / 65 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Box carry run 5b (it.\ 59,499) sweep; 500 episodes each, carried rates (put-down not checked). Corruption on the box-pose observation only.}
+\label{tab:box_sweep}
+\begin{tabular}{lll}
+\toprule
+Condition & Held-out sub7 & Training clips \\
+\midrule
+nominal & 0.080 [0.059, 0.107] & 1.000 [0.992, 1.000] \\
+noise 1 cm & 0.078 [0.058, 0.105] & 0.998 [0.989, 1.000] \\
+noise 2 cm & 0.072 [0.052, 0.098] & 0.984 [0.969, 0.992] \\
+noise 5 cm & 0.100 [0.077, 0.129] & 0.980 [0.964, 0.989] \\
+noise 10 cm & 0.106 [0.082, 0.136] & 0.956 [0.934, 0.971] \\
+delay 20 ms & 0.088 [0.066, 0.116] & 0.978 [0.961, 0.988] \\
+delay 60 ms & 0.130 [0.103, 0.162] & 0.972 [0.954, 0.983] \\
+delay 100 ms & 0.166 [0.136, 0.201] & 0.690 [0.648, 0.729] \\
+delay 200 ms & 0.212 [0.178, 0.250] & 0.330 [0.290, 0.372] \\
+freeze & 0.000 [0.000, 0.008] & 0.054 [0.037, 0.077] \\
+zero & 0.000 [0.000, 0.008] & 0.000 [0.000, 0.008] \\
+mass 0.75--1.25 kg & 0.056 [0.039, 0.080] & 0.714 [0.673, 0.752] \\
+mass 5.5--6.5 kg & 0.044 [0.029, 0.066] & 0.996 [0.986, 0.999] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Held-out gap.} The policy does not generalize to the new person. In run~4 the gap was 0.622
+on training clips against 0.000 on sub7 (carried). In run~6 it is 1.000 against 0.162 (carried), and
+330 of the 419 held-out failures occur in the hold phase. In run~7b, with the put-down required, it
+is 0.866 against 0.036; 276 of the 482 held-out failures are in the hold phase.
+
+\textbf{Lost put-down.} Runs~5, 5b and~6 carry the box to the clip end and keep holding it: run~6
+places 0/500 on training clips, with the box held (median lowest corner 0.46~m) at the end of every
+episode. The grip and contact rewards were paid whenever the box was lifted, so holding after the
+reference put-down out-earned placing. Run~7 resumed run~4 with those rewards gated on the
+reference phase and a put-down reward; run~7b added pre-lift starts and slower playback on the three
+clips run~4 never lifted. All 65 carried-but-not-placed training-clip episodes of run~7b end with
+the box on the floor, median 0.20~m from the target, just outside the 0.15~m tolerance. The held-out box placement lies inside the training
+range. What differs is the motion: sub7's reference starts the lift at 1.66~s (training median
+0.85~s), lifts the box to 0.89~m (training 0.79~m), and walks 1.28~m (training 0.9~m).
+
+\textbf{Latency.} Box-pose delay hurt run~5b on training clips (0.690 at 100~ms, 0.330 at 200~ms).
+Run~6 trained with 0--100~ms delays and recovered: 499/500 = 0.998 [0.989, 1.000] at 100~ms, and
+458/500 = 0.916 [0.888, 0.937] at 200~ms, a delay outside its training range. On held-out sub7,
+run~5b's success \emph{increases} with delay, from 0.080 to 0.212. This is unexplained. The docs
+offer a hypothesis that was not tested: a stale box pose may make the policy lift later, closer to
+sub7's timing.
+
+\textbf{Ablation.} Freezing or zeroing the box observation gives 0/500 on sub7, and 27/500 and
+0/500 on training clips. The policy therefore uses the box observation; it is not replaying the
+motion blind. Light boxes (0.75--1.25~kg) are the physics weak spot on training clips (0.714).
+
+\textbf{Smoothness.} On training clips, the mean action rate fell from 0.578 in run~4 to 0.433 in
+run~5b, and joint-acceleration RMS from 67.1 to 60.3.
+
+\subsection{Fridge-door opening}
+Table~\ref{tab:fridge_eval} gives the nominal results per run, and Table~\ref{tab:fridge_sweep}
+gives the sweep for run~3.
+
+\begin{table*}[t]
+\centering
+\caption{Fridge, nominal, 500 episodes per cell, pre-contact starts, one training seed. Failure counts: approach / hook / pull / after-open.}
+\label{tab:fridge_eval}
+\begin{tabular}{lllll}
+\toprule
+Checkpoint & Held-out (11 clips) & Failures (held-out) & Training clips & Failures (train) \\
+\midrule
+Run 1, it.\ 9,999 & 88/500 = 0.176 [0.145, 0.212] & 87 / 86 / 41 / 198 & 124/500 = 0.248 [0.212, 0.288] & 0 / 0 / 16 / 360 \\
+Run 2, it.\ 28,998 & 274/500 = 0.548 [0.504, 0.591] & 45 / 43 / 89 / 49 & 410/500 = 0.820 [0.784, 0.851] & 0 / 0 / 0 / 90 \\
+Run 3, it.\ 47,997 & 366/500 = 0.732 [0.692, 0.769] & 45 / 0 / 89 / 0 & 500/500 = 1.000 [0.992, 1.000] & 0 / 0 / 0 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Fridge run 3 (it.\ 47,997) on held-out clips; 500 episodes each. Corruption on handle pose and door angle only.}
+\label{tab:fridge_sweep}
+\begin{tabular}{ll|ll}
+\toprule
+Condition & Success & Condition & Success \\
+\midrule
+nominal & 0.732 [0.692, 0.769] & delay 20 ms & 0.672 [0.630, 0.712] \\
+noise 1 cm & 0.730 [0.689, 0.767] & delay 60 ms & 0.656 [0.613, 0.696] \\
+noise 2 cm & 0.720 [0.679, 0.758] & delay 100 ms & 0.484 [0.440, 0.528] \\
+noise 5 cm & 0.662 [0.619, 0.702] & delay 200 ms & 0.272 [0.235, 0.313] \\
+noise 10 cm & 0.552 [0.508, 0.595] & freeze & 0.000 [0.000, 0.008] \\
+seal 1.4--1.6 & 0.630 [0.587, 0.671] & zero & 0.000 [0.000, 0.008] \\
+damping 2.5--3.5 & 0.722 [0.681, 0.759] & seal + damping & 0.644 [0.601, 0.685] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Per-clip view.} Under nominal conditions, run~3 succeeds on 8 of the 11 held-out clips in
+every episode and fails on the other 3 in every episode. Clip s110\_5601 fails in the approach
+phase: every episode ends 0.34~s in, and the clip failed in all three runs, which points to a
+reference problem. Clips s108\_573 and s110\_3720 hook the handle but never break the seal. In
+those two clips the human's door ends at 59.1$^\circ$ and 52.3$^\circ$, below the 60$^\circ$
+success line, so following the reference exactly cannot succeed. They remain in the held-out set
+and count as failures.
+
+\textbf{Run-over-run.} The run~1 failures were mostly after opening: on training clips, 348 of 360
+after-open failures were tracking cut-offs. Switching that termination off after opening (run~2)
+and strengthening the balance rewards (run~3) removed the after-open failures on both splits.
+
+\textbf{Sensitivity.} Noise degrades success gradually. Delay, which was never randomized in fridge
+training, degrades it faster. Freezing or zeroing the door and handle observation gives 0/500,
+so the policy uses that state.
+
+\section{Teacher--Student Depth Distillation}
+\label{sec:student}
+
+\subsection{Student design}
+The student sees only quantities a real G1 could measure: proprioception (joint positions and
+velocities, base angular velocity, projected gravity, previous action), the clip reference with
+its anchor orientation re-anchored to the robot's start pose (odometry), a skill one-hot, a
+14-wide skill reference slot, and a stack of 2 head-depth frames at 36$\times$64 (0.05--3~m, from
+a camera at the G1's RealSense D435 mount). Handle pose, door angle, box pose and contact forces
+are excluded, and a code check enforces this. The network is a CNN (channels [16, 32, 32],
+kernels [5, 3, 3], stride 2) followed by an ELU MLP [512, 256, 128]. Training uses rsl\_rl
+\texttt{Distillation}: the student acts at every step with fixed Gaussian noise (std 0.05), the
+frozen teacher labels every step with its mean action, and the loss is MSE. In the two-skill runs,
+a teacher router sends each environment to its own skill's teacher. The teachers are fridge run~3
+(it.\ 47,997) and box-carry run~6 (it.\ 65,500). Training adds depth noise of 0.01~m and a frame
+dropout probability of 0.02.
+
+\subsection{Results}
+Table~\ref{tab:student} gives held-out results, with the same protocol as the teachers (500
+episodes, nominal, pre-contact starts). Student evaluations used the nominal start distribution,
+which has no fridge placement offset.
+
+\begin{table*}[t]
+\centering
+\caption{Depth students on held-out people, 500 episodes per cell. Failure counts: fridge approach / hook / pull / after-open; box carry approach / lift / hold / carry-place. Box-carry numbers are carried rates (put-down not checked).}
+\label{tab:student}
+\begin{tabular}{llllll}
+\toprule
+Student & Iter. & Fridge success & Fridge failures & Box-carry success & Box failures \\
+\midrule
+Fridge teacher (run 3) & -- & 366/500 = 0.732 [0.692, 0.769] & 45 / 0 / 89 / 0 & -- & -- \\
+Box teacher (run 6), carried & -- & -- & -- & 81/500 = 0.162 [0.132, 0.197] & 0 / 89 / 330 / 0 \\
+S1-train-001 (fridge only, custom DAgger) & 1,749 & 47/500 = 0.094 [0.071, 0.123] & 90 / 172 / 83 / 108 & -- & -- \\
+\quad depth zeroed & 1,749 & 0/500 = 0.000 [0.000, 0.008] & 455 / 0 / 45 / 0 & -- & -- \\
+S1-train-002 (fridge only, rsl\_rl) & 2,999 & 92/500 = 0.184 [0.152, 0.220] & 45 / 142 / 216 / 5 & -- & -- \\
+\quad depth zeroed & 2,999 & 0/500 = 0.000 [0.000, 0.008] & 455 / 45 / 0 / 0 & -- & -- \\
+S2M-train-001 (two skills) & 5,000 & 97/500 = 0.194 [0.162, 0.231] & 50 / 181 / 124 / 48 & 13/500 = 0.026 [0.015, 0.044] & 0 / 229 / 239 / 19 \\
+S2M-train-002 (resume) & 20,000 & 222/500 = 0.444 [0.401, 0.488] & 92 / 58 / 127 / 1 & 53/500 = 0.106 [0.082, 0.136] & 0 / 221 / 225 / 1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+S1-train-001 used a custom DAgger loop, with $\beta$ decayed from 1 to 0 over 500 iterations, and
+was stopped at about iteration 1,750. S1-train-002 switched to rsl\_rl's trainer and ran 3,000
+iterations. The two runs differ in length as well as trainer, so they are not a clean trainer
+comparison. S2M-train-001 trained both skills with 1024 + 1024 environments at learning rate
+$5\times10^{-4}$. It was resumed as S2M-train-002 from iteration 14,000 with learning rate
+$1.5\times10^{-4}$ and 65\% of the 2048 environments on box carry. S2M-train-002 was stopped at
+iteration 24,000 because it had plateaued. Training success per pre-contact start moved from 0.567
+to 0.559 (fridge) and from 0.432 to 0.446 (box carry) between iterations 14.2k and 24.3k, and the
+behaviour loss went from 0.009 to 0.008. At iteration 20k, the student reaches 0.444 on held-out
+fridge against the teacher's 0.732, and 0.106 on held-out box carry against the teacher's 0.162.
+446 of the 447 box-carry failures occur in the lift or hold phase. Those are the phases in which
+the box fills the head camera's view at close range.
+
+\subsection{S2M-train-003 (in progress, no results)}
+S2M-train-003 is training at the time of writing and has \textbf{no results}. Its design: a
+recurrent student (\texttt{DepthGruStudent}) in which the CNN latent and the normalized 1D
+observations feed a GRU (hidden size 256, 1 layer) ahead of the MLP [512, 256, 128]. An auxiliary
+head (MLP [128]) on the GRU state regresses privileged object state, which is a training target
+only and never a student input: handle pose (9) and door angle (1) for fridge, box pose (9) plus
+one zero for box carry. The loss is behaviour MSE plus 0.2 times the auxiliary MSE. Truncated BPTT
+runs over 12 steps, the learning rate is $5\times10^{-4}$, the network is trained from scratch, and
+the teachers, environment split (fridge 0.35), depth input and seed 42 are the same as before.
+Export of this student is not implemented.
+
+\section{Discussion}
+\textbf{Mid-task starts were the lever that worked.} In box carry, reward shaping alone failed
+three times. In each case the reward was either satisfiable by a shortcut (tipping, squeezing on
+the floor) or tied to an event that no rollout produced (the not-lifted penalty). Starting 30\% of
+episodes with the box in the arms made holding the box something PPO could learn from. The fridge
+skill used mid-task starts from its first run.
+
+\textbf{Memorization versus generalization.} Both teachers fit their training clips: box carry
+reached 433/500 placed (run~7b; run~6 carried 500/500 but placed 0/500) and fridge 500/500. Box carry learned from 14 original clips from 3 training
+subjects and does not transfer to a subject whose lift timing, lift height and walking distance
+differ. Playback-rate randomization raised held-out carried success from 0 to 0.080 (run~5b), and
+the latency training of run~6 raised it to 0.162; with the put-down required, run~7b reaches 0.036. The held-out gap remains the main box-carry result.
+The fridge held-out failures are concentrated in 3 clips, and two of those have references that
+cannot meet the success criterion.
+
+\textbf{Perception gap.} The teachers degrade under box-pose or door-pose latency before they
+degrade under noise. Without privileged state, the depth student closes part of the fridge gap
+(0.444 against 0.732) but not the box-carry gap. Training success has plateaued, and the failures
+sit in the phases where the head camera sees mostly the box.
+
+\section{Limitations}
+\label{sec:limitations}
+The following statement is required by the project's honesty rules and is reproduced verbatim
+except for one updated sentence:
+
+\begin{quote}
+``All results are in simulation. Skills and the planner use privileged simulation state (object
+poses, articulation states) not available on hardware without perception. Student policies were
+distilled in simulation only.\footnote{Updated sentence. The original statement read ``No student
+distillation performed.'' That is no longer accurate: the depth students of Section~\ref{sec:student} exist.
+The students do not read object poses at deployment, but they were trained against privileged-state
+teachers, and only in simulation.} No hardware validation performed.''
+\end{quote}
+
+\emph{The actuator model is hardware-identified for the legs only; arms use identified gain scales;
+waist and hands are nominal.} Robot--object contact was never validated against hardware.
+
+Further limitations:
+\begin{itemize}
+\item \textbf{System~2 is not built.} There is no planner, no skill runtime and no system-level
+evaluation. ``The planner'' in the statement above refers to the planned design.
+\item \textbf{Privileged state.} All teacher results use exact simulator object state (box pose;
+handle pose and door angle). The noise and delay sweeps approximate perception error; they are
+not a perception model.
+\item \textbf{No hardware.} There is no sim-to-real or hardware result of any kind.
+\item \textbf{One training seed} per skill and student, against a protocol that requires at least two.
+\item \textbf{Small held-out sets.} Box carry: 2 human demonstrations. Fridge: 11 deterministic
+initial conditions, so the Wilson intervals are too narrow.
+\item \textbf{Fallbacks and design choices.} Rubber hands with no fingers. A widened fridge handle
+($\geq$8~cm gap, against about 3--5~cm on real fridges). Skills replay one reference clip per
+episode and are not goal-conditioned. Two held-out fridge references cannot meet the success
+criterion.
+\item \textbf{The box-carry success definition} changed on 2026-12-19 to require the put-down.
+Run~5b and run~6 held-out numbers, the run~5b sweep and the student box-carry numbers were scored
+before then and are carried rates.
+\item \textbf{No failure videos} are included in this report, although the honesty rules ask for
+them. Renders exist in the run logs, but none were selected for the report.
+\item \textbf{Data licenses.} ParaHome is CC BY-NC-SA 4.0. DiPLO's license is not stated.
+\end{itemize}
+
+\section{Conclusion}
+s2 currently consists of two simulated whole-body G1 skills, a shared evaluation harness and a
+first depth-student distillation. Fridge-door opening reaches 0.732 [0.692, 0.769] on held-out
+people with a privileged teacher. Bear-hug box carry places the box on 0.866 [0.833, 0.893] of
+training-clip episodes but only 0.036 [0.023, 0.056] on a held-out subject (run~7b). A single depth student trained from both teachers
+reaches 0.444 and 0.106 on the two held-out sets and has plateaued. A recurrent student with an
+auxiliary object-state loss is training and has no results yet. The next steps are box-carry
+motion augmentation and more subjects, second training seeds, the skill runtime, and the
+System~2 planner.
+
+\section*{Acknowledgment}
+AI coding assistance (Claude, Anthropic) was used in developing the code and documentation of this
+project. Design, experiments and evaluation decisions are the author's.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

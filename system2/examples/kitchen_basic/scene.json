@@ -1,0 +1,12 @@
+{
+  "source": "hand-written example (system2/examples/kitchen_basic), not a RoboCasa scene",
+  "frame": "world, metres",
+  "fixtures": [
+    {"id": "fridge_0", "category": "fridge", "position": [2.0, 0.0, 0.0], "yaw": 3.14159, "state": {"door_open": false}},
+    {"id": "counter_0", "category": "counter", "position": [0.0, 2.0, 0.0], "yaw": -1.5708, "state": {}}
+  ],
+  "objects": [
+    {"id": "box_0", "category": "box", "position": [0.8, -0.8, 0.17], "on": "floor"}
+  ],
+  "cameras": []
+}

@@ -2,16 +2,68 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
+.venv*/
+.pytest_cache/
+.pixi/
 
+# training output
 logs/
 wandb/
 outputs/
 checkpoints/
 *.pt
+*.pth
+*.ckpt
 *.onnx
+*.safetensors
 *.log
 *.tfevents*
+MUJOCO_LOG.TXT
 
+# release staging (uploaded to the HF Hub, not git)
+hf_release/
+
+# videos / renders
+*.mp4
+*.gif
+*.webm
+*.avi
+videos/
+
+# eval results: keep summary.json, episodes.csv, report.md and report figures
+system1/evals/results/**/*.mp4
+system1/evals/results/**/*.npz
+system1/evals/results/**/videos/
+
+# third-party clones and their assets
+system2/scene/third_party/
+external/
+
+# generated system2 outputs
+system2/runs/
+system2/scene/out/
+system2/scene/logs/
+
+# licensed datasets and derived motion data (never redistribute)
+**/data/parahome/
+**/data/diplo/
+**/data/omniretarget*/
+**/data/motions/
+*.npz
+
+# LaTeX build artefacts
+docs/report/*.aux
+docs/report/*.bbl
+docs/report/*.blg
+docs/report/*.fdb_latexmk
+docs/report/*.fls
+docs/report/*.out
+docs/report/*.synctex.gz
+docs/report/*.toc
+docs/report/*.pdf
+docs/report/build/
+
+# editors / OS
 .vscode/
 .idea/
 .DS_Store
