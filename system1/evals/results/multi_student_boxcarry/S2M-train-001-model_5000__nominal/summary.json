@@ -1,0 +1,268 @@
+{
+  "skill": "multi_student_boxcarry",
+  "task": "Boxcarry-G1-MultiStudent-Eval",
+  "ckpt": "student/logs/rsl_rl/g1_multi_student/2026-12-17_14-57-11_S2M-train-001/model_5000.pt",
+  "ckpt_id": "S2M-train-001-model_5000",
+  "condition": "nominal",
+  "corruption": null,
+  "physics": {},
+  "options": {
+    "start_dist": "nominal",
+    "actuator_delay": "zero"
+  },
+  "num_envs": 500,
+  "seed": 20261213,
+  "step_dt": 0.02,
+  "step_cap": 420,
+  "steps_run": 409,
+  "wall_s": 30.761479139328003,
+  "git_rev": "53c64ec",
+  "events": {},
+  "checks": {
+    "n_records": 500,
+    "one_record_per_env": true,
+    "all_start_precontact": true,
+    "one_label_per_failure": true,
+    "episodes_hit_step_cap": 0,
+    "episodes_ended_total": 769
+  },
+  "success": {
+    "k": 13,
+    "n": 500,
+    "rate": 0.026,
+    "ci95": [
+      0.015256383923327248,
+      0.04397149083422428
+    ]
+  },
+  "fail_phase": {
+    "approach": {
+      "k": 0,
+      "n": 500,
+      "rate": 0.0,
+      "ci95": [
+        4.336808689942018e-19,
+        0.007624340461552241
+      ]
+    },
+    "lift": {
+      "k": 229,
+      "n": 500,
+      "rate": 0.458,
+      "ci95": [
+        0.4148146097748511,
+        0.5018258348239194
+      ]
+    },
+    "hold": {
+      "k": 239,
+      "n": 500,
+      "rate": 0.478,
+      "ci95": [
+        0.43455096039387586,
+        0.5217845105864325
+      ]
+    },
+    "carry_place": {
+      "k": 19,
+      "n": 500,
+      "rate": 0.038,
+      "ci95": [
+        0.024460118055830385,
+        0.05858477253064388
+      ]
+    }
+  },
+  "term": {
+    "ee_body_pos": 208,
+    "box_lost": 163,
+    "motion_end": 106,
+    "box_dropped": 22,
+    "fall_orientation": 1
+  },
+  "per_clip": {
+    "sub7_largebox_045_original": {
+      "k": 0,
+      "n": 27,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.12455502974186705
+      ]
+    },
+    "sub7_largebox_045_original__mirror": {
+      "k": 1,
+      "n": 28,
+      "rate": 0.03571428571428571,
+      "ci95": [
+        0.0063325198490377516,
+        0.1771219774335332
+      ]
+    },
+    "sub7_largebox_045_original__rot180": {
+      "k": 1,
+      "n": 43,
+      "rate": 0.023255813953488372,
+      "ci95": [
+        0.004117087274333769,
+        0.12058993440607177
+      ]
+    },
+    "sub7_largebox_045_original__rot180_mirror": {
+      "k": 1,
+      "n": 37,
+      "rate": 0.02702702702702703,
+      "ci95": [
+        0.004786974451940429,
+        0.13824069863730518
+      ]
+    },
+    "sub7_largebox_045_original__rot270": {
+      "k": 0,
+      "n": 24,
+      "rate": 0.0,
+      "ci95": [
+        1.3877787807814457e-17,
+        0.13797620467498017
+      ]
+    },
+    "sub7_largebox_045_original__rot270_mirror": {
+      "k": 0,
+      "n": 41,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.08566757018443186
+      ]
+    },
+    "sub7_largebox_045_original__rot90": {
+      "k": 0,
+      "n": 26,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1287289218592153
+      ]
+    },
+    "sub7_largebox_045_original__rot90_mirror": {
+      "k": 0,
+      "n": 33,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.10426999754245206
+      ]
+    },
+    "sub7_largebox_046_original": {
+      "k": 2,
+      "n": 33,
+      "rate": 0.06060606060606061,
+      "ci95": [
+        0.016780883087191875,
+        0.1960624480864781
+      ]
+    },
+    "sub7_largebox_046_original__mirror": {
+      "k": 0,
+      "n": 30,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.11351339317396876
+      ]
+    },
+    "sub7_largebox_046_original__rot180": {
+      "k": 1,
+      "n": 29,
+      "rate": 0.034482758620689655,
+      "ci95": [
+        0.006113214292762653,
+        0.17175521879320288
+      ]
+    },
+    "sub7_largebox_046_original__rot180_mirror": {
+      "k": 1,
+      "n": 32,
+      "rate": 0.03125,
+      "ci95": [
+        0.005537860164003122,
+        0.15744263820012558
+      ]
+    },
+    "sub7_largebox_046_original__rot270": {
+      "k": 3,
+      "n": 32,
+      "rate": 0.09375,
+      "ci95": [
+        0.032401551298366194,
+        0.24218154728387864
+      ]
+    },
+    "sub7_largebox_046_original__rot270_mirror": {
+      "k": 0,
+      "n": 26,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.1287289218592153
+      ]
+    },
+    "sub7_largebox_046_original__rot90": {
+      "k": 3,
+      "n": 26,
+      "rate": 0.11538461538461539,
+      "ci95": [
+        0.04003244623610615,
+        0.2897590321171364
+      ]
+    },
+    "sub7_largebox_046_original__rot90_mirror": {
+      "k": 0,
+      "n": 33,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        0.10426999754245206
+      ]
+    }
+  },
+  "success_hold": {
+    "k": 32,
+    "n": 500,
+    "rate": 0.064,
+    "ci95": [
+      0.04569601604478943,
+      0.08895240883768415
+    ]
+  },
+  "arms_only_successes": {
+    "k": 0,
+    "n": 13,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.22809537235419838
+    ]
+  },
+  "carry_place_by_term": {
+    "box_lost": 11,
+    "ee_body_pos": 8
+  },
+  "train_mass_range_kg": [
+    1.3,
+    5.3
+  ],
+  "box_mass_kg": {
+    "min": 3.0,
+    "max": 3.0
+  },
+  "metrics_mean": {
+    "max_box_low_z_m": 0.4009124481379986,
+    "max_box_center_lift_m": 0.44453199046850206,
+    "time_to_success_s": 2.2024999484419823,
+    "nonhand_links_mean_lifted": 2.6031521483206412,
+    "episode_s": 4.13908,
+    "action_rate_mean": 0.7511464213132858,
+    "joint_acc_rms": 85.30849089050292
+  }
+}

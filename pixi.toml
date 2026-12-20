@@ -1,0 +1,110 @@
+[workspace]
+name = "s2"
+description = "Whole-body RL skills for the Unitree G1 (System 1) and a skill planner (System 2), simulation only"
+channels = ["conda-forge"]
+platforms = [{ name = "linux-64-cuda", platform = "linux-64", cuda = "13.0", glibc = "2.31" }]
+
+# Training, evaluation and the live demo. Same pins as system1/skills/*/pixi.toml.
+[dependencies]
+python = "3.12.*"
+pip = "*"
+setuptools = "<82"
+git = "*"
+ffmpeg = "*"
+
+# mjlab and PLUTO are fetched by `pixi run setup` (scripts/setup_external.sh): mjlab is
+# installed with --no-deps because its own uv sources point mujoco at a nightly-only index.
+# Its runtime dependencies are pinned here instead.
+[pypi-dependencies]
+torch = { version = "==2.11.0", index = "https://download.pytorch.org/whl/cu130" }
+mujoco = "==3.8.0"
+mujoco-warp = "==3.8.0.1"
+warp-lang = "==1.13.0"
+rsl-rl-lib = "==5.2.0"
+mjviser = { git = "https://github.com/mujocolab/mjviser.git", rev = "1bdfd6fe79066b847a5f430000fcfbb53ec31a6f" }
+viser = "==1.0.27"
+tyro = "==1.0.13"
+trimesh = "==4.12.2"
+tensordict = "==0.12.2"
+torchrunx = "==0.3.4"
+onnx = "==1.21.0"
+onnxscript = "==0.7.0"
+onnxruntime = "==1.26.0"
+numpy = "==2.2.5"
+scipy = "==1.15.3"
+pandas = "==3.0.3"
+matplotlib = "==3.10.9"
+pyyaml = "==6.0.3"
+psutil = "==7.2.2"
+prettytable = "==3.17.0"
+tqdm = "==4.67.3"
+mediapy = "==1.2.6"
+imageio = "==2.37.3"
+imageio-ffmpeg = "==0.6.0"
+pillow = "==12.2.0"
+opencv-python = "==5.0.0.93"
+glfw = "==2.10.0"
+tensorboard = "==2.20.0"
+wandb = "==0.25.0"
+huggingface-hub = "==1.14.0"
+anthropic = "==2.23.0"
+jsonschema = "==4.26.0"
+pytest = "==9.1.1"
+
+[activation.env]
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = ""
+PYTHON = "python"
+PLUTO_PARENT = "$PIXI_PROJECT_ROOT/external"
+
+[tasks]
+setup = { cmd = "bash scripts/setup_external.sh", description = "Fetch pinned mjlab and PLUTO (identified G1) into external/ and install mjlab" }
+
+# Live kitchen demo (system2/docs/live.md). Needs `pixi run -e robocasa export-kitchen` once,
+# the teacher and walk checkpoints, and a running Ollama server.
+live = { cmd = "bash system2/scripts/live.sh", description = "pixi run live [--task \"...\"] [--perception gt] [--viewer native|viser|none]: interactive live demo", depends-on = ["setup"] }
+live-video = { cmd = "bash system2/scripts/live.sh --viewer none --video system2/runs/live/live.mp4", description = "pixi run live-video --task \"...\": headless run, mp4 in system2/runs/live/", depends-on = ["setup"] }
+live-eval = { cmd = "bash system2/scripts/live.sh eval", description = "pixi run live-eval --episodes 30 --seed 1 --out system2/runs/live_eval/<name>: scripted chain eval", depends-on = ["setup"] }
+ollama-serve = { cmd = "ollama serve", description = "Start the local Ollama server (ollama must be installed on the system)" }
+ollama-pull = { cmd = "ollama pull qwen3-vl:4b && ollama pull qwen3:4b-instruct", description = "Pull the live demo's VLM and planner models" }
+
+# System 1: training, playback, evaluation.
+train-boxcarry = { cmd = "bash boxcarry/scripts/train.sh", cwd = "system1/skills/boxcarry", description = "pixi run train-boxcarry --run-id <id> [--resume model_N.pt] [options]", depends-on = ["setup"] }
+train-fridge = { cmd = "bash fridge/scripts/train.sh", cwd = "system1/skills/fridge", description = "pixi run train-fridge --run-id <id> [options]", depends-on = ["setup"] }
+play-boxcarry = { cmd = "bash boxcarry/scripts/play.sh", cwd = "system1/skills/boxcarry", description = "pixi run play-boxcarry <model_N.pt> [options]", depends-on = ["setup"] }
+play-fridge = { cmd = "bash fridge/scripts/play.sh", cwd = "system1/skills/fridge", description = "pixi run play-fridge <model_N.pt> [options]", depends-on = ["setup"] }
+eval = { cmd = "bash system1/evals/run.sh", description = "pixi run eval <boxcarry|fridge|fridge_student|multi_student_fridge|multi_student_boxcarry> --ckpt <model_N.pt> [--condition C]", depends-on = ["setup"] }
+eval-report = { cmd = "python system1/evals/report.py", description = "pixi run eval-report <skill>: report.md and plots from results/<skill>/*/summary.json" }
+
+# System 2 unit tests (CPU only).
+test = { cmd = "python -m pytest -q -p no:cacheprovider tests", cwd = "system2", env = { PYTEST_DISABLE_PLUGIN_AUTOLOAD = "1" }, description = "System 2 unit tests (no GPU)" }
+
+# RoboCasa scene export: Python 3.11, its own environment (robocasa pins mujoco 3.3.1).
+[feature.robocasa.dependencies]
+python = "3.11.*"
+pip = "*"
+git = "*"
+
+[feature.robocasa.pypi-dependencies]
+robosuite = { git = "https://github.com/ARISE-Initiative/robosuite.git", rev = "5ce6643f3092639d08f7b0f90ed1c6a84f50552c" }
+robocasa = { git = "https://github.com/robocasa/robocasa.git", rev = "8471065f52d088a0070d310c0d6ed599d099089e" }
+mujoco = "==3.3.1"
+numpy = "==2.2.5"
+numba = "==0.61.2"
+scipy = "==1.15.3"
+pillow = "*"
+lxml = "*"
+
+[feature.robocasa.activation.env]
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = ""
+MUJOCO_GL = "egl"
+PYOPENGL_PLATFORM = "egl"
+
+[feature.robocasa.tasks]
+robocasa-assets = { cmd = "python -m robocasa.scripts.setup_macros && yes y | python -m robocasa.scripts.download_kitchen_assets", description = "RoboCasa macros and kitchen assets (large download)" }
+export-kitchen = { cmd = "python system2/scene/export_kitchen.py --layout 3 --style 3 --out system2/scene/out/live_l3_s3", description = "Export the live demo kitchen to system2/scene/out/live_l3_s3" }
+
+[environments]
+default = { solve-group = "default" }
+robocasa = { features = ["robocasa"], no-default-feature = true }

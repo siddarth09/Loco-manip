@@ -1,0 +1,103 @@
+# Fridge-G1-Teacher task config. Loaded by fridge/tasks/env_cfg.py.
+# Copied verbatim into params/fridge.yaml of each run (mjlab also dumps the resolved cfg).
+# Rationale: docs/walkthrough.md (M1). Reward/weight changes go in docs/experiment_log.md.
+
+clips:
+  split_file: fridge/data/split.yaml
+  subset: train                   # train | eval (split.yaml keys)
+
+episode_length_s: 7.0             # > longest clip (226 frames) + free phase; motion_end ends episodes
+num_envs: 1024                    # docs/vram_benchmark.md: up to 4096 fits in 7 GiB
+
+motion:
+  anchor_body: torso_link
+  free_phase_s: 2.0               # after the last clip frame: no tracking, reference holds the last frame
+  # Mid-task starts: frame uniform in the reference contact window [door start, release],
+  # robot at the reference state (coupled to the fridge placement), door at the reference angle/velocity.
+  midtask_start_prob: 0.3
+  # Root velocity noise at pre-contact starts only (mjlab tracking range). Pose/joint noise off.
+  velocity_range: {x: [-0.5, 0.5], y: [-0.5, 0.5], z: [-0.2, 0.2], roll: [-0.52, 0.52], pitch: [-0.52, 0.52], yaw: [-0.78, 0.78]}
+
+fridge:
+  # Placement DR: rigid transform of fridge + reference about the hinge axis (F origin).
+  offset_xy_m: 0.05               # U(-a, a) per axis
+  offset_yaw_deg: 6.0             # U(-a, a)
+  open_target_deg: 60.0           # success threshold
+  contact_force_n: 1.0            # contact counts above this net force
+  contact_obs_scale_n: 100.0      # critic contact-force obs divided by this, clipped to [-5, 5]
+  hinge_torque_obs_scale_nm: 20.0 # critic door qfrc_constraint obs divided by this, clipped to [-5, 5]
+  reach_m: 0.06                   # "reached the handle": hand capsule centre within this of the hook point
+  gap_y_half_m: 0.06              # handle gap box half-width along the door face (as retarget.py)
+
+success:
+  upright_min_pelvis_z_m: 0.55
+  upright_max_tilt_deg: 30.0
+
+dr:
+  # Robot (as box carry): every actuator delayed 0-4 physics steps (0-20 ms).
+  delay_steps: [0, 4]
+  leg_gain: [0.95, 1.05]          # must equal pluto/mjlab_g1/randomisation.py default
+  waist_gain: [0.75, 1.25]        # must equal pluto/mimic/randomisation.py default
+  foot_friction: [0.3, 1.2]       # mjlab tracking
+  upper_body_friction: [0.4, 1.0] # arm/torso/hand geoms
+  # Fridge.
+  seal_tau_scale: [0.6, 1.35]     # x TAU_MAX, per reset; held-out eval 1.4-1.6
+  hinge_damping_scale: [0.5, 2.4] # x MJCF damping, per reset; held-out eval 2.5-3.5
+  door_mass_scale: [0.75, 1.75]   # x door body mass (mass + inertia), startup
+  handle_dz_m: [-0.01, 0.01]      # handle bar + standoffs + site, per reset
+  # Pushes: mjlab tracking push (every 1-3 s); velocity range scaled inside the reference contact window.
+  push_contact_scale: 0.5
+
+eval:
+  delay_steps: [0, 0]             # Eval task: nominal physics, no DR
+
+observations:
+  actor_contact_forces: false     # contact forces are critic-only
+  # Gaussian noise on the actor's handle/door obs (train only; off in nominal/eval). null = off.
+  noise:
+    handle_pos_m: 0.02
+    handle_rot6: 0.035            # per rot6 element (~2 deg)
+    door_angle_rad: 0.044         # ~2.5 deg
+
+rewards:
+  # Tracking (box-carry weights/stds), paid only while the clip runs.
+  motion_global_root_pos: {weight: 1.0, std: 0.3}
+  motion_global_root_ori: {weight: 0.5, std: 0.4}
+  motion_body_pos: {weight: 1.0, std: 0.3}
+  motion_body_ori: {weight: 1.0, std: 0.4}
+  motion_body_lin_vel: {weight: 1.0, std: 1.0}
+  motion_body_ang_vel: {weight: 1.0, std: 3.14}
+  # Door angle tracking during the clip: exp(-((q - q_ref) / std)^2).
+  door_angle_tracking: {weight: 1.0, std: 0.25}
+  # In reference contact window x active hand-bar contact x increase of the episode's max door angle
+  # (rad/s, clipped). Sum over an episode = weight * (max door angle - start angle): cannot be farmed.
+  hook_progress: {weight: 2.0, max_rate: 3.0}
+  # Free phase. Positive terms x [episode max door angle >= open_target_deg]; penalties ungated.
+  hand_out_of_gap: {weight: 1.0}          # active hand capsule centre outside the handle gap box
+  free_door_contact: {weight: -1.0}       # any robot-door contact
+  free_posture: {weight: 1.0, std: 0.3}   # exp(-mean((q - q_default)^2) / std^2)
+  free_upright: {weight: 2.0, std: 0.2}   # exp(-|g_xy|^2 / std^2)
+  door_below_target: {weight: -1.0}       # clip((60 deg - q) / 60 deg, 0, 1)
+  # All phases.
+  door_pushed_closed: {weight: -1.0, max_rate: 2.0}  # robot-door contact x clip(-qdot, 0, max); off while the reference door closes
+  base_stability: {weight: -0.15}         # |w_xy|^2 + |g_xy - g_ref_xy|^2; g_ref = upright in free phase
+  action_rate_l2: {weight: -0.1}
+  joint_limit: {weight: -10.0}
+  self_collisions: {weight: -10.0, force_threshold: 10.0}
+  energy: {weight: -2.0e-4}
+  success_bonus: {weight: 200.0}          # once, on the last step, if success (x step_dt = 4.0)
+  fall: {weight: -50.0}
+
+terminations:
+  # Tracking deviation (mjlab tracking values), active only while the clip runs.
+  anchor_pos_z: 0.25
+  anchor_ori: 0.8
+  ee_body_pos_z: 0.25
+  ee_body_pos_off_after_open_deg: 60.0   # null = always on while the clip runs
+  fall_height_m: 0.35
+  fall_rel_tilt_rad: 1.0
+  fall_abs_proj_grav_z: 0.2
+
+sim:
+  nconmax: 64
+  njmax: 400

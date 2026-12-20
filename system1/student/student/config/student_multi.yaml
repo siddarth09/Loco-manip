@@ -1,0 +1,68 @@
+# G1 two-skill depth student config: one student distilled from the fridge and box-carry teachers.
+# Loaded by student/multi/env_cfg.py and student/scripts/distill_multi.py; copied into params/ of
+# each run and saved in every checkpoint. depth / reference / network / distill values are
+# student.yaml's (S1) unless noted.
+
+skills: [fridge, boxcarry]   # order = skill one-hot order = env order in the merged vec env
+
+teachers:
+  fridge:
+    task: Fridge-G1-Teacher                    # agent cfg (actor sizes) read from this task
+    checkpoint: skills/fridge/logs/rsl_rl/fridge_g1_teacher/2026-12-14_13-55-44_M2-train-003/model_47997.pt
+  boxcarry:
+    task: Boxcarry-G1-Teacher
+    checkpoint: skills/boxcarry/logs/rsl_rl/boxcarry_g1_teacher/2026-12-17_06-40-41_M3-train-006/model_65500.pt
+
+env_split:
+  fridge: 0.35              # fraction of --num-envs; boxcarry gets the rest
+
+# Skill reference slot of the student group, zero-padded to this width.
+# fridge: motion_handle_pose_nominal (9) + motion_door_angle (1) + active_hand (2) + phase (2) = 14
+# boxcarry: motion_box_pose_b (9), reference box pose in the reference anchor frame
+skill_slot_dim: 14
+
+reference:
+  anchor: odom
+
+depth:
+  backend: camera
+  width: 64
+  height: 36
+  min_m: 0.05
+  max_m: 3.0
+  frames: 2
+  # Train tasks only (off in Eval/play):
+  noise_std_m: 0.01
+  dropout_prob: 0.02
+
+network:
+  cnn:
+    output_channels: [16, 32, 32]
+    kernel_size: [5, 3, 3]
+    stride: [2, 2, 2]
+    activation: elu
+    flatten: true
+  # GRU over [CNN latent, normalized 1D obs] before the MLP.
+  rnn:
+    hidden_dim: 256
+    num_layers: 1
+  hidden_dims: [512, 256, 128]
+  activation: elu
+  obs_normalization: true
+
+# Aux loss (training only): head on the GRU state regresses privileged object state.
+# fridge: handle_pose_b (9) + door_angle (1); boxcarry: box_pose_b (9) + 1 zero.
+aux:
+  dim: 10
+  hidden_dim: 128
+  weight: 0.2
+
+distill:
+  num_steps_per_env: 24
+  num_learning_epochs: 2
+  gradient_length: 12        # truncated BPTT steps (0.24 s at 50 Hz)
+  learning_rate: 5.0e-4
+  max_grad_norm: 1.0
+  loss_type: mse
+  student_noise_std: 0.05
+  save_interval: 1000

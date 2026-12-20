@@ -1,0 +1,59 @@
+# Fridge-G1-Student (S1) config: depth student distilled from the teacher below with DAgger.
+# Loaded by student/env_cfg.py and student/scripts/train.py; copied into params/ of each run.
+# Rationale: skills/fridge/docs/walkthrough_detailed.md "S1 — depth student".
+
+teacher:
+  task: Fridge-G1-Teacher                      # agent cfg (actor sizes) read from this task
+  checkpoint: skills/fridge/logs/rsl_rl/fridge_g1_teacher/2026-12-14_13-55-44_M2-train-003/model_47997.pt
+
+reference:
+  # odom: reference anchor orientation relative to the robot torso, with the reference placed by the
+  #       episode's start transform instead of the true fridge placement (no fridge pose leaks in).
+  # none: drop the anchor term.
+  anchor: odom
+
+depth:
+  backend: camera           # camera | raycast  (docs/depth_benchmark.md)
+  width: 64
+  height: 36
+  min_m: 0.05
+  max_m: 3.0                # clipped and divided by max_m; no return / beyond max_m -> 1.0
+  frames: 2                 # stacked consecutive frames, newest first
+  # Train task only (off in Eval/play):
+  noise_std_m: 0.01         # additive Gaussian on depth in metres
+  dropout_prob: 0.02        # per-pixel hole probability, holes -> 0.0
+
+network:
+  cnn:
+    output_channels: [16, 32, 32]
+    kernel_size: [5, 3, 3]
+    stride: [2, 2, 2]
+    activation: elu
+    flatten: true
+  hidden_dims: [512, 256, 128]
+  activation: elu
+  obs_normalization: true   # 1-D student obs only
+
+# rsl_rl DistillationRunner (student/scripts/distill.py). The student acts every step (DAgger,
+# Gaussian exploration noise of fixed std); the teacher labels each step with its mean action.
+distill:
+  num_steps_per_env: 24
+  num_learning_epochs: 2
+  gradient_length: 6        # rollout steps per gradient step: 24 / 6 = 4 steps per epoch
+  learning_rate: 5.0e-4
+  max_grad_norm: 1.0
+  loss_type: mse
+  student_noise_std: 0.05   # action-space exploration noise while collecting; not learned
+  save_interval: 250
+
+# Custom DAgger loop (student/scripts/train.py, S1-train-001).
+dagger:
+  num_steps_per_env: 24
+  beta_start: 1.0           # prob. an episode is driven by the teacher (sampled per env at episode start)
+  beta_end: 0.0
+  beta_decay_iters: 500     # linear beta_start -> beta_end over these iterations, then beta_end
+  learning_rate: 5.0e-4
+  num_learning_epochs: 2
+  num_mini_batches: 4
+  max_grad_norm: 1.0
+  save_interval: 250
